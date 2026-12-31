@@ -1,0 +1,20 @@
+# Secrets: never commit these
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Mac
+.DS_Store
+
+# Big helper file, can be made again
+data/all_labels.csv
+
+# Local tools and private notes
+.claude/
+Fit_Check_Brief.md
