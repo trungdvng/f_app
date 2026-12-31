@@ -43,7 +43,7 @@ def test_every_example_opens_without_calling_the_ai(app):
         app.button[number].click().run()
         assert not app.exception
         assert "Your outfits" in html_of(app) and "How the outfits were checked" in html_of(app)
-        assert html_of(app).count('class="look"') == 3
+        assert html_of(app).count('class="look"') == 2
     assert app.calls == []
 
 
@@ -52,10 +52,11 @@ def test_the_page_explains_every_rule(app):
     page = html_of(app)
     last_tries = [tries[-1] for tries in SAVED[WEDDING]["outfits"]]
     assert set(last_tries[0]["rules"]) == {"items_exist", "outfit_complete", "fits_occasion", "colours_work",
-                                           "belt_matches_shoes", "respects_request", "items_are_new"}
+                                           "belt_matches_shoes", "respects_request", "items_are_new",
+                                           "follows_style", "wedding_colours", "tops_differ", "reason_fits"}
     broken = sum(len(attempt["problems"]) for attempt in last_tries)
-    assert page.count("✓") == 21 - broken and page.count("✗") == broken
-    assert "Outfit 1, try 2" in page  # this example shows how the AI repairs its outfits
+    assert page.count("✓") == 22 - broken and page.count("✗") == broken
+    assert "sports shoes are not allowed at a formal event" in app.info[0].value
 
 
 def test_when_the_ai_fails_the_page_shows_a_saved_example(app, monkeypatch):
@@ -69,7 +70,7 @@ def test_when_the_ai_fails_the_page_shows_a_saved_example(app, monkeypatch):
 def test_a_request_shows_an_outfit(app):
     send(app, "Dinner in town")
     assert app.calls == ["Dinner in town"] and not app.exception
-    assert "( Dinner in town )" in html_of(app)
+    assert "(Dinner in town)" in html_of(app)
 
 
 def test_html_in_a_request_is_shown_as_text(app):
@@ -81,9 +82,9 @@ def test_missing_colour_shows_a_message(app, monkeypatch):
     monkeypatch.setattr(stylist, "make_outfits", lambda request: stylist.Result(
         **{**SAVED[WEDDING], "request": request, "missing_colours": stylist.find_missing_colours(request)}))
     send(app, "Picnic, pink")
-    assert "pink is not available" in app.info[0].value
+    assert any("pink is not available" in info.value for info in app.info)
     send(app, "Picnic, navy")
-    assert len(app.info) == 0
+    assert not any("not available" in info.value for info in app.info)
 
 
 def test_eleventh_request_shows_a_saved_example(app):

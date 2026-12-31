@@ -34,11 +34,15 @@ EXAMPLES = {
 RULES = {
     "items_exist": "Every item is a real product from the wardrobe",
     "outfit_complete": "There is a top, a bottom and a pair of shoes",
+    "follows_style": "Smart looks smart, casual looks casual",
     "fits_occasion": "Nothing too casual for a formal event",
+    "wedding_colours": "Wedding: only black, grey and navy, unless you ask for a colour",
     "colours_work": "No more than three main colours",
     "belt_matches_shoes": "A belt has the same colour as black or brown shoes",
     "respects_request": "Nothing you asked to avoid",
-    "items_are_new": "No product in two outfits",
+    "items_are_new": "No product in both outfits",
+    "tops_differ": "Two tops in different colours, when there is a choice",
+    "reason_fits": "The text only names colours that are in the outfit",
 }
 SLOT_ORDER = ["layer", "top", "tie", "bottom", "belt", "shoes", "watch"]
 
@@ -75,18 +79,18 @@ h2.big {font-size: clamp(1.9rem, 5.2vw, 3.6rem); font-weight: 900; line-height: 
 
 .head {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; margin: 2.2rem 0 1.4rem;}
 .soft {color: #5c5c5c; font-size: .92rem;}
-.looks {display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px;}
-.look {border-top: 6px solid #121212; padding-top: 14px;}
-.look h3 {font-size: 1.7rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; text-transform: uppercase;
+.looks {display: grid; gap: 40px;}
+.look {border-top: 6px solid #121212; padding-top: 16px; display: grid; grid-template-columns: 240px 1fr; gap: 28px;}
+.look h3 {font-size: 2.3rem; font-weight: 900; line-height: 1; letter-spacing: -.03em; text-transform: uppercase;
   margin: 0 0 14px; padding: 0; color: #121212;}
 .look h3 span {color: #ff4901; margin-right: .25em;}
-.outfit {display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px;}
+.outfit {display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 14px;}
 .card img {width: 100%; aspect-ratio: 3/4; object-fit: contain; background: #fff; border: 1px solid #e6e6e6;}
 .card .slot {color: #c93a00; font-weight: 900; text-transform: uppercase; font-size: .95rem; letter-spacing: -.01em;
   margin-top: 8px;}
 .card .name {font-weight: 600; font-size: .9rem; line-height: 1.3; margin: 2px 0 3px;}
 .card .soft {font-size: .82rem;} .card .soft span {white-space: nowrap;}
-.reason {font-size: 1.08rem; line-height: 1.4; letter-spacing: -.01em; margin: 18px 0 0;}
+.reason {font-size: 1.08rem; line-height: 1.4; letter-spacing: -.01em; margin: 0;}
 .broken {background: #ffe3d6; padding: 10px 14px; margin: 14px 0 0; font-size: .92rem; line-height: 1.4;}
 
 .checked {background: #d6eaff; padding: clamp(24px, 4.5vw, 56px); margin-top: 2.4rem;
@@ -106,7 +110,7 @@ h2.big {font-size: clamp(1.9rem, 5.2vw, 3.6rem); font-weight: 900; line-height: 
 .note {font-size: .86rem; line-height: 1.45; color: #5c5c5c; border-bottom: 1px solid #121212; padding-bottom: 14px;}
 .note a {color: #121212;}
 @media (max-width: 860px) {
-  .looks {grid-template-columns: 1fr;}
+  .look {grid-template-columns: 1fr; gap: 18px;}
   .outfit {grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));}
   .checked {grid-template-columns: 1fr;}
 }
@@ -193,23 +197,23 @@ def outfit_cards(picks):
         name = html.escape(item["name"])
         cards.append(f'<div class="card"><img alt="{name}" src="{photo(item["id"])}">'
                      f'<div class="slot">{slot}</div><div class="name">{name}</div>'
-                     f'<div class="soft"><span>( {html.escape(item["colour"])} )</span> '
-                     f'<span>( {html.escape(item["type"])} )</span></div></div>')
+                     f'<div class="soft"><span>({html.escape(item["colour"])})</span> '
+                     f'<span>({html.escape(item["type"])})</span></div></div>')
     return "".join(cards)
 
 
 def show_outfits(request, outfits):
-    """The last try of all three outfits, next to each other."""
+    """The last try of the smart and the casual outfit."""
     looks = []
     for number, tries in enumerate(outfits, 1):
         last = tries[-1]
         problem = ""
         if last["problems"]:
             problem = f'<p class="broken">Still breaks a rule: {html.escape(" ".join(last["problems"]))}</p>'
-        looks.append(f'<div class="look"><h3><span>{number}</span>{html.escape(last["style"])}</h3>'
-                     f'<div class="outfit">{outfit_cards(last["picks"])}</div>'
-                     f'<p class="reason">{html.escape(last["reason"])}</p>{problem}</div>')
-    st.html(f'<div class="head"><h2 class="big">Your outfits</h2><div class="soft">( {html.escape(request)} )</div></div>'
+        looks.append(f'<div class="look"><div><h3><span>{number}</span>{html.escape(last["style"])}</h3>'
+                     f'<p class="reason">{html.escape(last["reason"])}</p>{problem}</div>'
+                     f'<div class="outfit">{outfit_cards(last["picks"])}</div></div>')
+    st.html(f'<div class="head"><h2 class="big">Your outfits</h2><div class="soft">({html.escape(request)})</div></div>'
             f'<div class="looks">{"".join(looks)}</div>')
 
 
@@ -221,8 +225,8 @@ def mark(rules, rule):
 
 
 def rule_lines(outfits):
-    """Every rule, with a tick or a cross for each of the three outfits."""
-    lines = ['<li><div>Outfit</div><span>1</span><span>2</span><span>3</span></li>']
+    """Every rule, with a tick or a cross for each outfit."""
+    lines = ['<li><div>Outfit</div><span>1</span><span>2</span></li>']
     for rule, text in RULES.items():
         lines.append(f'<li><div>{text}</div>{"".join(mark(tries[-1]["rules"], rule) for tries in outfits)}</li>')
     return "".join(lines)
@@ -231,7 +235,7 @@ def rule_lines(outfits):
 def step_cards(outfits):
     """For every outfit that needed a new try: what was wrong, and what the AI changed."""
     cards = []
-    for outfit_number, tries in enumerate(outfits, 1):
+    for tries in outfits:
         if len(tries) == 1:
             continue
         for number, attempt in enumerate(tries, 1):
@@ -243,7 +247,7 @@ def step_cards(outfits):
                         lines.append(f"Changed {slot}: {product_name(before.get(slot))} → {product_name(now.get(slot))}")
             lines += [f"Problem: {problem}" for problem in attempt["problems"]] or ["All rules passed."]
             kind = "bad" if attempt["problems"] else "good"
-            cards.append(f'<div class="step {kind}"><b>Outfit {outfit_number}, try {number}</b>'
+            cards.append(f'<div class="step {kind}"><b>{html.escape(attempt["style"])}, try {number}</b>'
                          f'{"<br>".join(html.escape(line) for line in lines)}</div>')
     return "".join(cards)
 
@@ -253,7 +257,7 @@ def show_checker(outfits):
     cards = step_cards(outfits)
     steps = f'<div class="steps">{cards}</div>' if cards else ""
     st.html('<div class="checked"><div><h2 class="big">How the outfits were checked</h2>'
-            "<p>The AI makes the outfits. Then normal code, not AI, tests every outfit against my own style rules. "
+            "<p>The AI makes the outfits. Then normal code, not AI, tests both outfits against my own style rules. "
             "If a rule is broken, the AI gets the exact problem and must try again, at most twice.</p></div>"
             f'<ul>{rule_lines(outfits)}</ul>{steps}</div>')
 
@@ -286,6 +290,10 @@ if "shown" in st.session_state:
     missing = result.get("missing_colours")
     if missing:
         st.info(f"Sorry, {' and '.join(missing)} {'is' if len(missing) == 1 else 'are'} not available in my wardrobe, "
+                "but here are my suggestions.")
+    refused = result.get("refused_types")
+    if refused:
+        st.info(f"Sorry, {' and '.join(t.lower() for t in refused)} are not allowed at a formal event, "
                 "but here are my suggestions.")
     show_outfits(result["request"], result["outfits"])
     show_checker(result["outfits"])

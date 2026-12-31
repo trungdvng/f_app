@@ -50,7 +50,8 @@ def test_fits_occasion_logo():
 
 def test_colours_work():
     assert checks.colours_work(smart_outfit()) is None  # white, navy, brown
-    assert "4 main colours" in checks.colours_work(smart_outfit(watch=item(5, "Watches", "silver")))
+    problem = checks.colours_work(smart_outfit(watch=item(5, "Watches", "silver")))
+    assert "4 main colours" in problem and "Leave out the watch" in problem and "brown, navy, white" in problem
 
 
 def test_belt_matches_shoes():
@@ -81,7 +82,7 @@ def test_check_outfit():
     found = {product["id"]: product for product in outfit.values()}
     picks = {slot: product["id"] for slot, product in outfit.items()}
     good = checks.check_outfit(picks, found, True, ["black"], [])
-    assert len(good) == 7 and not any(good.values())
+    assert len(good) == 11 and not any(good.values())
     bad = checks.check_outfit(picks, found, True, ["white"], ["Belts"])
     assert [rule for rule, problem in bad.items() if problem] == ["respects_request"]
     invented = checks.check_outfit({**picks, "top": 999}, found, True, [], [])
@@ -95,7 +96,27 @@ def test_search():
     assert np.allclose(scores, [1.0, 0.7071], atol=0.001)
 
 
-def test_no_product_in_two_outfits():
+def test_no_product_in_both_outfits():
     outfit = {"top": item(1, "Shirts", "white"), "shoes": item(2, "Formal Shoes", "black")}
     assert checks.items_are_new(outfit, {3, 4}) is None
-    assert "Another outfit already has this: Test Formal Shoes" in checks.items_are_new(outfit, {2, 4})
+    assert "The other outfit already has this: Test Formal Shoes" in checks.items_are_new(outfit, {2, 4})
+
+
+def test_follows_style():
+    smart = checks.EVERYDAY["Smart"]
+    assert checks.follows_style(smart_outfit(), smart, []) is None
+    assert "Jeans" in checks.follows_style(smart_outfit(bottom=item(5, "Jeans", "blue")), smart, [])
+    assert checks.follows_style(smart_outfit(), smart, ["tie"]) == "This style also needs a tie."
+
+
+def test_wedding_colours():
+    allowed = checks.WEDDING_COLOURS
+    good = smart_outfit(top=item(5, "Shirts", "grey"), shoes=item(6, "Formal Shoes", "black"), belt=item(7, "Belts", "black"))
+    assert checks.wedding_colours(good, allowed) is None
+    assert "white" in checks.wedding_colours(smart_outfit(), allowed)
+    assert checks.wedding_colours(smart_outfit(), None) is None  # not a wedding
+
+
+def test_reason_fits():
+    assert checks.reason_fits(smart_outfit(), "A white shirt with blue trousers and brown shoes.") is None  # navy is blue
+    assert "mentions burgundy" in checks.reason_fits(smart_outfit(), "Navy trousers, a shirt in burgundy, and more.")

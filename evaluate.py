@@ -48,12 +48,12 @@ def make_table(done):
         if row.request not in done:
             continue
         result = done[row.request]
-        for number, tries in enumerate(result["outfits"], 1):
+        for tries in result["outfits"]:
             first, last = tries[0], tries[-1]
-            rows.append({"id": row.id, "kind": row.kind, "request": row.request, "outfit": number,
+            rows.append({"id": row.id, "kind": row.kind, "request": row.request, "outfit": first["style"],
                          "first_try_ok": not first["problems"], "final_ok": not last["problems"], "tries": len(tries),
                          "calls_for_request": result["calls"], "tokens_for_request": result["tokens"],
-                         "style_model": result["style_model"],
+                         "models": " + ".join(result["models"]),
                          "first_problems": " ".join(first["problems"]), "final_problems": " ".join(last["problems"])})
     return pd.DataFrame(rows)
 

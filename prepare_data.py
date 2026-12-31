@@ -98,9 +98,9 @@ def choose_products(labels):
     df = df.sort_values("turn", kind="stable").groupby("type").head(MAX_PER_TYPE)
     df = df[~df.id.isin(LOOKS_BEIGE)]
 
-    # Keep only plain products. The name often gives a pattern away, the rest I checked by eye.
+    # Keep only plain products, one in each photo. The name often gives a pattern away, the rest I checked by eye.
     pattern = (r"\b(?:strip\w*|check\w*|print\w*|graphic\w*|pattern\w*|plaid|floral|dot\w*|polka|camo\w*|argyle|paisley"
-               r"|melange|embro\w*|multi\w*colou?r\w*|panel\w*|logo|slogan|textured)\b")
+               r"|melange|embro\w*|multi\w*colou?r\w*|panel\w*|logo|slogan|textured|pack of)\b")
     df = df[~df.name.str.contains(pattern, case=False)]
     df = df[~df.id.isin(pd.read_csv(LEFT_OUT).id)]
     return df.sort_values(["type", "id"])[["id", "name", "type", "colour", "main_colour", "usage", "year"]]

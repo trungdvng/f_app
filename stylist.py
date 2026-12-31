@@ -1,4 +1,4 @@
-"""The whole journey: plan (AI) -> search -> three outfits (AI) -> check (my rules) -> try again if needed.
+"""The whole journey: plan (AI) -> search -> two outfits (AI) -> check (my rules) -> try again if needed.
 
 Try it:  python stylist.py "Summer wedding, no black, I like light colours"
 """
@@ -15,19 +15,18 @@ from dotenv import load_dotenv
 from openai import BadRequestError, OpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
-from checks import ALSO_AVOID, MAX_COLOURS, NEEDED_SLOTS, NOT_FORMAL, SLOT_TYPES, check_outfit
+from checks import (ALSO_AVOID, EVERYDAY, FORMAL_EVENT, MAX_COLOURS, NEEDED_SLOTS, NOT_FORMAL, SLOT_TYPES, STYLES,
+                    WEDDING_COLOURS, check_outfit)
 from search import search
 
 HERE = Path(__file__).parent
 load_dotenv(HERE / ".env", override=True)
 
-# Two models, because the free limit of 100 calls a day is counted per model.
-PLAN_MODEL = os.getenv("LLM_PLAN_MODEL", "openai/gpt-oss-20b")
-STYLE_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+# All free. The limit of 100 calls a day is counted per model, so when one is used up, the next one takes over.
+MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"  # must be the same model as in prepare_data.py
-PRODUCTS_PER_SEARCH = 4  # with three searches per slot, the AI can choose from about 12 products
+PRODUCTS_PER_SEARCH = 8
 MAX_RETRIES = 2
-NAMES = ["First", "Second", "Third"]
 
 Slot = Literal["top", "bottom", "shoes", "layer", "belt", "watch", "tie"]
 Colour = Literal["black", "white", "grey", "brown", "navy", "burgundy", "blue", "silver"]
@@ -36,15 +35,24 @@ ProductType = Literal["Shirts", "Tshirts", "Sweaters", "Sweatshirts", "Jackets",
 
 
 # ---------- The exact shape of every AI answer ----------
-class SlotSearch(BaseModel):
-    slot: Slot
-    search_texts: list[str]
+class SearchTexts(BaseModel):
+    """What to search for in each slot. An empty text means: not needed."""
+    top: str
+    bottom: str
+    shoes: str
+    layer: str
+    belt: str
+    watch: str
+    tie: str
 
 
 class Plan(BaseModel):
     occasion: str
     formal: bool
-    slots: list[SlotSearch]
+    smart: SearchTexts
+    casual: SearchTexts
+    wanted_colours: list[Colour]
+    wanted_types: list[ProductType]
     avoid_colours: list[Colour]
     avoid_types: list[ProductType]
 
@@ -55,15 +63,13 @@ class Pick(BaseModel):
 
 
 class Outfit(BaseModel):
-    style: str
     picks: list[Pick]
     reason: str
 
 
-class ThreeOutfits(BaseModel):
-    first: Outfit
-    second: Outfit
-    third: Outfit
+class TwoOutfits(BaseModel):
+    smart: Outfit
+    casual: Outfit
 
 
 # ---------- What we keep, for the app and the evaluation ----------
@@ -78,41 +84,51 @@ class Try(BaseModel):
 class Result(BaseModel):
     request: str
     plan: Plan
-    outfits: list[list[Try]]  # three outfits, each with all its tries: the last try is the one we show
+    outfits: list[list[Try]]  # smart and casual, each with all its tries: the last try is the one we show
     calls: int
     tokens: int
     missing_colours: list[str] = []  # colours the user asked for that are not in the wardrobe
-    style_model: str = STYLE_MODEL
+    refused_types: list[str] = []  # types the user asked for that my rules do not allow at a formal event
+    models: list[str] = []
 
 
-PLAN_PROMPT = """You plan menswear outfits. Read the request and fill in the fields.
+PLAN_PROMPT = """You plan menswear outfits. Read the request and fill in the fields. We make two outfits: smart and casual.
 - occasion: a few words.
 - formal: true for weddings, galas, funerals, ceremonies and formal job interviews. Otherwise false.
-- slots: always top, bottom and shoes. Add layer, belt, watch or tie only when it suits the occasion.
-- search_texts: exactly three texts for every slot, because we make three different outfits. Each text has 3 to 8 words
-  and describes one product for that slot, with a colour and a style. Use a different colour or style in each text.
-  Describe what to look for, never what to avoid: write "grey cotton trousers", not "no black trousers".
-  The wardrobe has only these colours: black, white, grey, brown, navy, burgundy, and blue shirts and jeans.
-  Never use a colour in search_texts that the user wants to avoid. Navy counts as blue.
+- smart: what to search for, one search text for each slot. Normally: top (a shirt), bottom (trousers), shoes (leather),
+  belt. When formal is true: layer (a blazer), top (a shirt), tie, bottom (trousers), shoes (leather).
+- casual: the same, but the top must have another colour than the smart top. Normally: top (always a T-shirt, polo,
+  sweater or sweatshirt, never a shirt), bottom (jeans, or shorts
+  in hot weather), shoes (sneakers or casual shoes), watch. When formal is true: top (a shirt), bottom (trousers),
+  shoes (leather), watch.
+- Fill in layer also for cold or rainy weather, and any other slot when the user asks for it. Leave the rest empty: "".
+- A search text has 3 to 8 words and describes one product, with a colour and a style that suit the occasion.
+  Describe what to look for, never what to avoid: write "grey cotton trousers",
+  not "no black trousers". The wardrobe has only these colours: black, white, grey, brown, navy, burgundy, and blue
+  shirts and jeans. For a wedding use only black, grey and navy, unless the user asks for other colours.
+  Never use a colour that the user wants to avoid. Navy counts as blue.
+- wanted_colours: only colours the user clearly asks for. "Light colours" means white, grey, blue and silver.
+- wanted_types: only product types the user clearly asks to wear. "I want to wear sports shoes" means Sports Shoes.
+  For sport, fill in Tshirts, Shorts and Sports Shoes.
 - avoid_colours: only colours the user does not want. "Only dark colours" means avoid white.
   The wardrobe has no bright colours, so "no bright colours" means avoid nothing.
 - avoid_types: only product types the user does not want. Always fill this in when they say "no" to a type:
   "no tie" means Ties, "no jeans" means Jeans.
-Leave the avoid lists empty when the user excludes nothing."""
+Leave the wanted and avoid lists empty when the user does not mention any colour or type."""
 
-STYLE_PROMPT = f"""You are a menswear stylist. Make three outfits for the request: first, second and third.
-The outfits must be clearly different. Never use the same product id in two outfits, also not for shoes or belts,
-and vary the colours.
-In each outfit, choose one product for every slot in the list. Use only product ids from the list of that slot, and fill only slots that have a list. Follow the request and these rules:
+STYLE_PROMPT = f"""You are a menswear stylist. Make two outfits for the request: one smart and one casual.
+A person must see the difference at once: never use a product in both outfits, and never give both tops the same colour.
+In each outfit, choose one product for every slot in its list. Use only product ids from the list of that slot,
+and fill only slots that have a list. Follow the request and these rules:
 - Formal event: nothing from {", ".join(NOT_FORMAL)}, and no big logos or text.
+- Wedding: only the allowed colours, for every item.
 - At most {MAX_COLOURS} main colours in one outfit. Every item counts, also the belt, tie and watch.
 - Black shoes need a black belt. Brown shoes need a brown belt.
 - No colours or product types that the user wants to avoid.
-You may leave out a layer, belt, watch or tie when it would break a rule.
-Always choose a top, a bottom and shoes, and never refuse. When the request and the rules cannot both be followed,
-still give the best outfit you can, break as few rules as possible, and say in the reason what could not be done.
-style: one or two words for the look, such as Classic or Relaxed, different for each outfit.
-reason: explain the outfit to the user in one sentence of at most 25 words, in British English, without product ids."""
+You may leave out a belt or watch when it would break a rule. A blazer and tie in the list must be used.
+Always choose a top, a bottom and shoes, and never refuse.
+reason: explain the outfit to the user in one sentence of at most 25 words, in British English, without product ids.
+Describe only the products you chose, and only the occasion of the request."""
 
 # Colours that are not in my wardrobe, with the closest colour that is.
 CLOSEST_COLOUR = {
@@ -151,7 +167,7 @@ def with_closest_colours(request, missing):
 
 @lru_cache
 def get_client():
-    return OpenAI(api_key=os.environ["LLM_API_KEY"], timeout=60, max_retries=4,
+    return OpenAI(api_key=os.environ["LLM_API_KEY"], timeout=60, max_retries=1,
                   base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"))
 
 
@@ -167,124 +183,209 @@ def get_wardrobe():
     return pd.read_csv(HERE / "data" / "products.csv"), np.load(HERE / "data" / "embeddings.npy")
 
 
-def ask(model, messages, answer_shape):
-    """Send one question to the AI. Returns the answer in the given shape, and the number of tokens used."""
-    for attempt in range(2):
-        try:
-            reply = get_client().chat.completions.parse(
-                model=model, messages=messages, response_format=answer_shape, reasoning_effort="low")
-            return reply.choices[0].message.parsed, reply.usage.total_tokens
-        except (BadRequestError, ValidationError):  # sometimes the answer does not fit the shape: ask once more
-            if attempt == 1:
-                raise
+def ask(messages, answer_shape):
+    """Send one question to the AI. Returns the answer in the given shape, the number of tokens and the model."""
+    for model in MODELS:
+        for _ in range(2):  # sometimes the answer does not fit the shape: then ask once more
+            try:
+                reply = get_client().chat.completions.parse(
+                    model=model, messages=messages, response_format=answer_shape,
+                    reasoning_effort="none" if model.startswith("qwen") else "low")
+                return reply.choices[0].message.parsed, reply.usage.total_tokens, model
+            except (BadRequestError, ValidationError) as error:
+                problem = error
+            except RateLimitError as error:  # no free calls left: try the next model
+                problem = error
+                break
+    raise problem
 
 
 def make_plan(request):
-    """AI step 1: turn the request into an occasion, slots with a search text, and things to avoid."""
-    plan, tokens = ask(PLAN_MODEL, [{"role": "system", "content": PLAN_PROMPT},
-                                    {"role": "user", "content": request}], Plan)
-    slots = {s.slot: s for s in plan.slots}  # one search per slot
-    for slot in NEEDED_SLOTS:
-        if slot not in slots:
-            slots[slot] = SlotSearch(slot=slot, search_texts=[f"{slot} for {plan.occasion}"])
-    plan.slots = list(slots.values())
+    """AI step 1: turn the request into an occasion, search texts for both styles, and what to use or avoid."""
+    plan, tokens, model = ask([{"role": "system", "content": PLAN_PROMPT}, {"role": "user", "content": request}], Plan)
     avoid = [main for colour in plan.avoid_colours for main in ALSO_AVOID.get(colour, [colour])]
     plan.avoid_colours = list(dict.fromkeys(avoid))  # "blue" becomes "blue, navy", without doubles
+    if not set(re.findall(r"[a-z']+", request.lower().replace("’", "'"))) & set(NO_WORDS):
+        plan.avoid_types = []  # the user did not say "no" to anything
     if plan.formal:  # "only sports shoes" may not forbid every shoe that my rules allow: then my rules win
         for slot in NEEDED_SLOTS:
             formal_types = set(SLOT_TYPES[slot]) - set(NOT_FORMAL)
             if formal_types <= set(plan.avoid_types):
                 plan.avoid_types = [t for t in plan.avoid_types if t not in formal_types]
-    return plan, tokens
+    return plan, tokens, model
 
 
-def find_products(plan, only_allowed=False):
-    """For every search text, find the closest products of the right type. Returns slot -> list of products.
+def types_for(style, plan):
+    """Slot -> product types for one style. What the user asks for comes first, then my own style."""
+    look = (FORMAL_EVENT if plan.formal else EVERYDAY)[style]
+    banned = plan.avoid_types + (NOT_FORMAL if plan.formal else [])
+    planned = [slot for slot, text in getattr(plan, style.lower()) if text]
+    types = {}
+    for slot, every_type in SLOT_TYPES.items():
+        allowed = [t for t in every_type if t not in banned]
+        wanted = [t for t in allowed if t in plan.wanted_types]
+        mine = look.get(slot, [])
+        if (style, slot) == ("Casual", "bottom") and "shorts" in plan.casual.bottom.lower() and "Shorts" in allowed:
+            mine = ["Shorts"]
+        if slot in NEEDED_SLOTS:
+            types[slot] = wanted or (mine if not set(mine) & set(banned) else allowed) or mine
+        else:
+            wanted = [t for t in wanted if t not in SLOT_TYPES["top"]]  # one sweater is enough
+            mine = [t for t in mine if t in allowed and (slot != "layer" or plan.formal or "layer" in planned)]
+            if wanted or mine:
+                types[slot] = wanted or mine
+    return types
 
-    only_allowed: leave out everything that the occasion or the user does not allow. Used after a broken rule.
+
+def colours_for_wedding(request, plan):
+    """My wedding colours plus the colours the user asks for, or None when it is not a wedding."""
+    if not re.search(r"\bweddings?\b", request.lower()):
+        return None
+    colours = [c for c in dict.fromkeys(WEDDING_COLOURS + plan.wanted_colours) if c not in plan.avoid_colours]
+    for style in STYLES:
+        for slot in NEEDED_SLOTS:  # formal shoes are black or brown, so with "no black" brown must be fine
+            types = types_for(style, plan)[slot]
+            if colours and not right_and_allowed(plan, style, slot, types, colours)[1].any():
+                colours += sorted(set(get_wardrobe()[0].main_colour[right_and_allowed(plan, style, slot, types)[1]]))
+    return colours or None
+
+
+def right_and_allowed(plan, style, slot, types, wedding=None):
+    """Two lists of yes or no for all products: is it right for this slot, and does it also have an allowed colour?"""
+    products = get_wardrobe()[0]
+    good_colour = ~products.main_colour.isin(plan.avoid_colours)
+    if wedding:
+        good_colour &= products.main_colour.isin(wedding)
+    right = products.type.isin(types)
+    dressy = right & (products.usage == "Formal")  # the shop's own label for shirts and trousers
+    if (style == "Smart" or plan.formal) and slot in ["top", "bottom"] and (dressy & good_colour).any():
+        right = dressy
+    return right, right & good_colour
+
+
+def other_top_colour(plan, style, other_top, wedding=None):
+    """The colour of the other top, or None when this outfit may or must have the same one."""
+    allowed = right_and_allowed(plan, style, "top", types_for(style, plan)["top"], wedding)[1]
+    has_choice = set(get_wardrobe()[0].main_colour[allowed]) - {other_top}
+    return other_top if has_choice and other_top not in plan.wanted_colours else None
+
+
+def find_products(plan, wedding=None, only_allowed=False):
+    """For both styles, find the closest products for every slot. Returns style -> slot -> list of products.
+
+    only_allowed: leave out every colour that is not allowed. Used after a broken rule.
+    The smart tops all have one colour and the casual tops have other colours, so the two outfits look different.
     """
     products, vectors = get_wardrobe()
-    banned_types = plan.avoid_types + (NOT_FORMAL if plan.formal else [])
-    allowed = ~products.type.isin(banned_types) & ~products.main_colour.isin(plan.avoid_colours)
     found = {}
-    for wanted in plan.slots:
-        right_type = products.type.isin(SLOT_TYPES[wanted.slot])
-        rows = np.flatnonzero(right_type & allowed) if only_allowed else np.flatnonzero(right_type)
-        if len(rows) == 0:  # the request contradicts the rules, so nothing is allowed: show the normal results
-            rows = np.flatnonzero(right_type)
-        best = []
-        for query in get_embedder().embed(wanted.search_texts):
-            best += [row for row in rows[search(query, vectors[rows], PRODUCTS_PER_SEARCH)[0]] if row not in best]
-        found[wanted.slot] = products.iloc[best].to_dict("records")
+    for style in STYLES:
+        found[style] = {}
+        texts = dict(getattr(plan, style.lower()))
+        for slot, types in types_for(style, plan).items():
+            right, allowed = right_and_allowed(plan, style, slot, types, wedding)
+            if slot == "top":
+                if style == "Casual" and other_top_colour(plan, style, smart_colour, wedding):
+                    allowed &= products.main_colour != smart_colour
+                right = allowed if allowed.any() else right
+            if slot not in NEEDED_SLOTS and not allowed.any():
+                continue  # for example no blazer when the user does not want black
+            rows = np.flatnonzero(allowed if (only_allowed or wedding) and allowed.any() else right)
+            query = next(iter(get_embedder().embed([texts[slot] or f"{style} {slot} for {plan.occasion}"])))
+            best = rows[search(query, vectors[rows], PRODUCTS_PER_SEARCH)[0]]
+            if (style, slot) == ("Smart", "top"):
+                smart_colour = products.main_colour.iloc[best[0]]
+                best = [row for row in best if products.main_colour.iloc[row] == smart_colour]
+            found[style][slot] = products.iloc[best].to_dict("records")
+    share_products(found["Smart"], found["Casual"])
     return found
 
 
-def describe(request, plan, found):
+def share_products(smart, casual):
+    """When both styles found the same products, give them to smart and casual in turn, so each has its own."""
+    for slot in set(smart) & set(casual):
+        ids = {p["id"] for p in smart[slot]}
+        for number, item in enumerate([p for p in casual[slot] if p["id"] in ids]):
+            loser = (casual if number % 2 == 0 else smart)[slot]
+            if len(loser) > 1:
+                loser.remove(item)
+
+
+def by_id(found):
+    return {p["id"]: p for slots in found.values() for items in slots.values() for p in items}
+
+
+def describe(request, plan, found, wedding=None):
     """Write the request and the found products as text for the AI."""
     lines = [f"Request: {request}", f"Occasion: {plan.occasion}. Formal event: {'yes' if plan.formal else 'no'}.",
              f"Avoid colours: {', '.join(plan.avoid_colours) or 'none'}. "
              f"Avoid types: {', '.join(plan.avoid_types) or 'none'}."]
-    for slot, items in found.items():
-        lines.append(f"\n{slot.upper()} (id | name | type | main colour)")
-        lines += [f"{p['id']} | {p['name']} | {p['type']} | {p['main_colour']}" for p in items]
+    if wedding:
+        lines.append(f"Wedding: use only {', '.join(wedding)}.")
+    for style, slots in found.items():
+        for slot, items in slots.items():
+            lines.append(f"\n{style.upper()} OUTFIT, {slot} (id | name | type | main colour)")
+            lines += [f"{p['id']} | {p['name']} | {p['type']} | {p['main_colour']}" for p in items]
     return "\n".join(lines)
 
 
 def make_outfits(request):
-    """Run all steps and make three outfits. When an outfit breaks a rule, tell the AI exactly what is wrong,
+    """Run all steps and make a smart and a casual outfit. When one breaks a rule, tell the AI exactly what is wrong,
     search again and replace only that outfit. At most two retries."""
     missing = find_missing_colours(request)
     question = with_closest_colours(request, missing)
-    plan, tokens = make_plan(question)
-    found = find_products(plan)
-    found_by_id = {p["id"]: p for items in found.values() for p in items}
+    plan, tokens, model = make_plan(question)
+    wedding = colours_for_wedding(request, plan)
+    found = find_products(plan, wedding)
+    known = by_id(found)
     messages = [{"role": "system", "content": STYLE_PROMPT},
-                {"role": "user", "content": describe(question, plan, found)}]
-    outfits = [[], [], []]  # the tries of the first, second and third outfit
-    broken = [0, 1, 2]  # the outfits that still need a good try
-    calls, model = 1, STYLE_MODEL
+                {"role": "user", "content": describe(question, plan, found, wedding)}]
+    tries = {style: [] for style in STYLES}
+    broken, calls, models = list(STYLES), 1, [model]
     for _ in range(1 + MAX_RETRIES):
-        try:
-            answer, used = ask(model, messages, ThreeOutfits)
-        except RateLimitError:  # no free calls left today for the big model: the small one has its own limit
-            model = PLAN_MODEL
-            answer, used = ask(model, messages, ThreeOutfits)
-        calls, tokens = calls + 1, tokens + used
-        new = [answer.first, answer.second, answer.third]
-        for number in broken:
-            picks = {p.slot: p.product_id for p in new[number].picks}
-            used = {i for n, tries in enumerate(outfits) if n != number and tries for i in tries[-1].picks.values()}
-            rules = check_outfit(picks, found_by_id, plan.formal, plan.avoid_colours, plan.avoid_types, used)
-            problems = [problem for problem in rules.values() if problem]
-            outfits[number].append(Try(style=new[number].style, picks=picks, reason=new[number].reason,
-                                       rules=rules, problems=problems))
-        broken = [number for number in broken if outfits[number][-1].problems]
+        answer, used_tokens, model = ask(messages, TwoOutfits)
+        calls, tokens, models = calls + 1, tokens + used_tokens, models + [model]
+        for style in broken:
+            outfit = getattr(answer, style.lower())
+            picks = {p.slot: p.product_id for p in outfit.picks}
+            if tries[style]:  # a retry: when the AI forgets a needed slot, keep what was there
+                before = tries[style][-1].picks
+                picks = {**{slot: before[slot] for slot in NEEDED_SLOTS if slot in before}, **picks}
+            in_other = {i for other in STYLES if other != style and tries[other] for i in tries[other][-1].picks.values()}
+            needed = [slot for slot in ["layer", "tie"] if plan.formal and slot in found[style]]
+            other_top = next((known[tries[other][-1].picks["top"]]["main_colour"] for other in STYLES if other != style
+                              and tries[other] and tries[other][-1].picks.get("top") in known), None)
+            other_top = other_top_colour(plan, style, other_top, wedding)
+            rules = check_outfit(picks, known, plan.formal, plan.avoid_colours, plan.avoid_types, in_other,
+                                 types_for(style, plan), needed, wedding, other_top, outfit.reason)
+            tries[style].append(Try(style=style, picks=picks, reason=outfit.reason, rules=rules,
+                                    problems=[problem for problem in rules.values() if problem]))
+        broken = [style for style in broken if tries[style][-1].problems]
         if not broken:
             break
-        found = find_products(plan, only_allowed=True)
-        found_by_id.update({p["id"]: p for items in found.values() for p in items})
-        problems = [f"- {NAMES[number]} outfit: {problem}"
-                    for number in broken for problem in outfits[number][-1].problems]
+        found = find_products(plan, wedding, only_allowed=True)
+        known.update(by_id(found))
+        problems = [f"- {style} outfit: {problem}" for style in broken for problem in tries[style][-1].problems]
         messages = [{"role": "system", "content": STYLE_PROMPT},
-                    {"role": "user", "content": describe(question, plan, found)},
+                    {"role": "user", "content": describe(question, plan, found, wedding)},
                     {"role": "assistant", "content": answer.model_dump_json()},
                     {"role": "user", "content": "The checker found these problems:\n" + "\n".join(problems)
-                     + "\nFix them with other products from the new lists above, keep the other products the same, "
-                     "and write a new reason that fits the new products."}]
-    return Result(request=request, plan=plan, outfits=outfits, calls=calls, tokens=tokens, missing_colours=missing,
-                  style_model=model)
+                     + "\nFix them with other products from the new lists above and keep the other products the same. "
+                     "Give both outfits in full: every slot with a product id from the lists, and a new reason."}]
+    return Result(request=request, plan=plan, outfits=list(tries.values()), calls=calls, tokens=tokens,
+                  missing_colours=missing, models=list(dict.fromkeys(models)),
+                  refused_types=[t for t in plan.wanted_types if plan.formal and t in NOT_FORMAL])
 
 
 if __name__ == "__main__":
     result = make_outfits(" ".join(sys.argv[1:]) or "Summer wedding, no black, I like light colours")
     names = get_wardrobe()[0].set_index("id")
     print("PLAN:", result.plan.model_dump())
-    for name, tries in zip(NAMES, result.outfits):
+    for tries in result.outfits:
         for number, attempt in enumerate(tries, 1):
-            print(f"\n{name.upper()} OUTFIT, {attempt.style}, try {number}")
+            print(f"\n{attempt.style.upper()}, try {number}")
             for slot, product_id in attempt.picks.items():
                 known = product_id in names.index
                 text = f"{names.name[product_id]} [{names.main_colour[product_id]}]" if known else product_id
                 print(f"  {slot:7}", text)
             print("  reason:", attempt.reason, "\n  problems:", attempt.problems or "none")
-    print(f"\n{result.calls} calls, {result.tokens} tokens")
+    print(f"\n{result.calls} calls, {result.tokens} tokens, {result.models}, not allowed: {result.refused_types}")
