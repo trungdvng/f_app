@@ -193,8 +193,14 @@ def get_wardrobe():
     return pd.read_csv(HERE / "data" / "products.csv"), np.load(HERE / "data" / "embeddings.npy")
 
 
+def is_busy(error):
+    """True for the limit per minute, which is over soon. False for the limit per day and for all other errors."""
+    return isinstance(error, RateLimitError) and "per day" not in str(error)
+
+
 def ask(messages, answer_shape):
     """Send one question to the AI. Returns the answer in the given shape, the number of tokens and the model."""
+    problem = None
     for model in MODELS:
         for _ in range(2):  # sometimes the answer does not fit the shape: then ask once more
             try:
@@ -205,7 +211,8 @@ def ask(messages, answer_shape):
             except (BadRequestError, ValidationError) as error:
                 problem = error
             except RateLimitError as error:  # no free calls left: try the next model
-                problem = error
+                if not is_busy(problem):  # when one model is only busy, that is the best news to report
+                    problem = error
                 break
     raise problem
 

@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 import streamlit as st
+from openai import RateLimitError
 
 st.set_page_config(page_title="Outfit inspiration", page_icon="👔", layout="wide")
 
@@ -144,7 +145,16 @@ def limit_reached():
     if st.session_state.get("used", 0) >= PER_VISITOR:
         return f"You have used your {PER_VISITOR} free requests."
     if counter["used"] >= PER_DAY:
-        return "The free requests for today are used up."
+        return "Today's free AI limit is used up."
+
+
+def reason_of(error):
+    """Tell the visitor why the AI gave no answer."""
+    if stylist.is_busy(error):
+        return "The free AI is busy right now, so please try again in a minute."
+    if isinstance(error, RateLimitError):
+        return "Today's free AI limit is used up."
+    return "The AI is not available right now."
 
 
 def answer(request):
@@ -158,7 +168,7 @@ def answer(request):
                 return {"result": stylist.make_outfits(request).model_dump(), "note": None}
         except Exception as error:  # whatever goes wrong, the visitor still sees an outfit
             print("The AI step failed:", repr(error))
-            problem = "The AI is not available right now."
+            problem = reason_of(error)
     example = list(EXAMPLES.values())[0]
     return {"result": saved_results()[example], "note": f"{problem} Here is a saved example instead."}
 

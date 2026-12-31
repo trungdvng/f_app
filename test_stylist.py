@@ -239,3 +239,15 @@ def test_the_ai_gets_the_closest_colour(fake_ai):
 def test_my_20_requests_are_not_changed():
     for request in pd.read_csv(stylist.HERE / "requests.csv").request:
         assert stylist.with_closest_colours(request, stylist.find_missing_colours(request)) == request
+
+
+def test_a_busy_model_is_reported_before_a_used_up_day(monkeypatch):
+    texts = iter(["tokens per minute (TPM)", "requests per day (RPD)", "requests per day (RPD)"])
+
+    def parse(**settings):
+        raise RateLimitError(next(texts), response=MagicMock(), body=None)
+    client = MagicMock()
+    client.chat.completions.parse = parse
+    monkeypatch.setattr(stylist, "get_client", lambda: client)
+    with pytest.raises(RateLimitError, match="per minute"):
+        stylist.ask([], Plan)

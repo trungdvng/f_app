@@ -1,8 +1,10 @@
 """Tests for the page and its limits. The AI is replaced, so no test calls the API."""
 import json
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
+from openai import RateLimitError
 from streamlit.testing.v1 import AppTest
 
 import stylist
@@ -65,6 +67,18 @@ def test_when_the_ai_fails_the_page_shows_a_saved_example(app, monkeypatch):
     monkeypatch.setattr(stylist, "make_outfits", fail)
     send(app, "Dinner in town")
     assert not app.exception and "saved example" in app.info[0].value
+
+
+@pytest.mark.parametrize("error, reason", [
+    (RateLimitError("Limit reached on requests per day (RPD)", response=MagicMock(), body=None),
+     "Today's free AI limit is used up."),
+    (RateLimitError("Limit reached on tokens per minute (TPM)", response=MagicMock(), body=None), "in a minute"),
+    (ValueError("no answer"), "The AI is not available right now."),
+])
+def test_the_page_says_why_the_ai_gave_no_answer(app, monkeypatch, error, reason):
+    monkeypatch.setattr(stylist, "make_outfits", MagicMock(side_effect=error))
+    send(app, "Dinner in town")
+    assert not app.exception and reason in app.info[0].value and "saved example" in app.info[0].value
 
 
 def test_a_request_shows_an_outfit(app):
