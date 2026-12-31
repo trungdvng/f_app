@@ -4,7 +4,6 @@ id,name,type,colour,main_colour,usage,year
 8121,Fastrack Men Brown Belt,Belts,Brown,brown,Casual,2016.0
 8122,Fastrack Men Non Leather Black Belts,Belts,Black,black,Casual,2016.0
 8123,Fastrack Men Non Leather Choclate Fanch Brass Buckles Brown Belts,Belts,Brown,brown,Casual,2016.0
-8126,Fastrack Men Non Leather Brown Belts,Belts,Brown,brown,Casual,2016.0
 8129,Fastrack Men Grey Brass Buckles Brown Belts,Belts,Brown,brown,Casual,2016.0
 8130,Fastrack Men Non Leather Dark Choclate Colour Brown Belts,Belts,Brown,brown,Casual,2016.0
 8309,Fastrack Men Non Leather Black Silver Color Brass Belt,Belts,Black,black,Casual,2016.0
@@ -33,16 +32,12 @@ id,name,type,colour,main_colour,usage,year
 20984,Fastrack Men Leatherette Black Belt,Belts,Black,black,Casual,2016.0
 20988,Fastrack Unisex Polyester Black Belt,Belts,Black,black,Casual,2016.0
 21000,Fastrack Men Leatherette White Belt,Belts,White,white,Casual,2016.0
-21012,Fastrack Men Blended Navy Blue Belt,Belts,Navy Blue,navy,Casual,2016.0
-24502,Pacific Gold Men Brown Leather Belt,Belts,Brown,brown,Formal,2015.0
 24621,Belmonte Men Leather Black Belt,Belts,Black,black,Formal,2012.0
 24677,Fastrack Men Leatherette Brown Belt,Belts,Brown,brown,Casual,2016.0
 24850,Indigo Nation Men Formal Brown Belts,Belts,Brown,brown,Formal,2012.0
 25014,United Colors of Benetton Men Leather Black Belt,Belts,Black,black,Casual,2012.0
 25426,Puma Men Carve Black Belt,Belts,Black,black,Casual,2014.0
-25722,Wrangler Men Canvas Brown Belt,Belts,Brown,brown,Casual,2012.0
 25724,Wrangler Men Leather Brown Belt,Belts,Brown,brown,Casual,2012.0
-25745,Wrangler Men Black Textured Belt,Belts,Black,black,Casual,2012.0
 25746,Lino Perros Men Leather Black Belt,Belts,Black,black,Casual,2015.0
 25748,Lino Perros Men Leather Brown Belt,Belts,Brown,brown,Casual,2015.0
 25749,Lino Perros Men Leather Charcoal Belt,Belts,Charcoal,grey,Casual,2015.0
@@ -80,7 +75,6 @@ id,name,type,colour,main_colour,usage,year
 32615,Levitate Men Reversible Black & Brown Leather Belt,Belts,Black,black,Casual,2013.0
 34126,Turtle Men Black Reversible Leather Belt,Belts,Black,black,Formal,2012.0
 34129,Turtle Men Reversible Leather Black Belt,Belts,Black,black,Formal,2012.0
-34546,Puma Men Patch Webbing Black Belt,Belts,Black,black,Casual,2012.0
 34548,Puma Men Leather Brown Belt,Belts,Brown,brown,Casual,2012.0
 34549,Puma Men Black Belt,Belts,Black,black,Casual,2012.0
 34798,Flying Machine Men Woven Black Belt,Belts,Black,black,Casual,2012.0
@@ -148,7 +142,6 @@ id,name,type,colour,main_colour,usage,year
 53358,Puma Men Black Twinkle Belt,Belts,Black,black,Casual,2012.0
 58207,New Hide Men Brown Belt,Belts,Brown,brown,Formal,2015.0
 58467,Fossil Men Brown Belt,Belts,Brown,brown,Casual,2012.0
-31732,Reid & Taylor Men Brown Blazer,Blazers,Brown,brown,Formal,2012.0
 31733,Reid & Taylor Men Charcoal Grey Blazer,Blazers,Black,black,Formal,2012.0
 31742,Reid & Taylor Men Semi Formal Black Blazer,Blazers,Black,black,Formal,2012.0
 1727,Newfeel Unisex Black Lightweight Shoes,Casual Shoes,Black,black,Casual,2015.0
@@ -298,7 +291,6 @@ id,name,type,colour,main_colour,usage,year
 2372,Red Tape Formal Black Men's Shoe,Formal Shoes,Black,black,Formal,2018.0
 2373,Red Tape Brown Formal Men's Shoe,Formal Shoes,Brown,brown,Formal,2018.0
 2375,Red Tape Men's Black Semi Formal Shoe,Formal Shoes,Black,black,Formal,2018.0
-2377,Red Tape Black Men's Shoe,Formal Shoes,Black,black,Formal,2018.0
 2378,Red Tape Men's Brown Shoe,Formal Shoes,Black,black,Formal,2018.0
 2382,Red Tape Black Men Formal Shoe,Formal Shoes,Black,black,Formal,2018.0
 2384,Red Tape Men Semi Black Formal Shoes,Formal Shoes,Black,black,Formal,2018.0
@@ -345,8 +337,6 @@ id,name,type,colour,main_colour,usage,year
 10294,Clarks Men Feeling Good Leather Brown Formal Shoes,Formal Shoes,Brown,brown,Formal,2012.0
 10634,Carlton London Men Black Oxford Wingtip Brogues,Formal Shoes,Black,black,Formal,2012.0
 10637,Carlton London Men Formal Black Formal Shoes,Formal Shoes,Black,black,Formal,2014.0
-11874,Franco Leone Men Casual Black Sandals,Formal Shoes,Black,black,Casual,2013.0
-11875,Franco Leone Men Casual Brown Sandals,Formal Shoes,Brown,brown,Casual,2013.0
 11888,Franco Leone Men Black Semi-Formal Shoes,Formal Shoes,Black,black,Formal,2013.0
 11920,Franco Leone Men Formal Black Shoe,Formal Shoes,Black,black,Formal,2015.0
 11921,Franco Leone Men Brown Leather Formal Shoes,Formal Shoes,Brown,brown,Formal,2015.0
@@ -446,25 +436,18 @@ id,name,type,colour,main_colour,usage,year
 59161,Fortune Men Brown Shoes,Formal Shoes,Brown,brown,Casual,2012.0
 1528,Puma Men Ferrari Black Fleece Jacket,Jackets,Black,black,Sports,2010.0
 1579,Domyos Men Grey Second Skin Jacket,Jackets,Grey,grey,Sports,2010.0
-1584,Domyos Unisex Feather-light Jacket,Jackets,White,white,Casual,2011.0
 1622,Reebok Navy Knit Rib Jacket,Jackets,Navy Blue,navy,Casual,2016.0
 1662,Nike Men Blue Windrunner Jacket,Jackets,Navy Blue,navy,Sports,2012.0
-1758,Lotto Men White Collared Jacket,Jackets,White,white,Sports,2010.0
 2031,ADIDAS Men Collared Track Jacket,Jackets,Black,black,Sports,2010.0
 4461,Nike Men Manu Show Time Black Jacket,Jackets,Black,black,Sports,2011.0
 4462,Nike Men Track Black Jacket,Jackets,Black,black,Sports,2011.0
 4847,ADIDAS Men Revo Black Jacket,Jackets,Black,black,Casual,2011.0
 4848,ADIDAS Men Revo Navy White Jacket,Jackets,Navy Blue,navy,Sports,2011.0
-6477,ADIDAS Men Top White Jacket,Jackets,White,white,Casual,2011.0
 6478,ADIDAS Men Top Grey Jacket,Jackets,Grey,grey,Casual,2011.0
-6501,ADIDAS Men Chrome White Jacket,Jackets,White,white,Casual,2011.0
 6786,Timberland Men Falmouth Cycling Jac Black Jacket,Jackets,Black,black,Casual,2011.0
 7682,Puma Men Track Black Ferrari Jacket,Jackets,Black,black,Sports,2011.0
 7683,Puma Men Windbreaker Black Ferrari Jacket,Jackets,Black,black,Sports,2011.0
-9768,ADIDAS Men Adna Black Jackets,Jackets,Black,black,Casual,2011.0
 9980,Nike Men As Sideline J Black Jackets,Jackets,Black,black,Sports,2011.0
-12809,Nike Men Hood Black Jacket,Jackets,Black,black,Sports,2011.0
-13092,ADIDAS Men Bnce T-Top White Jackets,Jackets,White,white,Casual,2011.0
 13104,ADIDAS Men Bnce T-Top Black Jackets,Jackets,Black,black,Casual,2011.0
 13105,ADIDAS Men Ess 3s Rainjkt Black Jackets,Jackets,Black,black,Sports,2011.0
 13120,ADIDAS Men Ess 3s Rainjkt Navy Blue Jackets,Jackets,Navy Blue,navy,Sports,2011.0
@@ -472,16 +455,9 @@ id,name,type,colour,main_colour,usage,year
 14309,ADIDAS Men Solid Navy Blue Jackets,Jackets,Navy Blue,navy,Casual,2011.0
 14310,ADIDAS Men Solid Grey Jackets,Jackets,Grey,grey,Casual,2011.0
 14322,ADIDAS Men Solid Black Jackets,Jackets,Black,black,Sports,2011.0
-14702,Basics Men Black Jackets,Jackets,Black,black,Casual,2011.0
 14959,Status Quo Men Solid Grey Jackets,Jackets,Grey,grey,Casual,2011.0
-15006,ADIDAS Men Solid White Jackets,Jackets,White,white,Sports,2011.0
-15007,ADIDAS Originals Men Solid Black Jackets,Jackets,Black,black,Sports,2011.0
-15008,ADIDAS Men White Jacket,Jackets,White,white,Sports,2011.0
-15020,ADIDAS Men Solid Maroon Jackets,Jackets,Maroon,burgundy,Sports,2011.0
 15319,Nike Men Solid Navy Blue Jackets,Jackets,Navy Blue,navy,Casual,2011.0
-15322,Nike Men Solid Black Jacket,Jackets,Black,black,Casual,2011.0
 15323,Nike Men Solid Grey Jacket,Jackets,Grey,grey,Casual,2011.0
-15462,Puma Men Heroes Wind Black Jackets,Jackets,Black,black,Casual,2011.0
 15464,Puma Men Frost HD Black Jackets,Jackets,Black,black,Casual,2011.0
 15601,Nike Men Football Soccer Navy Blue Jackets,Jackets,Navy Blue,navy,Sports,2011.0
 15603,Nike Men Football Soccer Black Jackets,Jackets,Black,black,Sports,2011.0
@@ -491,36 +467,22 @@ id,name,type,colour,main_colour,usage,year
 15965,Turtle Solid Men Black Jacket,Jackets,Black,black,Casual,2011.0
 15966,Turtle Solid Men Grey Jacket,Jackets,Grey,grey,Casual,2011.0
 16190,Puma Men Heroes Navy Blue Jackets,Jackets,Navy Blue,navy,Sports,2011.0
-16211,Puma Men Track Black Jackets,Jackets,Black,black,Sports,2011.0
 16220,Puma Men Heroes Black Jackets,Jackets,Black,black,Sports,2011.0
 16719,Fila Men Solid Black Jacket,Jackets,Black,black,Casual,2011.0
 17152,U.S. Polo Assn. Men Solid Black Jacket,Jackets,Black,black,Casual,2011.0
 17154,U.S. Polo Assn. Men Solid Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2016.0
-17626,ADIDAS Men Solid White Jacket,Jackets,White,white,Sports,2011.0
 17628,ADIDAS Men Solid Grey Jacket,Jackets,Charcoal,grey,Casual,2011.0
 17897,Nike Men Football Soccer Black Jacket,Jackets,Black,black,Sports,2011.0
 17898,Nike Men Casual Grey Jacket,Jackets,Grey,grey,Casual,2011.0
 17899,Nike Men Casual Black Jacket,Jackets,Black,black,Casual,2011.0
 17904,Nike Men Football Soccer Navy Blue Jacket,Jackets,Navy Blue,navy,Sports,2011.0
-18205,Probase Men Solid Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2011.0
-18491,Nike Men Sideline Black Jacket,Jackets,Black,black,Sports,2011.0
 18509,C Vox Men Bubble 1344 Black Jacket,Jackets,Black,black,Casual,2011.0
-18517,C Vox Men Ribstop 1348 Black Jacket,Jackets,Black,black,Casual,2011.0
 18518,C Vox Men Delirious Disclosure Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2011.0
 18522,C Vox Men Solid 1349 Black Jacket,Jackets,Black,black,Casual,2015.0
 18523,C Vox Men Control Freak Black Jacket,Jackets,Black,black,Casual,2011.0
-18978,ADIDAS Originals Men CR WB PS White Jacket,Jackets,White,white,Casual,2011.0
-18985,ADIDAS Originals Men ST FB Track Top White Jacket,Jackets,White,white,Casual,2011.0
 18999,ADIDAS Originals Men Adi Firebird TT Black Jacket,Jackets,Black,black,Casual,2011.0
-19241,Puma Men Lifestyle Track Black Jacket,Jackets,Black,black,Casual,2010.0
-19334,United Colors of Benetton Men Check Maroon Jacket,Jackets,Maroon,burgundy,Casual,2011.0
-19335,United Colors of Benetton Men Solid White Jacket,Jackets,White,white,Casual,2011.0
-19336,United Colors of Benetton Men Solid Grey Jacket,Jackets,Grey,grey,Casual,2011.0
-19337,United Colors of Benetton Men Stripes Black Jacket,Jackets,Black,black,Casual,2011.0
 19340,United Colors of Benetton Men Solid Black Jacket,Jackets,Black,black,Casual,2011.0
 19341,United Colors of Benetton Men Solid Grey Blazer Jacket,Jackets,Grey,grey,Casual,2011.0
-19855,U.S. Polo Assn. Men Solid Navy Blue Jackets,Jackets,Navy Blue,navy,Casual,2016.0
-19857,U.S. Polo Assn. Men Reversible Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2011.0
 19861,U.S. Polo Assn. Men Solid Black Jackets,Jackets,Black,black,Casual,2011.0
 20791,Basics Men Black Blazer Jacket,Jackets,Black,black,Casual,2011.0
 22312,Wildcraft Men Solid Black Jacket,Jackets,Black,black,Casual,2015.0
@@ -528,7 +490,6 @@ id,name,type,colour,main_colour,usage,year
 22315,Wildcraft Men Light Quilt Black Jacket,Jackets,Black,black,Casual,2012.0
 22316,Wildcraft Men Solid Grey Jacket,Jackets,Grey,grey,Casual,2011.0
 22363,ADIDAS Men Ess 3S Rain Jkt Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2011.0
-22608,Nike Men Solid Navy Blue Jacket,Jackets,Navy Blue,navy,Sports,2011.0
 23149,Quechua Men Warm Fleece Black Jacket,Jackets,Black,black,Casual,2011.0
 23962,Provogue Men Grey Sleeveless Jacket,Jackets,Grey,grey,Casual,2011.0
 24135,ADIDAS Men Black Jacket,Jackets,Black,black,Casual,2011.0
@@ -541,17 +502,13 @@ id,name,type,colour,main_colour,usage,year
 38155,Wildcraft Men Black Husky Sleeveless Jacket,Jackets,Black,black,Casual,2015.0
 39496,Wildcraft Men Black Jacket,Jackets,Black,black,Casual,2012.0
 40051,ADIDAS Men Navy Messi Track Jacket,Jackets,Navy Blue,navy,Sports,2013.0
-46412,ADIDAS Men White & Blue Jacket,Jackets,White,white,Sports,2012.0
 52023,Just Natural Unisex Black Photographers Jacket,Jackets,Black,black,Travel,2012.0
 52034,Just Natural Unisex Black Jacket,Jackets,Black,black,Casual,2012.0
 59115,Just Natural Men Navy Blue Jacket,Jackets,Navy Blue,navy,Casual,2012.0
 59117,Just Natural Men Black & Grey Reversible Jacket,Jackets,Black,black,Casual,2012.0
 59118,Just Natural Men Navy Blue Reversible Jacket,Jackets,Navy Blue,navy,Casual,2012.0
 59122,Just Natural Men Grey Jacket,Jackets,Grey,grey,Casual,2012.0
-59123,Just Natural Men Black Jacket,Jackets,Black,black,Casual,2012.0
-59126,Just Natural Men Navy Blue & Black Reversible Jacket,Jackets,Navy Blue,navy,Casual,2012.0
 59131,Just Natural Men Brown Jacket,Jackets,Brown,brown,Casual,2012.0
-59132,Just Natural Men Black Reversible Jacket,Jackets,Black,black,Casual,2012.0
 59133,Just Natural Men Brown Reversible Jacket,Jackets,Brown,brown,Casual,2012.0
 9158,Locomotive Men Cade Black Jeans,Jeans,Black,black,Casual,2011.0
 9160,Locomotive Men Cal Grey Jeans,Jeans,Grey,grey,Casual,2011.0
@@ -596,7 +553,6 @@ id,name,type,colour,main_colour,usage,year
 11323,United Colors of Benetton Men Washed Blue Jeans,Jeans,Blue,blue,Casual,2011.0
 11334,United Colors of Benetton Men Washed Navy Blue Jeans,Jeans,Navy Blue,navy,Casual,2011.0
 11341,Lee Men Light Blue Chicago Fit Jeans,Jeans,Blue,blue,Casual,2017.0
-11345,Lee Men Elvira Rinse Black Jeans,Jeans,Black,black,Casual,2011.0
 11346,Lee Men Blue Zed Fit Jeans,Jeans,Blue,blue,Casual,2013.0
 11347,Lee Men Elvira Rinse Blue Chicago Fit Jeans,Jeans,Blue,blue,Casual,2017.0
 11348,Lee Men Navy Blue Powell Fit Jeans,Jeans,Navy Blue,navy,Casual,2017.0
@@ -690,153 +646,40 @@ id,name,type,colour,main_colour,usage,year
 56847,John Players Men Blue Jeans,Jeans,Blue,blue,Casual,2012.0
 56849,John Players Men Navy Regular Fit Jeans,Jeans,Navy Blue,navy,Casual,2012.0
 58418,Levis Men Blue Jeans,Jeans,Blue,blue,Casual,2012.0
-14037,Flying Machine Men Check Blue Shirts,Shirts,Blue,blue,Casual,2016.0
-14041,Flying Machine Men Check Brown Shirts,Shirts,Brown,brown,Casual,2016.0
-14771,Arrow Men Stripes Navy Blue Shirts,Shirts,Navy Blue,navy,Formal,2013.0
 17179,U.S. Polo Assn. Men Solid White Shirt,Shirts,White,white,Casual,2016.0
-17185,U.S. Polo Assn. Men Stripes Navy Blue Shirt,Shirts,Navy Blue,navy,Casual,2016.0
-17190,U.S. Polo Assn. Men Checks Navy Blue Shirt,Shirts,Navy Blue,navy,Casual,2016.0
-17191,U.S. Polo Assn. Men Checks  Blue Shirt,Shirts,Blue,blue,Casual,2016.0
-22181,Timberland Men Blue Check Shirt,Shirts,Blue,blue,Casual,2012.0
-23034,Arrow Men Black Striped Shirt,Shirts,Black,black,Formal,2012.0
-24284,Quiksilver Men Blue Striped Shirt,Shirts,Blue,blue,Casual,2012.0
-24285,Quiksilver Men Grey Shirt,Shirts,Grey,grey,Casual,2012.0
 25529,Wrangler Men Griffith White Shirt,Shirts,White,white,Casual,2012.0
-25540,Wrangler Men Pontius Striped Blue Shirt,Shirts,Blue,blue,Casual,2012.0
 26043,John Miller Men Grey Shirt,Shirts,Grey,grey,Formal,2012.0
-26049,John Miller Men Striped Navy Blue Shirt,Shirts,Navy Blue,navy,Formal,2012.0
-26056,John Miller Men Check Black Shirt,Shirts,Black,black,Formal,2012.0
-26058,John Miller Men Gingham Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-26059,John Miller Men Gingham Black Shirt,Shirts,Black,black,Formal,2012.0
-26066,John Miller Men Striped Black Shirt,Shirts,Black,black,Formal,2012.0
-26073,John Miller Men Striped Grey Shirt,Shirts,Grey,grey,Formal,2012.0
-26107,John Miller Men Striped Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-26124,John Miller Men Check White Shirt,Shirts,White,white,Formal,2012.0
 26376,Turtle Men Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-26792,Arrow Men Blue Striped Slim Fit Shirt,Shirts,Blue,blue,Formal,2013.0
 26794,Arrow Men Grey Shirt,Shirts,Grey,grey,Formal,2013.0
 26795,Arrow Men Blue Shirt,Shirts,Blue,blue,Formal,2013.0
-26803,Arrow Men Maroon Striped Slim Fit Shirt,Shirts,Maroon,burgundy,Formal,2013.0
-27150,Mark Taylor Men Striped Brown Shirt,Shirts,Brown,brown,Formal,2012.0
-27155,Mark Taylor Men Striped White Shirt,Shirts,White,white,Formal,2012.0
 27158,Mark Taylor Men White Shirt,Shirts,White,white,Formal,2012.0
-27546,Scullers Men Check Black Shirt,Shirts,Black,black,Casual,2012.0
 27553,Scullers Men Navy Blue Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-27563,Scullers Men Checked Blue Shirt,Shirts,Blue,blue,Casual,2012.0
-27567,Scullers Men Striped Black Shirt,Shirts,Black,black,Casual,2012.0
-28805,Denizen Men Check Blue Shirt,Shirts,Blue,blue,Casual,2012.0
-28807,Denizen Men Check Brown Shirt,Shirts,Brown,brown,Casual,2012.0
-29278,Wrangler Men Aaron Check Blue Shirt,Shirts,Blue,blue,Casual,2012.0
 29288,Wrangler Men Griffith Black Shirt,Shirts,Black,black,Casual,2012.0
-29322,Probase Men Check Maroon Shirt,Shirts,Maroon,burgundy,Casual,2012.0
-29371,Genesis Men Striped Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-29384,Genesis Men Striped Maroon Shirt,Shirts,Maroon,burgundy,Formal,2012.0
 29390,Genesis Men Maroon Shirt,Shirts,Maroon,burgundy,Formal,2012.0
-29629,Indigo Nation Men Check Black Shirt,Shirts,Black,black,Formal,2012.0
-29653,Indigo Nation Men Striped Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-29711,John Miller Men Check Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-29797,Basics Men Navy Checked Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-29826,Basics Men Maroon Checked Shirt,Shirts,Maroon,burgundy,Casual,2012.0
-29835,Basics Men Brown Checked Slim Fit Shirt,Shirts,Brown,brown,Casual,2012.0
-30794,Fabindia Men Printed White Shirt,Shirts,White,white,Ethnic,2012.0
-31027,Arrow New York Men White Striped Slim Fit Shirt,Shirts,White,white,Formal,2012.0
-31028,Arrow New York Men Check Navy Blue Slim Fit Shirt,Shirts,Navy Blue,navy,Formal,2012.0
 31039,Arrow Sport Men White Shirt,Shirts,White,white,Casual,2012.0
 31619,Indigo Nation Men Maroon Shirt,Shirts,Maroon,burgundy,Formal,2012.0
-31620,Indigo Nation Men Grey Shirt,Shirts,Grey,grey,Formal,2012.0
-31634,Indigo Nation Men Striped Black Shirt,Shirts,Black,black,Formal,2012.0
 31644,Indigo Nation Men Black Shirt,Shirts,Black,black,Formal,2012.0
-31661,Indigo Nation Men Printed Blue Shirt,Shirts,Blue,blue,Casual,2012.0
-32767,John Miller Men Striped White Shirt,Shirts,White,white,Formal,2012.0
-33056,U.S.Polo Assn. Men Striped Navy Blue Shirt,Shirts,Navy Blue,navy,Formal,2012.0
 33057,U.S. Polo Assn. Denim Co. Men Black Shirt,Shirts,Black,black,Casual,2012.0
-33062,U.S. Polo Assn. Denim Co. Men Blue Check Shirt,Shirts,White,white,Casual,2012.0
 33234,Arrow Men Auto Press Grey Shirt,Shirts,Grey,grey,Formal,2013.0
-33242,Arrow Men White Check Shirt,Shirts,White,white,Formal,2012.0
-33243,Arrow Men Navy Blue Check Shirt,Shirts,White,white,Formal,2012.0
 33244,Arrow Men Blue Slim Fit Shirt,Shirts,Blue,blue,Formal,2012.0
 33245,Arrow Men Grey Slim Fit Shirt,Shirts,Grey,grey,Formal,2012.0
-33248,Arrow Men White Striped Shirt,Shirts,White,white,Formal,2012.0
-33250,Arrow Men  Green & Blue Check Shirt,Shirts,White,white,Formal,2012.0
-33296,Arrow Sport Men Check Navy Blue Slim Fit Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-33297,Arrow Sport Men Blue Striped Slim Fit Shirt,Shirts,Blue,blue,Casual,2012.0
-33298,Arrow Sport Men White Striped Shirt,Shirts,White,white,Casual,2012.0
-33326,Arrow New York Men Grey Striped Slim Fit Shirt,Shirts,Grey,grey,Formal,2012.0
-33554,Wrangler Men Exeter Check Navy Blue Shirt,Shirts,Navy Blue,navy,Casual,2012.0
 36852,Spykar Men Passion Blue Shirt,Shirts,Blue,blue,Casual,2013.0
-36857,Spykar Men Cult White Shirt,Shirts,White,white,Casual,2012.0
-37117,Wills Lifestyle Men Blue Striped Shirt,Shirts,Blue,blue,Formal,2012.0
-37119,Wills Classic Men White Striped Shirt,Shirts,White,white,Formal,2012.0
-37129,Wills Lifestyle Men White Check Shirt,Shirts,White,white,Formal,2012.0
 37133,Wills Lifestyle Men ClubLife Black Shirt,Shirts,Black,black,Formal,2012.0
-37726,John Players Men Soft Check Shirt,Shirts,Blue,blue,Casual,2012.0
-37732,John Players Men White Check Shirt,Shirts,White,white,Casual,2012.0
-37745,John Players Men Striped White Shirt,Shirts,White,white,Casual,2012.0
-37750,John Players Men Blue Check Shirt,Shirts,Blue,blue,Casual,2012.0
-37757,John Players Men White & Blue Striped Shirt,Shirts,White,white,Casual,2013.0
-37790,John Players Men Striped Grey Green Shirt,Shirts,Grey,grey,Formal,2012.0
-37792,John Players Men Gingham Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-37794,John Players Men Stripes Brown Shirt,Shirts,Brown,brown,Formal,2012.0
-37795,John Players Men Check White & Green Shirt,Shirts,White,white,Formal,2012.0
-37800,John Players Men Striped Orange Shirt,Shirts,White,white,Formal,2012.0
-37801,John Players Men Stripes Black Shirt,Shirts,Black,black,Formal,2012.0
 37804,John Players Men Navy Blue Linen Shirt,Shirts,Navy Blue,navy,Formal,2012.0
 37805,John Players Men White Shirt,Shirts,White,white,Formal,2012.0
-37808,John Players Men Satin Striped Shirt,Shirts,Navy Blue,navy,Formal,2012.0
-37809,John Players Men Satin Stripes Blue Shirt,Shirts,Blue,blue,Casual,2012.0
 37812,John Players Men Navy Blue Shirt,Shirts,Navy Blue,navy,Formal,2012.0
-38973,Arrow New York Men Grey Check Slim Fit Shirt,Shirts,Grey,grey,Formal,2012.0
-38974,Arrow New York Men Black Check Slim Fit Shirt,Shirts,Black,black,Formal,2012.0
-38980,Arrow Men Blue Check Shirt,Shirts,Blue,blue,Formal,2012.0
-39071,Arrow Sport Men Blue & White Check Shirt,Shirts,Blue,blue,Casual,2012.0
-39781,Peter England Men Striped White Formal Shirt,Shirts,White,white,Formal,2012.0
-39786,Peter England Men Blue Formal Shirt,Shirts,Blue,blue,Formal,2012.0
-39800,Peter England Men Navy Blue Formal Shirts,Shirts,Navy Blue,navy,Formal,2012.0
 39801,Peter England Men Blue Shirt,Shirts,Blue,blue,Formal,2013.0
-41552,Probase Blue & Black Checked Slim Fit Casual Shirt,Shirts,Blue,blue,Casual,2015.0
-41591,Basics Men Blue Striped Shirt,Shirts,Blue,blue,Casual,2012.0
 41605,Basics Men Grey Shirt,Shirts,Grey,grey,Casual,2012.0
-41636,Mark Taylor Men Maroon Striped Shirt,Shirts,Burgundy,burgundy,Formal,2012.0
-43033,Scullers Men Blue Striped Shirt,Shirts,Blue,blue,Formal,2012.0
 43481,French Connection Men Black Shirt,Shirts,Black,black,Casual,2016.0
-43483,French Connection Men Maroon Check Shirt,Shirts,Maroon,burgundy,Casual,2012.0
-43486,French Connection Men Grey Check Shirt,Shirts,Grey,grey,Casual,2012.0
-43487,French Connection Men Navy Blue Check Shirt,Shirts,Blue,blue,Casual,2012.0
-43904,Arrow Sport Men Blue Check Shirt,Shirts,Blue,blue,Casual,2012.0
-43960,Indigo Nation Men Grey Striped Shirt,Shirts,Grey,grey,Formal,2012.0
-44310,Indian Terrain Men Blue Check Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-46362,Locomotive Men Lavender And Grey Check Shirt,Shirts,Maroon,burgundy,Casual,2012.0
-48362,French Connection Men Navy Blue Check Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-48367,French Connection Men White & Black Check Shirt,Shirts,White,white,Casual,2012.0
-48371,French Connection Men Black Check Shirt,Shirts,Black,black,Casual,2012.0
-51403,Myntra Men Blue and White Check Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-51407,Myntra Men Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-51410,Myntra Men White and Navy Blue Check Shirt,Shirts,White,white,Formal,2012.0
 51418,Myntra Men Grey Shirt,Shirts,Grey,grey,Casual,2012.0
 53211,Mark Taylor Men Blue Shirt,Shirts,Blue,blue,Formal,2012.0
-53783,Puma Men Navy Blue Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-54200,Highlander Men Navy Blue Check Shirt,Shirts,Navy Blue,navy,Casual,2012.0
 54252,Black Coffee Men White Shirt,Shirts,White,white,Formal,2012.0
 54280,Black Coffee Men Grey Shirt,Shirts,Grey,grey,Formal,2012.0
-55595,Peter England Men Brown Check Shirt,Shirts,White,white,Casual,2012.0
 56771,Horsefly Men Grey Shirt,Shirts,Grey,grey,Casual,2012.0
-56855,John Players Men Blue Shirt,Shirts,Blue,blue,Party,2012.0
-57275,French Connection Men Blue & White Check Shirt,Shirts,Blue,blue,Casual,2012.0
-57280,French Connection Men Black & White Shirt,Shirts,White,white,Casual,2012.0
 57283,French Connection Men Burgundy Shirt,Shirts,Burgundy,burgundy,Casual,2012.0
-57297,French Connection Men Purple Checks Shirt,Shirts,White,white,Casual,2012.0
 58394,Locomotive Men Charcoal Shirt,Shirts,Charcoal,grey,Casual,2012.0
-58793,Highlander Men Blue & Red Striped Shirt,Shirts,Blue,blue,Smart Casual,2012.0
-58796,Highlander Men Navy Blue & Red Striped Shirt,Shirts,Navy Blue,navy,Smart Casual,2012.0
-58800,Highlander Men Blue Check Shirt,Shirts,Navy Blue,navy,Casual,2012.0
-58807,Highlander Men Navy Blue Striped Shirt,Shirts,Navy Blue,navy,Smart Casual,2012.0
 59294,U.S. Polo Assn. Men Blue Shirt,Shirts,Blue,blue,Casual,2012.0
-59297,U.S. Polo Assn. Men White & Navy Blue Shirt,Shirts,White,white,Casual,2012.0
-59305,U.S. Polo Assn. Denim Co. Men Red & Navy Blue Shirt,Shirts,Blue,blue,Casual,2012.0
-59444,Arrow Men Striped Grey Slim Fit Shirt,Shirts,Grey,grey,Formal,2012.0
 59445,Arrow Men White Shirt,Shirts,White,white,Formal,2012.0
-59452,Arrow New York Men Blue Check Slim Fit Shirt,Shirts,Blue,blue,Formal,2012.0
-59454,Arrow New York Men Black Check Shirt,Shirts,Black,black,Formal,2012.0
 4785,ADIDAS Men's Ess 3s Chelse Grey Black Short,Shorts,Grey,grey,Sports,2011.0
 4787,ADIDAS Men's Bas Esx Black Short,Shorts,Black,black,Sports,2011.0
 4808,ADIDAS Men's Prophecy Black Yellow Short,Shorts,Black,black,Sports,2011.0
@@ -848,12 +691,10 @@ id,name,type,colour,main_colour,usage,year
 7875,Proline Men Black Comfort Fit Sports Shorts,Shorts,Black,black,Sports,2011.0
 7882,Proline Men Black Comfort Fit Shorts,Shorts,Black,black,Casual,2011.0
 7883,Proline Men Grey Sports Shorts,Shorts,Grey,grey,Sports,2011.0
-7902,Proline Men Brown & Blue Checked Shorts,Shorts,Brown,brown,Casual,2011.0
 7935,Puma Men Jersey Black Short,Shorts,Black,black,Sports,2011.0
 8397,ADIDAS Men Adna 3s Shrt Kn Grey Shorts,Shorts,Grey,grey,Sports,2011.0
 9075,ADIDAS Men Cr_Ess 3s34pan Black Short,Shorts,Black,black,Sports,2011.0
 9079,ADIDAS Men Adna 3s Shrt Kn Black Shorts,Shorts,Black,black,Sports,2011.0
-9346,Puma Men Checks Navy Blue Shorts,Shorts,Navy Blue,navy,Casual,2011.0
 9508,Puma Men Bermudas Black Shorts,Shorts,Black,black,Casual,2011.0
 9529,Puma Men's Ess Woven Grey Shorts,Shorts,Grey,grey,Casual,2012.0
 9685,ADIDAS Men Cress 3s3 4 Pan White Capris,Shorts,White,white,Casual,2011.0
@@ -871,38 +712,22 @@ id,name,type,colour,main_colour,usage,year
 14024,Nike Men Solid Black Shorts,Shorts,Black,black,Sports,2011.0
 14319,ADIDAS Men Solid White Shorts,Shorts,White,white,Sports,2012.0
 14321,ADIDAS Men Solid Navy Blue Shorts,Shorts,Navy Blue,navy,Sports,2011.0
-14931,Status Quo Men Check Navy Blue Shorts,Shorts,Navy Blue,navy,Casual,2011.0
-14932,Status Quo Men Check Black Shorts,Shorts,Black,black,Casual,2011.0
 14940,Status Quo Men Solid Black Shorts,Shorts,Black,black,Casual,2011.0
 14941,Status Quo Men Solid White Shorts,Shorts,White,white,Casual,2011.0
 15331,Nike Men Solid White Shorts,Shorts,White,white,Sports,2012.0
-15467,Puma Men Logo Bermuda Black Shorts,Shorts,Black,black,Casual,2011.0
 15481,Puma Men Solid Black Short,Shorts,Black,black,Casual,2011.0
 15609,Nike Men Trainng Grey Shorts,Shorts,Grey,grey,Sports,2012.0
 15644,Nike Men As Df Crckt Navy Blue Shorts,Shorts,Navy Blue,navy,Sports,2014.0
 15645,Nike Black Dri-fit Cotton     Cricket  Shorts,Shorts,Black,black,Sports,2014.0
-18005,Puma Men Long Logo Black Bermuda,Shorts,Black,black,Sports,2011.0
-18867,Puma Men Solid Grey Knits Panel Shorts,Shorts,Grey,grey,Casual,2011.0
-19419,Quiksilver Men Black Printed Shorts,Shorts,Black,black,Casual,2011.0
 19430,Quiksilver Men Grey Hammonds Cargo Shorts,Shorts,Grey,grey,Casual,2012.0
-19431,Quiksilver Men Grey Ashland Cargo Shorts,Shorts,Grey,grey,Casual,2012.0
-19481,Quiksilver Men Striped Black Shorts,Shorts,Black,black,Casual,2012.0
-19688,United Colors of Benetton Men Navy Blue Check Shorts,Shorts,Navy Blue,navy,Casual,2011.0
 22607,Nike Men Navy Blue Shorts,Shorts,Navy Blue,navy,Sports,2011.0
 22814,Manchester United Men Navy Blue Shorts,Shorts,Navy Blue,navy,Casual,2012.0
 22987,2go Active Gear USA Men Grey Ted Shorts,Shorts,Grey,grey,Sports,2016.0
 22988,2go Active Gear USA Men Black John Shorts,Shorts,Black,black,Sports,2016.0
-25029,Nike Men Black Speed Fly Shorts,Shorts,Black,black,Sports,2011.0
 25039,Nike Men T90 Black Shorts,Shorts,Black,black,Sports,2011.0
 26240,Proline Grey Shorts,Shorts,Grey,grey,Sports,2012.0
 26310,Proline Black Sports Shorts,Shorts,Black,black,Sports,2012.0
-26519,Arrow Sport Men Navy Blue Check Shorts,Shorts,Navy Blue,navy,Casual,2012.0
 27625,Scullers Men Grey Shorts,Shorts,Grey,grey,Casual,2012.0
-27628,Scullers Men Check Navy Blue Shorts,Shorts,Navy Blue,navy,Casual,2012.0
-27629,Scullers Men Check Brown Shorts,Shorts,Brown,brown,Casual,2012.0
-28138,Jockey SPORT Men Black Knit Sport Shorts 9411,Shorts,Black,black,Casual,2016.0
-28140,Jockey SPORT Men Navy Blue Shorts 9411,Shorts,Navy Blue,navy,Casual,2016.0
-28142,Jockey 24 x 7 Men Grey Melange Lounge Shorts 9426,Shorts,Grey Melange,grey,Casual,2016.0
 28143,Jockey 24 x 7 Men Navy Blue Knit Sport Shorts 9426,Shorts,Navy Blue,navy,Casual,2016.0
 28497,Urban Yoga Men Grey Shorts,Shorts,Grey,grey,Sports,2012.0
 28498,Urban Yoga Men Black Shorts,Shorts,Black,black,Sports,2012.0
@@ -917,7 +742,6 @@ id,name,type,colour,main_colour,usage,year
 28611,Nike Men Fly Black Shorts,Shorts,Black,black,Sports,2012.0
 28627,Nike Men Longer Knit Black Shorts,Shorts,Black,black,Sports,2012.0
 28640,Nike Men Victor Woven Black Shorts,Shorts,Black,black,Sports,2012.0
-29690,Indigo Nation Men Check Charcoal Shorts,Shorts,Charcoal,grey,Casual,2012.0
 30595,Nike Men Woven Grey Shorts,Shorts,Grey,grey,Sports,2012.0
 30598,Nike Men Hustle Reversible Black Shorts,Shorts,Black,black,Sports,2012.0
 30634,Nike Men Black Shorts,Shorts,Black,black,Casual,2012.0
@@ -937,50 +761,30 @@ id,name,type,colour,main_colour,usage,year
 32445,Adidas Men Black Shorts,Shorts,Black,black,Sports,2014.0
 32448,ADIDAS Men Navy Blue 3/4 Length Pants,Shorts,Navy Blue,navy,Sports,2012.0
 32449,ADIDAS Men White 3/4 Length Pants,Shorts,White,white,Sports,2012.0
-32487,Proline Grey Melange Shorts,Shorts,Grey Melange,grey,Sports,2012.0
 32648,Nike Black Legacy Woven     Training  Shorts,Shorts,Black,black,Sports,2015.0
 34249,Proline Black Lounge Shorts S11-BK/SGML,Shorts,Black,black,Casual,2013.0
 34250,Proline Charcoal Grey Shorts,Shorts,Charcoal,grey,Sports,2013.0
 34251,Proline Navy Shorts,Shorts,Navy Blue,navy,Sports,2013.0
 38562,Nike Men Varsity Black Shorts,Shorts,Black,black,Sports,2012.0
-38567,Nike Men Black Reflective Shorts,Shorts,Black,black,Casual,2012.0
 38568,Nike Men Black Running Shorts,Shorts,Black,black,Casual,2012.0
 38582,Nike Men Black Breakline Med Shorts,Shorts,Black,black,Casual,2012.0
 39080,Arrow Sport Men Brown Cargo Shorts,Shorts,Brown,brown,Casual,2012.0
 40046,ADIDAS Men Berty Black Shorts,Shorts,Black,black,Casual,2014.0
 40082,ADIDAS Men Navy Blue Short,Shorts,Navy Blue,navy,Casual,2014.0
 40085,ADIDAS Men White Chelsea Shorts,Shorts,White,white,Casual,2014.0
-41695,Superman Men Navy Blue Printed Shorts,Shorts,Navy Blue,navy,Casual,2012.0
-41696,Superman Men Black Printed Shorts,Shorts,Black,black,Casual,2012.0
-41700,DC Comics Men Black Printed Shorts,Shorts,Black,black,Casual,2012.0
-41701,DC Comics Men Navy Blue Printed Shorts,Shorts,Navy Blue,navy,Casual,2012.0
 42105,ADIDAS Men Grey Aess Hsj Shorts,Shorts,Grey,grey,Casual,2013.0
 42119,ADIDAS Men Navy Blue 3/4 Pant,Shorts,Navy Blue,navy,Casual,2012.0
 43044,Nike Men Charcoal Grey Shorts,Shorts,Charcoal,grey,Casual,2012.0
 43051,Nike Men White FFF Shorts,Shorts,White,white,Sports,2012.0
 43052,Nike Men Navy Blue Legacy Shorts,Shorts,Navy Blue,navy,Casual,2012.0
-44304,Indian Terrain Men Grey Shorts,Shorts,Grey,grey,Casual,2012.0
 44309,Indian Terrain Men Brown Shorts,Shorts,Brown,brown,Casual,2012.0
 44627,Nike Men Grey 3/4 Length Pants,Shorts,Grey,grey,Casual,2012.0
-44871,Puma Men Navy Blue Jamaica Jam Shorts,Shorts,Navy Blue,navy,Casual,2013.0
-44872,Puma Men White Jamaica Jam Shorts,Shorts,White,white,Casual,2012.0
-44902,Puma Men  Black Shorts,Shorts,Black,black,Casual,2012.0
 44906,Puma Men White 3/4 Length Pants,Shorts,White,white,Casual,2012.0
-44918,Puma Men White Shorts,Shorts,White,white,Casual,2012.0
 45488,Fila Men Navy Blue Shorts,Shorts,Navy Blue,navy,Sports,2012.0
-46400,ADIDAS Men Grey Shorts,Shorts,Grey Melange,grey,Casual,2012.0
-49956,Hanes Men Black Panelled 3/4th Pants,Shorts,Black,black,Casual,2016.0
-49957,Hanes Men Grey Panelled 3/4th Pants,Shorts,Grey Melange,grey,Casual,2016.0
 49958,Hanes Men Black Athletic 3/4th Pants,Shorts,Black,black,Casual,2016.0
-50663,Chromozome Men Black Soccer Shorts,Shorts,Black,black,Sports,2016.0
-50664,Chromozome Men Grey Melange Soccer Shorts S-5066,Shorts,Charcoal,grey,Sports,2016.0
-50665,Chromozome Men Navy Blue Soccer Shorts,Shorts,Navy Blue,navy,Sports,2016.0
 51378,Myntra Men Brown Shorts,Shorts,Brown,brown,Casual,2012.0
 51379,Myntra Men Grey Shorts,Shorts,Grey,grey,Casual,2012.0
 51381,Myntra Men Navy Blue Shorts,Shorts,Navy Blue,navy,Casual,2012.0
-51396,Myntra Men Navy Blue Check Shorts,Shorts,Navy Blue,navy,Casual,2012.0
-51397,Myntra Men Blue Check Shorts,Shorts,White,white,Casual,2012.0
-51398,Myntra Men Green Check Shorts,Shorts,White,white,Casual,2012.0
 52529,Pepe Jeans Men Grey 3/4 Length Pants,Shorts,Grey,grey,Casual,2012.0
 54918,Do u speak green Men Brown 3/4th Pant,Shorts,Brown,brown,Casual,2012.0
 56821,John Players Men Brown Shorts,Shorts,Brown,brown,Casual,2012.0
@@ -1134,179 +938,79 @@ id,name,type,colour,main_colour,usage,year
 54534,F Sports Men White Cyber Sports Shoes,Sports Shoes,White,white,Sports,2012.0
 58200,Puma Men Black Sports Shoes,Sports Shoes,Black,black,Sports,2012.0
 59013,Skechers Men Navy Blue Sports Shoes,Sports Shoes,Navy Blue,navy,Casual,2012.0
-8395,ADIDAS Men Sf Str Slv Fs Ca Grey Sweaters,Sweaters,Grey,grey,Sports,2011.0
-8832,Spykar Men Rts Grey White Pullover Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 8833,Spykar Men Rts Vneck Black Black Sweaters,Sweaters,Black,black,Casual,2011.0
 9874,Spykar Men Rts Style Live Ride Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
-9945,ADIDAS Men Frnt Str Navy Blue Sweaters,Sweaters,Navy Blue,navy,Sports,2011.0
-9946,ADIDAS Men Frnt Str Black Sweaters,Sweaters,Black,black,Sports,2011.0
-10568,Puma Men Knitted Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-11074,Scullers Men Stripes Blue Sweaters,Sweaters,Black,black,Casual,2011.0
-11076,Scullers Men Stripes Black Sweaters,Sweaters,Black,black,Casual,2011.0
-11078,Scullers Men Stripes Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-11175,Scullers Men Stripes White Sweaters,Sweaters,White,white,Casual,2011.0
 11397,United Colors of Benetton Men Light WinterSweater Black Sweaters,Sweaters,Black,black,Casual,2011.0
-11529,United Colors Of Benetton Men Heavy Winter Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-12917,Spykar Men Stripe White Sweaters,Sweaters,White,white,Casual,2011.0
-13049,Spykar Men Stripes Black Sweaters,Sweaters,Black,black,Casual,2011.0
 13093,ADIDAS Men Badge P/O Black Sweaters,Sweaters,Black,black,Casual,2011.0
 13094,ADIDAS Men Badge P/O Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 13714,Proline Black Sleeveless Sweater,Sweaters,Black,black,Casual,2011.0
-13786,Proline Grey Sweater with Knitted Stripes,Sweaters,Grey,grey,Casual,2011.0
-13789,Proline Grey Striped Sweater,Sweaters,Grey,grey,Casual,2011.0
-13803,Proline Blue Patterned Sleeveless Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-13812,Proline Navy Striped Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-13826,Indigo Nation Men Stripes Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
 13827,Indigo Nation Men Solid Black Sweaters,Sweaters,Black,black,Casual,2011.0
 13828,Indigo Nation Men Solid Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
-13830,Indigo Nation Men Stripes Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-13831,Indigo Nation Men Stripes Maroon Sweaters,Sweaters,Maroon,burgundy,Casual,2011.0
-14085,Flying Machine Men Check White Sweaters,Sweaters,White,white,Casual,2011.0
-14086,Flying Machine Men Checks Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 14089,Flying Machine Men Solid Black Sweaters,Sweaters,Black,black,Casual,2011.0
-14318,ADIDAS Men Stripes Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-14990,ADIDAS Men Solid Black Sweaters,Sweaters,Black,black,Casual,2011.0
-14994,ADIDAS Men Check Black Sweaters,Sweaters,Black,black,Casual,2011.0
-14995,ADIDAS Men Solid Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 14997,ADIDAS Men Solid Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
-15003,ADIDAS Men Stripes Solid Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 15177,Arrow Sport Men Solid Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
 15184,Arrow Sport Men Solid Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 15185,Arrow Sport Men Solid Black Sweaters,Sweaters,Black,black,Casual,2011.0
-15329,Nike Men Solid White Sweaters,Sweaters,White,white,Sports,2011.0
-15701,Spykar Men Stripes Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-15989,Turtle Stripes Men White Sweaters,Sweaters,White,white,Casual,2011.0
-16000,Turtle Stripes Men Black Sweaters,Sweaters,Black,black,Casual,2011.0
 16003,Turtle Solid Men Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-16004,Turtle Stripes Men Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
 16192,Puma Men Knitted Vest Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
-16194,Puma Men Stripped SL Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
 16219,Puma Men ILP Black Sweater,Sweaters,Black,black,Casual,2011.0
-16661,Fila Men Blanc Black Sweater,Sweaters,Black,black,Casual,2011.0
 16724,Fila Men AbeII Black Sweater,Sweaters,Black,black,Casual,2011.0
 16915,Spykar Men Black Sweater,Sweaters,Black,black,Casual,2011.0
-16916,Spykar Men Stripes White Sweaters,Sweaters,White,white,Casual,2011.0
-16925,Spykar Men Stripes Navy Blue Sweaters,Sweaters,Navy Blue,navy,Casual,2011.0
 16927,Spykar Men Solid Charcoal Sweaters,Sweaters,Charcoal,grey,Casual,2011.0
 16928,Spykar Men Solid Black Sweater,Sweaters,Black,black,Casual,2011.0
-17194,U.S. Polo Assn. Men Stripes Black Sweater,Sweaters,Black,black,Casual,2011.0
-17196,U.S. Polo Assn. Men Stripes Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2016.0
-17198,U.S. Polo Assn. Men Solid Black Sweater,Sweaters,Black,black,Casual,2016.0
-17199,U.S. Polo Assn. Men Solid Grey Sweater,Sweaters,Grey,grey,Casual,2016.0
 17290,Spykar Men's Solid Sweater,Sweaters,Grey,grey,Casual,2011.0
-18312,Wills Sport Men Grey Striped Sweater,Sweaters,Grey,grey,Casual,2011.0
-18313,Wills Lifestyle Men Grey Striped Sweater,Sweaters,Grey,grey,Casual,2013.0
-18499,Puma Men Striped Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
 18571,Puma Men Solid Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
-18628,Puma Men Knitted Chocolate Brown Sweaters,Sweaters,Brown,brown,Casual,2011.0
 18968,United Colors of Benetton Men Solid Black Sweater,Sweaters,Black,black,Casual,2011.0
 19516,United Colors of Benetton Men Black  Sweater,Sweaters,Black,black,Casual,2011.0
 19517,United Colors of Benetton Men Solid Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
-19519,United Colors of Benetton Men Stripes Black Sweater,Sweaters,Black,black,Casual,2011.0
-19522,United Colors of Benetton Men Check Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-19523,United Colors of Benetton Men Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
-19525,United Colors of Benetton Men Check Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
-19526,United Colors of Benetton Men Striped Black Sweater,Sweaters,Black,black,Casual,2011.0
-19530,United Colors of Benetton Men Stripes Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
 19533,United Colors of Benetton Men Solid Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-19809,U.S. Polo Assn. Men Striped Grey Sweaters,Sweaters,Grey,grey,Casual,2011.0
-19822,U.S. Polo Assn. Men Solid Charcoal Sweater,Sweaters,Charcoal,grey,Casual,2011.0
-19964,United Colors of Benetton Men Stripes Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
 19965,United Colors Of Benetton Men Black Sweater,Sweaters,Black,black,Casual,2011.0
 19967,United Colors of Benetton Men Maroon Sweaters,Sweaters,Maroon,burgundy,Casual,2011.0
 20217,Wrangler Men Contrast Rib Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
 20220,Wrangler Men Rib Navy Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
 20221,Wrangler Men Rib Charcoal Sweater,Sweaters,Charcoal,grey,Casual,2011.0
 20383,Spykar Men Solid White Sweater,Sweaters,White,white,Casual,2011.0
-20787,Genesis Men Solid Black Sweater,Sweaters,Black,black,Casual,2011.0
-20788,Genesis Men Solid Maroon Sweater,Sweaters,Maroon,burgundy,Casual,2011.0
 20789,Genesis Men Solid Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
 21110,s.Oliver Men Solid Charcoal Sweater,Sweaters,Charcoal,grey,Casual,2011.0
 21119,s.Oliver Men Black Sweater,Sweaters,Black,black,Casual,2011.0
 21124,s.Oliver Men Solid Black Sweater,Sweaters,Black,black,Casual,2011.0
-22328,John Players Men Stripes Navy Blue Sweater,Sweaters,Navy Blue,navy,Casual,2011.0
-22329,John Players Men Check Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
 22348,John Players Men Solid Grey Sweater,Sweaters,Grey,grey,Casual,2011.0
 22625,Nike Men Solid Black Sweater,Sweaters,Black,black,Sports,2011.0
 22626,Nike Men Solid Grey Sweater,Sweaters,Grey,grey,Sports,2011.0
 22627,Nike Men White Sweater,Sweaters,White,white,Sports,2011.0
-23067,Arrow Men Brown Striped Sweater,Sweaters,Brown,brown,Casual,2011.0
-23069,Arrow Sport Men Black Check Sweater,Sweaters,Black,black,Casual,2011.0
 23071,Arrow Men Black Sweater,Sweaters,Black,black,Casual,2011.0
 23668,Spykar Men Black Sweaters,Sweaters,Black,black,Casual,2011.0
 23951,Provogue Men Black Sweater,Sweaters,Black,black,Casual,2011.0
-1603,Reebok Men Hoops Athletic Navy Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2010.0
-1895,FIFA Men Full Sleeves Hoody Sweatshirt,Sweatshirts,Black,black,Casual,2010.0
 2286,Nike Men Black Sweatshirt,Sweatshirts,Black,black,Sports,2010.0
 9684,ADIDAS Men Cress Logohood Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-9970,Nike Men As Squad Ft C Black Sweatshirts,Sweatshirts,Black,black,Sports,2011.0
 9973,Nike Men As Arsenal Co White Sweatshirts,Sweatshirts,White,white,Sports,2011.0
 9976,Nike Men Manu Core Black Sweatshirts,Sweatshirts,Black,black,Sports,2011.0
 9992,Nike Men As Squad Flc Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Sports,2011.0
-10371,United Colors of Benetton Men Printed Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 11246,Urban Yoga Unisex Solid Grey Sweatshirts,Sweatshirts,Grey,grey,Sports,2011.0
-11276,Nike Men Running Maroon Sweatshirt,Sweatshirts,Maroon,burgundy,Sports,2011.0
-11399,United Colors of Benetton Men Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-11402,United Colors of Benetton Men Winter Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
 11408,United Colors of Benetton Men Light Winter Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
-11416,United Colors of Benetton Men Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-12049,Spykar Men Solid Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-12534,Puma Men Printed Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
 12806,Nike Men Zip Grey Sweatshirts,Sweatshirts,Grey,grey,Sports,2011.0
 13089,ADIDAS Men Lfc Auth Hood Grey Sweatshirts,Sweatshirts,Grey,grey,Sports,2011.0
-13091,ADIDAS Men Cr_Ess 3sfzhood Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-13102,ADIDAS Men Sf Striped Hood White Sweatshirts,Sweatshirts,White,white,Casual,2011.0
-13103,ADIDAS Men Sf Striped Hood Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
-13519,Spykar Men Stripes White Sweatshirts,Sweatshirts,White,white,Casual,2011.0
 13800,Proline Mens Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-13833,Puma Men Printed Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
 13999,Nike Men Solid Black Jackets,Sweatshirts,Black,black,Sports,2011.0
-14108,Flying Machine Men Printed Brown Sweatshirts,Sweatshirts,Brown,brown,Casual,2011.0
-14110,Flying Machine Men Printed Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
-14306,ADIDAS Men Printed Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
-14307,ADIDAS Men Printed White Sweatshirts,Sweatshirts,White,white,Casual,2011.0
 14316,ADIDAS Men Solid Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
 14581,United Colors of Benetton Men Solid Brown Sweatshirts,Sweatshirts,Brown,brown,Casual,2011.0
-14984,ADIDAS Men Real Madrid Black Sweatshirts,Sweatshirts,Black,black,Sports,2011.0
 14987,ADIDAS Men Solid Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
-14988,ADIDAS Men Solid Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-15015,ADIDAS Men Printed Black Sweatshirts,Sweatshirts,Black,black,Sports,2011.0
-15041,ADIDAS Men Printed Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
 15320,Nike Men Solid Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
-15324,Nike Men Printed White Sweatshirts,Sweatshirts,White,white,Sports,2011.0
 15600,Nike Men Casual Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
 15602,Nike Men Casual Black Sweatshirts,Sweatshirts,Black,black,Casual,2012.0
 15619,Nike Men AS Squad FT FZ Hoody Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-15621,Nike Men AS EM BE True Cricket Crew White Sweatshirts,Sweatshirts,White,white,Sports,2011.0
 15625,Nike Men AS Squad FT LS Crew Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2012.0
-15627,Nike Men AS Squad FT PO Hoody Graph Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
 15628,Nike Men AS Squad FT FZ Hoody Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 15629,Nike Men AS Squad Fleece FZ Hoody Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
-16202,Puma Men Logo Hooded Black SweatShirt,Sweatshirts,Black,black,Casual,2011.0
-16207,Puma Men Cheveron Wording Grey SweatShirt,Sweatshirts,Grey,grey,Casual,2011.0
-16208,Puma Men Cheveron Wording Black SweatShirt,Sweatshirts,Black,black,Casual,2011.0
-16228,Puma Men Logo Crew  Grey SweatShirt,Sweatshirts,Grey,grey,Casual,2011.0
-16229,Puma Men Logo Crew  Black SweatShirt,Sweatshirts,Black,black,Casual,2011.0
 16231,Puma Men Ess Hooded Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 16232,Puma Men Ess Hooded Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 16233,Puma Men Ess Crew Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-16275,Free Authority Men Stripes Purple Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
-16276,Batman Men Batman Navy Blue Sweatshirts,Sweatshirts,Navy Blue,navy,Casual,2011.0
-16278,Pink Floyd Men Pink Floyd Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-16280,Beatles Men Beatles Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
-16281,Batman Men Batman Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-16282,Superman Men White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-16443,Levis Men Printed Black Sweatshirts,Sweatshirts,Black,black,Casual,2011.0
 16445,Levis Men Solid Grey Sweatshirts,Sweatshirts,Grey,grey,Casual,2011.0
-16556,Basics Men Grey Printed Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-16557,Basics Men Navy Printed Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
-16664,Fila Men Squid Black Sweater,Sweatshirts,Black,black,Casual,2011.0
 16903,Status Quo Men Solid Dark Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 16906,Status Quo Men Solid Maroon Sweatshirt,Sweatshirts,Maroon,burgundy,Casual,2011.0
 16907,Status Quo Men Solid Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
 16908,Status Quo Men Solid Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 16909,Status Quo Men Solid Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-16911,Mr. Men Men Printed White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
 16929,Spykar Men Solid Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 17905,Nike Men Casual Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 17910,Nike Men Sptcas Black Sweatshirt,Sweatshirts,Black,black,Sports,2011.0
@@ -1314,118 +1018,32 @@ id,name,type,colour,main_colour,usage,year
 17916,Nike Men Grey Sweatshirt,Sweatshirts,Grey,grey,Sports,2011.0
 18202,Nike Men AS Squad Fleec LS Crew Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 18203,Nike Men AS Squad Fleec LS Crew Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-18864,Puma Men Sports Division Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-19171,United Colors of Benetton Men Printed Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 19321,Myntra Men Solid Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 19323,Myntra Men Solid Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
 19324,Myntra Men Solid Maroon Sweatshirt,Sweatshirts,Maroon,burgundy,Casual,2011.0
 19327,Myntra Men Solid Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
 19328,Myntra Men Maroon Sweatshirt,Sweatshirts,Maroon,burgundy,Casual,2011.0
-19475,Quiksilver Men Navy Blue Nautical Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2012.0
 19476,Quiksilver Men Black Casual Sweatshirt,Sweatshirts,Black,black,Casual,2012.0
 19549,United Colors of Benetton Men Solid Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 19550,United Colors of Benetton Men Solid Black SweatShirt,Sweatshirts,Black,black,Casual,2011.0
 19641,United Colors of Benetton Men Solid Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 19811,U.S. Polo Assn. Men Solid Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 19812,U.S. Polo Assn. Men Solid Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
-19816,U.S. Polo Assn. Men Solid Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-20193,Wrangler Men Seattle Embro Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-20194,Wrangler Men Seattle Embro White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-20197,Wrangler Men Printed Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-20199,Wrangler Men Falcon Navy Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
-20201,Wrangler Men Seattle Glow White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-20202,Wrangler Men Glow Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-20203,Wrangler Men Flock Print Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-20205,Wrangler Men Flock Print Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 20341,Proline Men Solid Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-20785,Classic Polo Men Striped White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-21153,s.Oliver Men Printed Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
-21373,Manchester United Men Printed Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-21725,ADIDAS Men Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
-22591,Nike Men Stripes Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 23119,Quechua Men Warm Fleece Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 23141,Quechua Men Warm Fleece Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
 23146,Quechua Men Fleece Brown Sweatshirt,Sweatshirts,Brown,brown,Casual,2011.0
-23539,Classic Polo Men White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-23540,Classic Polo Men Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
-24085,Manchester United Men White Sweatshirt,Sweatshirts,White,white,Casual,2011.0
-24089,Manchester United Men Navy Blue Sweatshirt,Sweatshirts,Navy Blue,navy,Casual,2011.0
-24129,ADIDAS Men Printed Black Sweatshirt,Sweatshirts,Black,black,Casual,2011.0
 24287,Quiksilver Men Grey Sweatshirt,Sweatshirts,Grey,grey,Casual,2012.0
-24289,Quiksilver Men Black Sweatshirt,Sweatshirts,Black,black,Casual,2012.0
-24291,Quick Silver Men Grey Melange Zip-up Sweatshirt,Sweatshirts,Grey Melange,grey,Casual,2012.0
-24303,ADIDAS Men Printed Charcoal Sweatshirt,Sweatshirts,Charcoal,grey,Casual,2011.0
-24307,ADIDAS Men Grey Printed Sweatshirt,Sweatshirts,Grey,grey,Casual,2011.0
 25020,Nike Men Poly Fleece Black Sweatshirt,Sweatshirts,Black,black,Sports,2011.0
 25021,Nike Men Poly Fleece Grey Sweatshirt,Sweatshirts,Grey,grey,Sports,2011.0
-46401,ADIDAS Men Grey Reversible Sweatshirt,Sweatshirts,Grey,grey,Casual,2012.0
-46411,ADIDAS Men Black Sweatshirt,Sweatshirts,Black,black,Casual,2012.0
 54948,Do u speak green Men Grey Sweatshirt,Sweatshirts,Grey Melange,grey,Casual,2012.0
-11152,Indigo Nation Men Orange Check Black Ties,Ties,Black,black,Formal,2011.0
-11155,Indigo Nation Men Green Check Black Ties,Ties,Black,black,Formal,2011.0
-11157,Indigo Nation Men Printed Black Ties,Ties,Black,black,Casual,2011.0
-11158,Indigo Nation Men Stripe Grey Ties,Ties,Grey,grey,Formal,2011.0
-11160,Indigo Nation Men Check Grey Ties,Ties,Grey,grey,Formal,2011.0
-12388,Reid & Taylor Men Printed Maroon Ties,Ties,Maroon,burgundy,Formal,2011.0
-12467,Reid & Taylor Men Stripes Brown Ties,Ties,Brown,brown,Formal,2011.0
-15946,Turtle Men Solid Black Ties,Ties,Black,black,Formal,2011.0
-15947,Turtle Men Stripes Maroon Ties,Ties,Maroon,burgundy,Formal,2011.0
-15948,Turtle Men Stripes Burgundy Ties,Ties,Burgundy,burgundy,Formal,2011.0
-15949,Turtle Men Check Black Ties,Ties,Black,black,Formal,2011.0
-15950,Turtle Men Stripes Black Ties,Ties,Black,black,Formal,2011.0
-15952,Turtle Men Check Brown Ties,Ties,Brown,brown,Formal,2011.0
-15960,Turtle Men Solid Navy Blue Ties,Ties,Navy Blue,navy,Formal,2011.0
-15961,Turtle Men Check Burgundy Ties,Ties,Burgundy,burgundy,Formal,2011.0
-17780,Reid & Taylor Men Stripes Navy Blue Tie,Ties,Navy Blue,navy,Formal,2011.0
-17781,Reid & Taylor Men Stripes Brown Tie,Ties,Brown,brown,Formal,2011.0
-17784,Reid & Taylor Men Printed Brown Tie,Ties,Brown,brown,Formal,2011.0
-17991,Reid & Taylor Men Printed Maroon Tie,Ties,Maroon,burgundy,Formal,2011.0
-18766,Peter England Men Elite Grey Tie,Ties,Grey,grey,Formal,2011.0
-18772,Peter England Men Elite Maroon Tie,Ties,Maroon,burgundy,Formal,2011.0
-18773,Peter England Men Elite Navy Blue Tie,Ties,Navy Blue,navy,Formal,2011.0
-18780,Peter England Men Elite Black Tie,Ties,Black,black,Formal,2011.0
-19217,United Colors of Benetton Men Striped Black Tie,Ties,Black,black,Formal,2011.0
-19219,United Colors of Benetton Men Striped White Tie,Ties,White,white,Formal,2011.0
-19220,United Colors of Benetton Men Check Grey Tie,Ties,Grey,grey,Formal,2011.0
-19221,United Colors of Benetton Men Check Black Tie,Ties,Black,black,Formal,2011.0
-19224,United Colors of Benetton Men Striped Maroon Tie,Ties,Maroon,burgundy,Formal,2011.0
-19229,United Colors of Benetton Men Check Brown Tie,Ties,Brown,brown,Formal,2011.0
-19231,United Colors of Benetton Men Striped Navy Blue Tie,Ties,Navy Blue,navy,Formal,2011.0
-19232,United Colors of Benetton Men Woven Black Tie,Ties,Black,black,Formal,2011.0
-35084,Allen Solly Men Navy Blue Tie,Ties,Navy Blue,navy,Formal,2012.0
-35086,Allen Solly Men White Tie,Ties,White,white,Formal,2012.0
 35088,Allen Solly Men Black Tie,Ties,Black,black,Formal,2012.0
 36343,Reid & Taylor Men Maroon Tie,Ties,Maroon,burgundy,Formal,2012.0
 36345,Reid & Taylor Men Grey Tie,Ties,Grey,grey,Formal,2012.0
-36350,Reid & Taylor Men Black Tie,Ties,Black,black,Formal,2012.0
-36352,Reid & Taylor Men Maroon Dotted Tie,Ties,Maroon,burgundy,Formal,2012.0
-36355,Reid & Taylor Men Black & Grey Diamond Patterned Tie,Ties,Black,black,Formal,2012.0
 36357,Reid & Taylor Men Navy Blue Tie,Ties,Navy Blue,navy,Formal,2012.0
-40234,Provogue Men Black Tie,Ties,Black,black,Formal,2012.0
-49711,Park Avenue Men Maroon Tie,Ties,Maroon,burgundy,Casual,2012.0
-49717,Park Avenue Black & Red Checked Tie,Ties,Black,black,Formal,2012.0
-49720,Park Avenue Men Grey Tie,Ties,Grey,grey,Casual,2012.0
-49727,Park Avenue Men Navy Blue Tie,Ties,Navy Blue,navy,Formal,2012.0
-49735,Park Avenue Men Black Tie,Ties,Black,black,Casual,2012.0
 49743,Park Avenue Men White Tie,Ties,White,white,Formal,2012.0
 50281,Parx Men Maroon and Black Tie,Ties,Maroon,burgundy,Formal,2012.0
-50282,Parx Men Grey and Black Tie,Ties,Grey,grey,Formal,2012.0
-50289,Parx Men Black and White Tie,Ties,Black,black,Formal,2012.0
-50292,Parx Men Grey Tie,Ties,Grey,grey,Formal,2012.0
-50293,Parx Men Black Tie,Ties,Black,black,Formal,2012.0
-50296,Parx Men Black and Purple Tie,Ties,Black,black,Formal,2012.0
-58874,Hakashi Men Navy Blue Tie,Ties,Navy Blue,navy,Casual,2012.0
-58876,Hakashi Men Black Tie,Ties,Black,black,Casual,2012.0
-58878,Hakashi Men Grey Tie,Ties,Grey,grey,Casual,2012.0
 58884,Hakashi Men White Tie,Ties,White,white,Casual,2012.0
-58889,Hakashi Men Brown Tie,Ties,Brown,brown,Casual,2017.0
-58896,Hakashi Men Black & Maroon Tie,Ties,Maroon,burgundy,Casual,2012.0
-58898,Hakashi Men Black & Grey Silk Tie,Ties,Grey,grey,Casual,2012.0
-58904,Hakashi Men Grey & Black Silk Tie,Ties,Grey,grey,Casual,2012.0
-58905,Hakashi Men Maroon Silk Tie,Ties,Maroon,burgundy,Casual,2012.0
-58911,Hakashi Men Grey Silk Tie,Ties,Grey,grey,Casual,2012.0
-58916,Hakashi Men Black Silk Tie,Ties,Black,black,Casual,2017.0
-8840,Scullers Men Black Checked Trousers,Trousers,Charcoal,grey,Casual,2012.0
 8881,Scullers Men Scul Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2011.0
 8892,Scullers Men Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2011.0
 8952,Indigo Nation Men TR Yarn Dyed Black Trousers,Trousers,Black,black,Formal,2011.0
@@ -1433,18 +1051,14 @@ id,name,type,colour,main_colour,usage,year
 9877,Indigo Nation Men Pv Plan Mix & Max Black Trousers,Trousers,Black,black,Casual,2011.0
 10258,John Miller Men Line Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2011.0
 11264,Indigo Nation Men TR Yarn Dyed Grey Trousers,Trousers,Grey,grey,Casual,2011.0
-11324,United Colors of Benetton Men Black and Brown Checked Trousers,Trousers,Black,black,Smart Casual,2011.0
 11329,United Colors of Benetton Men Solid Grey Trousers,Trousers,Grey,grey,Casual,2011.0
 12212,Basics Men Brown Trousers,Trousers,Brown,brown,Formal,2013.0
 12213,Basics Men Grey New Improved Fit Trousers,Trousers,Grey,grey,Casual,2011.0
 12215,Basics Men Navy Trousers,Trousers,Navy Blue,navy,Formal,2013.0
 12220,Basics Men Solid Black Trousers,Trousers,Black,black,Formal,2013.0
 12223,Basics Men Solid Grey Trousers,Trousers,Grey,grey,Formal,2013.0
-12677,Probase Men Check Grey Trousers,Trousers,Grey,grey,Casual,2011.0
-12678,Probase Men Check Black Trousers,Trousers,Black,black,Casual,2011.0
 12679,Probase Men Solid Black Trousers,Trousers,Black,black,Casual,2011.0
 12748,Timberland Men Solid Black Trousers,Trousers,Black,black,Casual,2011.0
-13528,Probase Navy Blue Printed Trousers,Trousers,Navy Blue,navy,Casual,2011.0
 13784,Belmonte Men Solid Black Woven Trousers,Trousers,Black,black,Formal,2011.0
 13888,Scullers Men Solid Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2011.0
 14657,Probase Men Solid DK.Grey Trousers,Trousers,Grey,grey,Casual,2011.0
@@ -1452,26 +1066,20 @@ id,name,type,colour,main_colour,usage,year
 14714,Genesis Men Solid Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2011.0
 15114,Arrow Men TR Finish Charcoal Trousers,Trousers,Charcoal,grey,Formal,2011.0
 15115,Arrow Men TR Finish Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
-15118,Arrow Men Stripes Black Trousers,Trousers,Black,black,Formal,2013.0
-15119,Arrow Men Stripes Grey Trousers,Trousers,Grey,grey,Formal,2012.0
 15127,Arrow Sport Men Solid  Brown Trousers,Trousers,Brown,brown,Casual,2012.0
 15129,Arrow Sport Men Solid DK.Grey Trousers,Trousers,Grey,grey,Casual,2011.0
 15132,Arrow  Men Solid Black Trousers,Trousers,Black,black,Casual,2012.0
-15134,Arrow Sport Men Solid Brown Trousers,Trousers,Brown,brown,Casual,2011.0
 15748,Highlander Men Classic Chinos Black Trousers,Trousers,Black,black,Casual,2011.0
 15749,Highlander Men Solid Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2011.0
-16019,Turtle Check Men Grey Trouser,Trousers,Grey,grey,Casual,2011.0
 16021,Turtle Solid Men Black Trouser,Trousers,Black,black,Casual,2011.0
 16057,Highlander Men Solid Brown Trouser,Trousers,Brown,brown,Casual,2011.0
 16065,Highlander Men Solid Blue Trouser,Trousers,Navy Blue,navy,Casual,2011.0
 16072,Highlander Men Solid Black Trouser,Trousers,Black,black,Casual,2011.0
 16330,Peter England Men Solid Brown Trouser,Trousers,Brown,brown,Casual,2011.0
-16376,Peter England Men Stripes Black Trouser,Trousers,Black,black,Formal,2011.0
 16382,Peter England Men Solid Grey Trouser,Trousers,Charcoal,grey,Formal,2011.0
 16391,Peter England Men Solid Black Trouser,Trousers,Black,black,Formal,2013.0
 16610,Genesis Men Solid Black Trouser,Trousers,Black,black,Formal,2011.0
 16623,Probase Men Solid Brown Trouser,Trousers,Brown,brown,Casual,2011.0
-16624,Probase Men Check Grey Trouser,Trousers,Grey,grey,Casual,2011.0
 16799,Highlander Men Solid Grey Trouser,Trousers,Grey,grey,Casual,2011.0
 17579,Mark Taylor Men Solid Grey Trouser,Trousers,Grey,grey,Casual,2011.0
 17580,Mark Taylor Men Solid Navy Blue Trouser,Trousers,Navy Blue,navy,Casual,2011.0
@@ -1480,47 +1088,29 @@ id,name,type,colour,main_colour,usage,year
 23073,Arrow Men Grey Trousers,Trousers,Grey,grey,Formal,2014.0
 23088,Arrow Sport Men Dk.Grey Brown Trousers,Trousers,Grey,grey,Casual,2011.0
 26139,John Miller Men Grey Trousers,Trousers,Grey,grey,Formal,2012.0
-26141,John Miller Men Striped Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
-26146,John Miller Men Striped Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
 26148,John Miller Men Brown Trousers,Trousers,Brown,brown,Formal,2012.0
 26149,John Miller Men Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
 26151,John Miller Men Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
-26153,John Miller Men Striped Black Trousers,Trousers,Black,black,Formal,2012.0
 26154,John Miller Men Black Trousers,Trousers,Black,black,Formal,2012.0
-26156,John Miller Men Striped Brown Trousers,Trousers,Brown,brown,Formal,2012.0
 26160,John Miller Men  Navy Blue Trouser,Trousers,Navy Blue,navy,Formal,2012.0
 26163,John Miller Men Dark Grey Trousers,Trousers,Grey,grey,Formal,2012.0
-26164,John Miller Men Striped Grey Trousers,Trousers,Grey,grey,Formal,2012.0
-26380,Turtle Men Striped Black Trousers,Trousers,Black,black,Casual,2012.0
-26382,Turtle Men Check Brown Trousers,Trousers,Brown,brown,Formal,2012.0
-26383,Turtle Men Check Black Trousers,Trousers,Black,black,Formal,2012.0
 26384,Turtle Men Black Trousers,Trousers,Black,black,Formal,2012.0
 26504,Arrow Sport Men Dark Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2012.0
 26508,Arrow Sport Men Brown Trousers,Trousers,Brown,brown,Casual,2013.0
 26805,Arrow Men Black Flat Front Trousers,Trousers,Black,black,Formal,2012.0
 26806,Arrow Men Charcoal Flat Front Trousers,Trousers,Charcoal,grey,Formal,2013.0
-26808,Arrow Men Grey Striped Trousers,Trousers,Grey,grey,Formal,2013.0
 26810,Arrow Men Grey Flat Front Trousers,Trousers,Grey,grey,Formal,2013.0
 26811,Arrow Men Brown Flat Front Trousers,Trousers,Brown,brown,Formal,2012.0
-26818,Arrow Men Check Grey Trousers,Trousers,Grey,grey,Formal,2012.0
-26819,Arrow Men Striped Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
 26820,Highlander Men Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2012.0
 26823,Highlander Men Grey Trousers,Trousers,Grey,grey,Casual,2012.0
 26831,Highlander Men Black Trousers,Trousers,Black,black,Casual,2012.0
 26838,Highlander Men Light Grey Trousers,Trousers,Grey,grey,Casual,2011.0
-27183,Mark Taylor Men Striped Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
-27184,Mark Taylor Men Striped Black Trousers,Trousers,Black,black,Formal,2012.0
-27185,Mark Taylor Men Striped Brown Trousers,Trousers,Brown,brown,Formal,2012.0
-27186,Mark Taylor Men Striped Grey Trousers,Trousers,Black,black,Formal,2012.0
-27598,Scullers Men Check Grey Trousers,Trousers,Grey,grey,Casual,2012.0
 27608,Scullers Men Black Trousers,Trousers,Black,black,Casual,2012.0
 27622,Scullers Men Grey Trousers,Trousers,Grey,grey,Casual,2012.0
 29174,United Colors of Benetton Men Brown Trousers,Trousers,Brown,brown,Casual,2012.0
 29399,Genesis Men Grey Trousers,Trousers,Grey,grey,Formal,2012.0
 29402,Genesis Men Black Trousers,Trousers,Black,black,Formal,2012.0
 29405,Genesis Men Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
-29676,Indigo Nation Men Grey Check Trousers,Trousers,Grey,grey,Casual,2012.0
-29682,Indigo Nation Men Striped Grey Trousers,Trousers,Grey,grey,Casual,2012.0
 29683,Indigo Nation Men Black Trouser,Trousers,Black,black,Casual,2012.0
 29684,Indigo Nation Men Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
 29780,Basics Men Black Trousers,Trousers,Black,black,Casual,2013.0
@@ -1531,11 +1121,7 @@ id,name,type,colour,main_colour,usage,year
 31032,Arrow New York Men Grey Trousers,Trousers,Grey,grey,Formal,2012.0
 31430,HIghlander Men Grey Trousers,Trousers,Grey,grey,Casual,2012.0
 31435,HIghlander Men Black Trousers,Trousers,Black,black,Casual,2012.0
-31473,Black Coffee Men Striped Charcoal Trousers,Trousers,Navy Blue,navy,Formal,2012.0
 31474,Black Coffee  Brown Formal Trousers,Trousers,Brown,brown,Casual,2012.0
-31476,Black Coffee Men Striped Charcoal Trousers,Trousers,Charcoal,grey,Casual,2012.0
-31488,Black Coffee Men Striped Black Trousers,Trousers,Black,black,Formal,2012.0
-31558,Mark Taylor Men Striped Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
 33300,Arrow Sport Men White Trousers,Trousers,White,white,Casual,2012.0
 33815,Van Heusen Men Classic Pleated Black Trousers,Trousers,Black,black,Formal,2012.0
 33817,Van Heusen Men Travelite Pleated Navy Blue Trousers,Trousers,Navy Blue,navy,Formal,2012.0
@@ -1543,10 +1129,8 @@ id,name,type,colour,main_colour,usage,year
 37103,Wills Lifestyle Men Brown Trousers,Trousers,Brown,brown,Formal,2012.0
 37111,Wills Lifestyle Men Charcoal Trousers,Trousers,Charcoal,grey,Formal,2012.0
 38121,Allen Solly Men Black Trousers,Trousers,Black,black,Casual,2012.0
-38983,Arrow Men Charcoal Striped Trousers,Trousers,Charcoal,grey,Formal,2012.0
 39103,Reid & Taylor Men Grey Trouser,Trousers,Grey,grey,Formal,2012.0
 39104,Reid & Taylor Men Charcoal Trouser,Trousers,Charcoal,grey,Formal,2012.0
-39794,Peter England Men Grey Formal Trousers,Trousers,Grey,grey,Formal,2012.0
 39806,Peter England Men Black Trousers,Trousers,Black,black,Formal,2013.0
 39807,Peter England Men Navy Blue Formal Trousers,Trousers,Navy Blue,navy,Formal,2013.0
 39809,Peter England Men Brown Trousers,Trousers,Brown,brown,Formal,2012.0
@@ -1566,109 +1150,44 @@ id,name,type,colour,main_colour,usage,year
 51485,Denizen Men Black Trousers,Trousers,Black,black,Casual,2012.0
 51486,Denizen Men Brown Trousers,Trousers,Brown,brown,Casual,2012.0
 53228,Mark Taylor Men Charcoal Grey Trousers,Trousers,Charcoal,grey,Formal,2012.0
-53248,Mark Taylor Men Charcoal Black Striped Trousers,Trousers,Charcoal,grey,Formal,2012.0
 54194,Highlander Men Grey Chinos,Trousers,Grey,grey,Casual,2012.0
 54226,Highlander Men Charcoal Chinos,Trousers,Charcoal,grey,Casual,2012.0
 59814,United Colors of Benetton Men's Navy Blue Trousers,Trousers,Navy Blue,navy,Casual,2012.0
 2283,Nike Men Poly Black T-shirt,Tshirts,Black,black,Sports,2014.0
-2944,DUSG Men's Gorilla Organic Natural T-shirt,Tshirts,White,white,Casual,2015.0
-4363,Beatles Men's Lonely Hearts Black T-shirt,Tshirts,Black,black,Casual,2013.0
-4401,Jimi Hendrix Men's Guitar Signature Black T-shirt,Tshirts,Black,black,Casual,2013.0
-4404,Nirvana Men's Guitar Image Discharge Black T-shirt,Tshirts,Black,black,Casual,2013.0
-4412,Pink Floyd Black Original Dark Side Black T-shirt,Tshirts,Black,black,Casual,2017.0
-5212,Aerosmith Men's Got My Wings Dark Grey T-shirt,Tshirts,Grey,grey,Casual,2013.0
-5213,Aerosmith Men's Crew Black T-shirt,Tshirts,Black,black,Casual,2013.0
-7284,Nirvana Men's Live White Melange T-shirt,Tshirts,White,white,Casual,2013.0
-8318,Wildcraft Men Grey T-shirt,Tshirts,Grey,grey,Casual,2013.0
-8387,ADIDAS Men  Navy Blue Polo T-shirt,Tshirts,Navy Blue,navy,Sports,2013.0
 9548,Nike Men Grey Polo Tshirts,Tshirts,Grey,grey,Casual,2013.0
-10723,Nike Men Trainng Men's tshirt White Tshirts,Tshirts,White,white,Sports,2012.0
-11256,Puma Men Black Printed Shield T-shirt,Tshirts,Black,black,Casual,2013.0
-12226,Basics Men Pack Of 3 T-shirts,Tshirts,White,white,Casual,2013.0
 13713,Proline Men Grey Polo Tshirt,Tshirts,Grey,grey,Casual,2013.0
-16629,Facit Men Black Printed T-shirt,Tshirts,Black,black,Casual,2016.0
-16630,Facit Men Smart Black Tshirt,Tshirts,Black,black,Casual,2016.0
-16637,Facit Men Smart Navy Blue Tshirt,Tshirts,Navy Blue,navy,Casual,2016.0
-16638,Facit Men Smart Maroon Tshirt,Tshirts,Maroon,burgundy,Casual,2016.0
-16641,Facit Men Smart  Charcoal Tshirt,Tshirts,Charcoal,grey,Casual,2016.0
 16648,Facit Men Polo Tee Navy Blue Tshirt,Tshirts,Navy Blue,navy,Casual,2016.0
 16649,Facit Men Polo Tee Black Tshirt,Tshirts,Black,black,Casual,2016.0
 17914,Nike Mens Polo Black T-shirt,Tshirts,Black,black,Casual,2013.0
 19112,Campbell Men Pack of 3 Solid Tshirts,Tshirts,Grey,grey,Casual,2016.0
 19114,Campbell Men Pack of 3 T-Shirts,Tshirts,White,white,Casual,2016.0
 19115,Campbell Men Pack of 3 Solid Tshirts,Tshirts,White,white,Casual,2016.0
-19456,Quiksilver Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-19459,Quiksilver Men Basic Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
 19786,U.S. Polo Assn. Men Solid Navy Blue Tshirt,Tshirts,Navy Blue,navy,Casual,2016.0
 19787,U.S. Polo Assn. Men Solid White Tshirt,Tshirts,White,white,Casual,2016.0
 19806,U.S. Polo Assn. Men Solid Black Tshirt,Tshirts,Black,black,Casual,2016.0
 20336,Nike Black Legend      Training  Tshirts,Tshirts,Black,black,Sports,2015.0
-21224,Basics Men Brown Printed T-shirt,Tshirts,Brown,brown,Casual,2012.0
 21226,Basics Men Brown Polo T-shirt,Tshirts,Brown,brown,Casual,2013.0
 23005,2go Active Gear USA Men Pack of Two White Jordan T-shirts,Tshirts,White,white,Sports,2016.0
-23627,Beatles Men White Printed T-Shirt,Tshirts,White,white,Casual,2013.0
-23642,Jimi Hendrix Men Black Printed T-Shirt,Tshirts,Black,black,Casual,2013.0
-23643,Music Men Grey Printed T-shirt,Tshirts,Grey,grey,Casual,2013.0
-23648,Disney Men Maroon Printed T-shirt,Tshirts,Maroon,burgundy,Casual,2012.0
-23650,Disney Men Navy Blue Printed T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-24061,Locomotive Men Light Brown Striped T-shirt,Tshirts,Brown,brown,Casual,2012.0
-24143,ADIDAS Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-26239,Proline Men Black Printed T-shirt,Tshirts,Black,black,Casual,2012.0
 26265,Proline Men Maroon Polo T-Shirt,Tshirts,Maroon,burgundy,Casual,2013.0
 26306,Proline Men Pack of 3 T-Shirts,Tshirts,Grey,grey,Casual,2013.0
 26309,Proline Men Pack of 3 T-Shirts,Tshirts,Coffee Brown,brown,Casual,2013.0
-26388,Turtle Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-26469,Puma Men Story Graphic Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-26496,Puma Men Drips Black T-shirt,Tshirts,Black,black,Casual,2012.0
-26498,Puma Men Drips Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-26502,Arrow Sport Men Navy Blue Printed T-Shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-26729,Puma Men Sunbleach Black T-shirt,Tshirts,Black,black,Casual,2012.0
-27187,Mark Taylor Men Printed Brown T-shirt,Tshirts,Brown,brown,Casual,2012.0
 27388,2go Active Gear USA Men Pack of Three T-shirts,Tshirts,Black,black,Casual,2016.0
 27392,2go Active Gear USA Men Pack Of 3 T-shirt,Tshirts,White,white,Casual,2016.0
 27396,2go Active Gear USA Men Pack Of 3 T-shirt,Tshirts,Black,black,Casual,2016.0
 27593,Scullers Men Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-27653,Music Men Printed White T-shirt,Tshirts,White,white,Casual,2013.0
-27655,Pink Floyd Men White Printed Tshirt,Tshirts,White,white,Casual,2013.0
-28479,Urban Yoga Men Printed Black T-shirt,Tshirts,Black,black,Casual,2012.0
-28480,Urban Yoga Men Printed Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-28508,Nike Men Training White T-shirt,Tshirts,White,white,Sports,2012.0
 28517,Nike Men Manu Core Black T-shirt,Tshirts,Black,black,Casual,2012.0
-28556,Nike Men Club Polo Black T-shirt,Tshirts,Black,black,Casual,2012.0
-28562,Nike Men Brushed Navy blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
 28612,Nike Grey Legend      Training  Tshirts,Tshirts,Grey,grey,Sports,2014.0
-28641,Nike Men Baller Beats Black T-shirt,Tshirts,Black,black,Sports,2012.0
 28851,Proline Charcoal Grey Polo T-shirt,Tshirts,Charcoal,grey,Casual,2013.0
 28852,Proline Brown Polo T-shirt,Tshirts,Brown,brown,Casual,2013.0
 28861,Proline Men White T-shirt,Tshirts,White,white,Casual,2013.0
-28865,Proline Men Brown Striped Polo T-shirt,Tshirts,Brown,brown,Casual,2012.0
-28928,Mr. Men Printed Charcoal T-shirt,Tshirts,Charcoal,grey,Casual,2012.0
 29021,ADIDAS Men Aess Crew Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-29035,ADIDAS Men Game Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-29062,ADIDAS Men Fluid Black T-shirt,Tshirts,Black,black,Casual,2012.0
-29486,Indigo Nation Men White Printed T-shirt,Tshirts,White,white,Casual,2012.0
 29594,Indigo Nation Men Black Polo T-shirt,Tshirts,Black,black,Casual,2012.0
 29787,Basics Men White T-shirt,Tshirts,White,white,Casual,2013.0
-29788,Basics Men Pack of 3 T-shirts,Tshirts,White,white,Casual,2013.0
-30117,Flying Machine Men Printed White T-shirt,Tshirts,White,white,Casual,2012.0
-30330,Myntra Men Under Medicated Black T-shirt,Tshirts,Black,black,Casual,2012.0
-30614,Nike Men Striped Black Jersey,Tshirts,Black,black,Sports,2012.0
 31245,Puma Men White Polo T-shirt,Tshirts,White,white,Casual,2012.0
-31258,Puma Men Semi Graphic Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-31266,Puma Men Pounce Graphic White T-shirt,Tshirts,White,white,Casual,2012.0
-31382,Locomotive Men Printed White T-shirt,Tshirts,White,white,Casual,2012.0
 31452,Nike Men Compression Grey T-shirt,Tshirts,Grey,grey,Sports,2012.0
-31593,Mark Taylor Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
 32434,ADIDAS Men Navy Blue Polo T-shirt,Tshirts,Navy Blue,navy,Sports,2012.0
-32466,ADIDAS Men Graphic White T-shirt,Tshirts,White,white,Casual,2012.0
 32619,Nike Men Legend Poly Black T-shirt,Tshirts,Black,black,Sports,2014.0
-32657,Nike Men Race Black T-shirt,Tshirts,Black,black,Sports,2012.0
-32768,Music Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2013.0
-32924,Status Quo Men Printed Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
 33071,U.S.Polo Assn. Men White Polo T-shirt,Tshirts,White,white,Casual,2012.0
-33284,Arrow Sport Men Multi Coloured Striped Polo T-shirt,Tshirts,White,white,Casual,2012.0
-33574,Wrangler Men Get Your Edge Back White T-shirt,Tshirts,White,white,Casual,2012.0
-34195,Proline Men Multicoloured Striped Polo T-shirt,Tshirts,Grey,grey,Casual,2012.0
 34217,Proline Navy Blue Polo T-shirt,Tshirts,Navy Blue,navy,Casual,2013.0
 34221,Proline Grey Polo T-shirt,Tshirts,Grey,grey,Casual,2013.0
 34222,Proline White Polo T-shirt,Tshirts,White,white,Casual,2013.0
@@ -1677,47 +1196,20 @@ id,name,type,colour,main_colour,usage,year
 34234,Proline Men Navy Polo T-shirt,Tshirts,Navy Blue,navy,Casual,2013.0
 34238,Proline Men Grey Polo T-Shirt,Tshirts,Grey,grey,Casual,2013.0
 34239,Proline Men White Polo T-Shirt,Tshirts,White,white,Casual,2013.0
-34400,Myntra Men Planet Earth Black T-shirt,Tshirts,Black,black,Casual,2012.0
-36164,Status Quo Men Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-36301,Angry Birds Men Grey Melange T-shirt,Tshirts,Grey Melange,grey,Casual,2012.0
 37148,Campbell Men Pack of 3 T-shirt,Tshirts,Grey,grey,Casual,2016.0
-37155,Campbell Men Pack of 3 T-shirt,Tshirts,White,white,Casual,2016.0
 37901,Proline Brown Polo T-Shirt,Tshirts,Brown,brown,Casual,2013.0
-37982,Classic Polo Men Striped Grey & White T-Shirt,Tshirts,Grey,grey,Casual,2012.0
 38151,Wildcraft Men Black T Poly Crew T-shirt,Tshirts,Black,black,Casual,2012.0
-38390,ADIDAS Men White Mumbai Indians Print T-shirt,Tshirts,White,white,Casual,2013.0
-38583,Nike Men Printed Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
-38615,Nike Men Printed Mamba Black T-shirt,Tshirts,Black,black,Casual,2012.0
-38805,Mickey Men Printed Charcoal T-shirt,Tshirts,Charcoal,grey,Casual,2012.0
-40040,ADIDAS Men Dark Grey Polo T-shirt,Tshirts,Grey,grey,Casual,2012.0
-40064,ADIDAS Men Black Graphic T-shirt,Tshirts,Black,black,Casual,2012.0
-40269,Scullers Men White T-shirt,Tshirts,Black,black,Casual,2012.0
-42153,Mr. Men Grey T-shirt,Tshirts,Grey,grey,Casual,2012.0
 42175,Status Quo Men White T-shirt,Tshirts,White,white,Casual,2017.0
 42584,United Colors of Benetton Men White T-shirt,Tshirts,White,white,Casual,2012.0
 42585,United Colors of Benetton Mens Black Polo T-shirt,Tshirts,Black,black,Casual,2012.0
-43065,Nike Men Grey Striped T-shirt,Tshirts,Grey,grey,Casual,2012.0
-43495,French Connection Men Brown Printed T-shirt,Tshirts,Brown,brown,Casual,2012.0
-44829,Puma Men White Graphic T-shirt,Tshirts,White,white,Casual,2012.0
-44865,Puma Men Grey & White Polo T-shirt,Tshirts,Grey,grey,Casual,2012.0
 44887,Puma Men Navy Blue Badge Polo T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-44889,Puma Men Black and Grey Rugby Polo T-shirt,Tshirts,Black,black,Casual,2012.0
 44901,Puma Men Black Polo Neck T-shirt,Tshirts,Black,black,Casual,2012.0
-45534,Fila Men White T-shirt,Tshirts,White,white,Casual,2012.0
-48431,French Connection Men Black Striped T-shirt,Tshirts,Black,black,Casual,2012.0
 49939,Hanes Men Grey T-shirt,Tshirts,Grey,grey,Casual,2016.0
 49940,Hanes Men Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2016.0
 49961,Hanes Men Pack of 2 Half Contrast Piping Ringer T-shirts,Tshirts,Black,black,Casual,2016.0
 49962,Hanes Men White Pack of 3 T-shirts,Tshirts,White,white,Casual,2016.0
 49963,Hanes Men Black Pack of 3 T-shirt,Tshirts,Black,black,Casual,2016.0
-49964,Hanes Men Grey Melange Pack of 3 T-shirts,Tshirts,Grey Melange,grey,Casual,2016.0
 49965,Hanes Men Pack of 3 T-shirt,Tshirts,Black,black,Casual,2016.0
-51478,Denizen Men Black Printed T-shirt,Tshirts,Black,black,Casual,2012.0
-52082,Myntra Men Green T-shirt,Tshirts,Grey,grey,Casual,2012.0
-53113,Myntra Men Grey Printed T-shirt,Tshirts,Grey,grey,Casual,2012.0
-53762,Puma Men Navy Blue and Red T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-56753,Horsefly Men Navy Blue T-shirt,Tshirts,Navy Blue,navy,Casual,2012.0
-58225,United Colors of Benetton Men White and Pink T-shirt,Tshirts,White,white,Casual,2012.0
 58720,Puma Men White T-shirt,Tshirts,White,white,Casual,2012.0
 59306,U.S. Polo Assn. Men White T-shirt,Tshirts,White,white,Casual,2016.0
 4703,ADIDAS Unisex Cambridge Analogue Black Watch,Watches,Black,black,Sports,2016.0

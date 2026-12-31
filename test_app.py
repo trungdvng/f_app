@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 import stylist
 
 SAVED = json.loads((Path(__file__).parent / "data" / "evaluation.json").read_text())
-GALA = "A formal gala, but no black, no white, no blue and no grey"
+WEDDING = "A formal wedding, but I only want to wear sports shoes"
 
 
 @pytest.fixture
@@ -17,11 +17,15 @@ def app(monkeypatch):
 
     def fake_outfit(request):
         calls.append(request)
-        return stylist.Result(**{**SAVED[GALA], "request": request})
-    monkeypatch.setattr(stylist, "make_outfit", fake_outfit)
+        return stylist.Result(**{**SAVED[WEDDING], "request": request})
+    monkeypatch.setattr(stylist, "make_outfits", fake_outfit)
     page = AppTest.from_file("app.py", default_timeout=20).run()
     page.calls = calls
     return page
+
+
+def html_of(app):
+    return " ".join(block.proto.body for block in app.get("html"))
 
 
 def send(app, text):
@@ -30,33 +34,60 @@ def send(app, text):
 
 
 def test_page_opens_without_calling_the_ai(app):
-    assert app.title[0].value == "Outfit inspiration" and not app.exception and app.calls == []
+    assert "inspiration" in html_of(app) and "Your outfits" not in html_of(app)
+    assert not app.exception and app.calls == []
 
 
 def test_every_example_opens_without_calling_the_ai(app):
-    for number in range(1, 6):
+    for number in range(1, len(app.button)):
         app.button[number].click().run()
-        assert not app.exception and [s.value for s in app.subheader] == ["Your outfit", "How this outfit was checked"]
+        assert not app.exception
+        assert "Your outfits" in html_of(app) and "How the outfits were checked" in html_of(app)
+        assert html_of(app).count('class="look"') == 3
     assert app.calls == []
 
 
 def test_the_page_explains_every_rule(app):
-    app.button[4].click().run()  # the gala
-    page = " ".join(block.proto.body for block in app.get("html"))
-    assert set(SAVED[GALA]["tries"][-1]["rules"]) == {"items_exist", "outfit_complete", "fits_occasion", "colours_work",
-                                                      "belt_matches_shoes", "respects_request"}
-    broken = len(SAVED[GALA]["tries"][-1]["problems"])
-    assert page.count("✓") == 6 - broken and page.count("✗") == broken
+    app.button[-1].click().run()  # the wedding in sports shoes
+    page = html_of(app)
+    last_tries = [tries[-1] for tries in SAVED[WEDDING]["outfits"]]
+    assert set(last_tries[0]["rules"]) == {"items_exist", "outfit_complete", "fits_occasion", "colours_work",
+                                           "belt_matches_shoes", "respects_request", "items_are_new"}
+    broken = sum(len(attempt["problems"]) for attempt in last_tries)
+    assert page.count("✓") == 21 - broken and page.count("✗") == broken
+    assert "Outfit 1, try 2" in page  # this example shows how the AI repairs its outfits
+
+
+def test_when_the_ai_fails_the_page_shows_a_saved_example(app, monkeypatch):
+    def fail(request):
+        raise ValueError("no answer")
+    monkeypatch.setattr(stylist, "make_outfits", fail)
+    send(app, "Dinner in town")
+    assert not app.exception and "saved example" in app.info[0].value
 
 
 def test_a_request_shows_an_outfit(app):
     send(app, "Dinner in town")
     assert app.calls == ["Dinner in town"] and not app.exception
-    assert any("Dinner in town" in c.value for c in app.caption)
+    assert "( Dinner in town )" in html_of(app)
 
 
-def test_sixth_request_shows_a_saved_example(app):
-    for number in range(6):
+def test_html_in_a_request_is_shown_as_text(app):
+    send(app, "<img src=x>")
+    assert "&lt;img src=x&gt;" in html_of(app) and "<img src=x>" not in html_of(app)
+
+
+def test_missing_colour_shows_a_message(app, monkeypatch):
+    monkeypatch.setattr(stylist, "make_outfits", lambda request: stylist.Result(
+        **{**SAVED[WEDDING], "request": request, "missing_colours": stylist.find_missing_colours(request)}))
+    send(app, "Picnic, pink")
+    assert "pink is not available" in app.info[0].value
+    send(app, "Picnic, navy")
+    assert len(app.info) == 0
+
+
+def test_eleventh_request_shows_a_saved_example(app):
+    for number in range(11):
         send(app, f"Request {number}")
-    assert len(app.calls) == 5
+    assert len(app.calls) == 10
     assert "saved example" in app.info[0].value

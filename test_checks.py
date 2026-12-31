@@ -81,7 +81,7 @@ def test_check_outfit():
     found = {product["id"]: product for product in outfit.values()}
     picks = {slot: product["id"] for slot, product in outfit.items()}
     good = checks.check_outfit(picks, found, True, ["black"], [])
-    assert len(good) == 6 and not any(good.values())
+    assert len(good) == 7 and not any(good.values())
     bad = checks.check_outfit(picks, found, True, ["white"], ["Belts"])
     assert [rule for rule, problem in bad.items() if problem] == ["respects_request"]
     invented = checks.check_outfit({**picks, "top": 999}, found, True, [], [])
@@ -93,3 +93,9 @@ def test_search():
     best, scores = search(np.array([1.0, 0.0]), items, k=2)
     assert best.tolist() == [1, 2]  # same direction first, then the one halfway
     assert np.allclose(scores, [1.0, 0.7071], atol=0.001)
+
+
+def test_no_product_in_two_outfits():
+    outfit = {"top": item(1, "Shirts", "white"), "shoes": item(2, "Formal Shoes", "black")}
+    assert checks.items_are_new(outfit, {3, 4}) is None
+    assert "Another outfit already has this: Test Formal Shoes" in checks.items_are_new(outfit, {2, 4})

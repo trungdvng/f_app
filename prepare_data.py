@@ -25,6 +25,7 @@ PHOTO_URL = ("https://www.kaggle.com/api/v1/datasets/download/paramaggarwal/fash
 DATA = Path(__file__).parent / "data"
 LABELS = DATA / "all_labels.csv"
 PRODUCTS = DATA / "products.csv"
+LEFT_OUT = DATA / "left_out.csv"  # products with a pattern or a wrong photo, checked by eye
 EMBEDDINGS = DATA / "embeddings.npy"
 IMAGES = DATA / "images"
 
@@ -96,6 +97,12 @@ def choose_products(labels):
     df["turn"] = df.groupby(["type", df.usage == "Formal"]).cumcount()
     df = df.sort_values("turn", kind="stable").groupby("type").head(MAX_PER_TYPE)
     df = df[~df.id.isin(LOOKS_BEIGE)]
+
+    # Keep only plain products. The name often gives a pattern away, the rest I checked by eye.
+    pattern = (r"\b(?:strip\w*|check\w*|print\w*|graphic\w*|pattern\w*|plaid|floral|dot\w*|polka|camo\w*|argyle|paisley"
+               r"|melange|embro\w*|multi\w*colou?r\w*|panel\w*|logo|slogan|textured)\b")
+    df = df[~df.name.str.contains(pattern, case=False)]
+    df = df[~df.id.isin(pd.read_csv(LEFT_OUT).id)]
     return df.sort_values(["type", "id"])[["id", "name", "type", "colour", "main_colour", "usage", "year"]]
 
 

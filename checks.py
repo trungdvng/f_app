@@ -79,10 +79,18 @@ def respects_request(outfit, avoid_colours, avoid_types):
         return f"The user asked to avoid this: {', '.join(wrong)}."
 
 
-def check_outfit(picks, found, formal, avoid_colours, avoid_types):
+def items_are_new(outfit, used):
+    """The three outfits must be different, so no product may be in two of them."""
+    twice = [item["name"] for item in outfit.values() if item["id"] in used]
+    if twice:
+        return f"Another outfit already has this: {', '.join(twice)}."
+
+
+def check_outfit(picks, found, formal, avoid_colours, avoid_types, used=()):
     """Run all rules. Returns rule -> problem, or rule -> None when the rule is fine.
 
     picks: slot -> product id, chosen by the AI. found: product id -> product, from the search.
+    used: the product ids in the other outfits.
     """
     problem = items_exist(picks, found)
     if problem:
@@ -95,4 +103,5 @@ def check_outfit(picks, found, formal, avoid_colours, avoid_types):
         "colours_work": colours_work(outfit),
         "belt_matches_shoes": belt_matches_shoes(outfit),
         "respects_request": respects_request(outfit, avoid_colours, avoid_types),
+        "items_are_new": items_are_new(outfit, used),
     }

@@ -1,9 +1,11 @@
 [theme]
 base = "light"
-primaryColor = "#1f2a44"
+primaryColor = "#c93a00"
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f6f5f2"
-textColor = "#1c1c1c"
+secondaryBackgroundColor = "#f4f4f4"
+textColor = "#121212"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap"
+buttonRadius = "full"
 
 [browser]
 gatherUsageStats = false
