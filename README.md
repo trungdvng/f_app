@@ -28,6 +28,7 @@ Why rules in code and not in the prompt? A prompt is a request, code is a guaran
 - "No blue" means no blue. Navy counts as blue.
 - The text may only name colours that are really in the outfit.
 - Only plain clothes, no patterns.
+- Only neutral tones, no bright colours. When you ask for something colourful, the page tells you this.
 
 ## Results
 

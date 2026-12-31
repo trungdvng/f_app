@@ -158,6 +158,16 @@ def find_missing_colours(request):
     return missing
 
 
+def wants_colourful(request):
+    """True for "something colourful", False for "not too colourful"."""
+    parts = re.split(r"\bcolou?rful\b", request.lower().replace("’", "'"))
+    if len(parts) == 1:
+        return False
+    same_part = re.split(r"[,.;:!?]", parts[0])[-1]  # in "no black, colourful please" the "no" is about black
+    before = [w for w in re.findall(r"[a-z']+", same_part) if w not in SKIP_WORDS + ["very", "so", "anything"]]
+    return not before or before[-1] not in NO_WORDS + ["nothing", "less"]
+
+
 def with_closest_colours(request, missing):
     """Tell the AI which colour to use instead. A request without missing colours stays exactly the same."""
     notes = [f"There is no {colour} in the wardrobe: use {CLOSEST_COLOUR[colour]} for one item instead."

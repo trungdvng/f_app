@@ -26,7 +26,7 @@ PER_DAY = 25  # Groq gives 100 free calls a day per model, and one request needs
 EXAMPLES = {
     "Day at the office": "Something smart for a normal day at the office",
     "Lunch with the parents": "Sunday lunch with my partner's parents",
-    "No blue, please": "Office outfit without blue, I wear blue every day",
+    "No black, please": "Summer wedding, no black, I like light colours",
     "Colourful gala": "A formal gala, but no black, no white, no blue and no grey",
     "Wedding in sports shoes": "A formal wedding, but I only want to wear sports shoes",
 }
@@ -281,12 +281,15 @@ st.caption("Or see a saved example:")
 with st.container(horizontal=True):
     for label, example in EXAMPLES.items():
         if example in saved_results() and st.button(label):
-            st.session_state.shown = {"result": saved_results()[example], "note": None}
+            st.session_state.shown = {"result": saved_results()[example], "note": None, "label": label}
 
 if "shown" in st.session_state:
     result, note = st.session_state.shown["result"], st.session_state.shown["note"]
     if note:
         st.info(note)
+    if stylist.wants_colourful(f"{st.session_state.shown.get('label', '')}, {result['request']}"):
+        st.info("Sorry, this wardrobe only has neutral tones, because that is what the builder of this app prefers. "
+                "This is as far as I can go.")
     missing = result.get("missing_colours")
     if missing:
         st.info(f"Sorry, {' and '.join(missing)} {'is' if len(missing) == 1 else 'are'} not available in my wardrobe, "

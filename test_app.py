@@ -87,6 +87,19 @@ def test_missing_colour_shows_a_message(app, monkeypatch):
     assert not any("not available" in info.value for info in app.info)
 
 
+def test_colourful_shows_a_message(app):
+    def messages():
+        return " ".join(info.value for info in app.info)
+    next(button for button in app.button if button.label == "Colourful gala").click().run()
+    assert "only has neutral tones" in messages()
+    next(button for button in app.button if button.label == "No black, please").click().run()
+    assert "neutral tones" not in messages()  # the message goes away with the next outfit
+    send(app, "A colorful birthday party")
+    assert "only has neutral tones" in messages()
+    send(app, "Dinner, not too colourful")
+    assert "neutral tones" not in messages()
+
+
 def test_eleventh_request_shows_a_saved_example(app):
     for number in range(11):
         send(app, f"Request {number}")

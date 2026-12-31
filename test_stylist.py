@@ -187,6 +187,13 @@ def test_second_search_offers_only_allowed_colours(monkeypatch):
     assert "layer" not in no_black["Smart"]  # both blazers are black
 
 
+def test_colourful_is_a_wish_or_not():
+    for text in ["Something colourful", "a COLORFUL party", "Picnic, no black, colourful please"]:
+        assert stylist.wants_colourful(text)
+    for text in ["A normal day", "Not too colourful", "nothing very colorful", "I don't want colourful clothes"]:
+        assert not stylist.wants_colourful(text)
+
+
 def test_both_styles_get_their_own_products():
     smart, casual = {"top": SHIRTS[:], "shoes": SHOES[:1]}, {"top": SHIRTS[:], "shoes": SHOES[:1]}
     stylist.share_products(smart, casual)
