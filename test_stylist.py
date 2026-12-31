@@ -28,24 +28,27 @@ def fake_ai(monkeypatch):
             return answers.pop(0), 100
         monkeypatch.setattr(stylist, "ask", ask)
         monkeypatch.setattr(stylist, "find_products",
-                            lambda plan: {"top": [SHIRT], "bottom": [TROUSERS, JEANS], "shoes": [SHOES]})
+                            lambda plan, only_allowed=False:
+                            {"top": [SHIRT], "bottom": [TROUSERS] if only_allowed else [JEANS], "shoes": [SHOES]})
         return asked
     return start
 
 
-def test_good_outfit_needs_one_try(fake_ai):
+def test_good_outfit_needs_one_try(fake_ai, monkeypatch):
     fake_ai(outfit(bottom=2))
+    monkeypatch.setattr(stylist, "find_products", lambda plan: {"top": [SHIRT], "bottom": [TROUSERS], "shoes": [SHOES]})
     result = stylist.make_outfit("wedding")
     assert [t.problems for t in result.tries] == [[]]
     assert (result.calls, result.tokens) == (2, 200)
 
 
-def test_problem_goes_back_to_the_ai(fake_ai):
+def test_problem_goes_back_to_the_ai_with_a_new_search(fake_ai):
     asked = fake_ai(outfit(bottom=4), outfit(bottom=2))
     result = stylist.make_outfit("wedding")
     assert len(result.tries) == 2 and result.tries[1].problems == []
     assert "Blue Jeans" in result.tries[0].problems[0]
     assert result.tries[0].problems[0] in asked[-1][-1]["content"]
+    assert "Navy Trousers" not in asked[1][1]["content"] and "Navy Trousers" in asked[2][1]["content"]
 
 
 def test_stops_after_two_retries_and_keeps_the_problem(fake_ai):
@@ -70,3 +73,24 @@ def test_plan_without_blue_is_also_without_navy(fake_ai, monkeypatch):
     plan = Plan(occasion="office", formal=False, slots=[], avoid_colours=["blue"], avoid_types=[])
     monkeypatch.setattr(stylist, "ask", lambda *args: (plan, 100))
     assert stylist.make_plan("no blue")[0].avoid_colours == ["blue", "navy"]
+
+
+class FakeEmbedder:
+    def embed(self, texts):
+        return [[1.0] * 384 for _ in texts]
+
+
+def test_second_search_offers_only_allowed_products(monkeypatch):
+    monkeypatch.setattr(stylist, "get_embedder", FakeEmbedder)
+    plan = Plan(occasion="wedding", formal=True, avoid_colours=["black"], avoid_types=[],
+                slots=[SlotSearch(slot="shoes", search_text="white loafers")])
+    shoes = stylist.find_products(plan, only_allowed=True)["shoes"]
+    assert len(shoes) == stylist.PRODUCTS_PER_SLOT
+    assert {p["type"] for p in shoes} == {"Formal Shoes"} and "black" not in {p["main_colour"] for p in shoes}
+
+
+def test_second_search_still_offers_something_when_nothing_is_allowed(monkeypatch):
+    monkeypatch.setattr(stylist, "get_embedder", FakeEmbedder)
+    plan = Plan(occasion="wedding", formal=True, avoid_colours=[], avoid_types=["Formal Shoes"],
+                slots=[SlotSearch(slot="shoes", search_text="sports shoes")])
+    assert stylist.find_products(plan, only_allowed=True)["shoes"]

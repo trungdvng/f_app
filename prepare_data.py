@@ -33,15 +33,18 @@ TYPES = ["Shirts", "Tshirts", "Sweaters", "Sweatshirts", "Jackets", "Blazers", "
 MAX_PER_TYPE = 150
 
 # My palette. Close shades from the dataset are grouped under one main colour.
+# Beige, khaki, tan, cream and off white are left out on purpose.
 MAIN_COLOURS = {
     "Black": "black",
-    "White": "white", "Off White": "white", "Cream": "white",
+    "White": "white",
     "Grey": "grey", "Grey Melange": "grey", "Charcoal": "grey",
-    "Brown": "brown", "Coffee Brown": "brown", "Mushroom Brown": "brown", "Tan": "brown",
-    "Beige": "beige", "Khaki": "beige",
+    "Brown": "brown", "Coffee Brown": "brown", "Mushroom Brown": "brown",
     "Navy Blue": "navy",
     "Burgundy": "burgundy", "Maroon": "burgundy",
 }
+# Products that look beige in the photo, although the label and the name say something else. Checked by eye.
+LOOKS_BEIGE = [27829, 7364, 6486, 39254, 50748, 3804, 30453, 33787, 26788, 48372, 33068, 27626, 44404, 50314,
+               15684, 26824, 42251, 42267, 8845, 50747, 22821, 11342]
 # Extra colours that I allow only for one type of product.
 EXTRA_COLOURS = {
     ("Jeans", "Blue"): "blue", ("Shirts", "Blue"): "blue",
@@ -77,6 +80,9 @@ def choose_products(labels):
     df = df[df.gender.isin(["Men", "Unisex"]) & df.type.isin(TYPES)]
     df = df.dropna(subset=["name", "colour", "usage"])
     df = df[~df.name.str.contains(r"\b(?:kids?|boys?|girls?|women|womens)\b", case=False)]
+    # Some beige products are labelled white or brown, but their name gives it away.
+    beige = r"\b(?:beige|tan|cream|khaki|ivory|camel|sand|stone|off white)\b"
+    df = df[~df.name.str.contains(beige, case=False)]
     df = df.drop_duplicates(subset=["name", "type", "colour"])
 
     # Keep only my palette, and add the main colour that the rules use.
@@ -89,6 +95,7 @@ def choose_products(labels):
     # Take formal and other products in turn, so formal shirts and trousers are not lost.
     df["turn"] = df.groupby(["type", df.usage == "Formal"]).cumcount()
     df = df.sort_values("turn", kind="stable").groupby("type").head(MAX_PER_TYPE)
+    df = df[~df.id.isin(LOOKS_BEIGE)]
     return df.sort_values(["type", "id"])[["id", "name", "type", "colour", "main_colour", "usage", "year"]]
 
 

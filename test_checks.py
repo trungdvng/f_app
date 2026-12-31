@@ -58,11 +58,9 @@ def test_belt_matches_shoes():
     assert "must match" in checks.belt_matches_shoes(smart_outfit(belt=item(5, "Belts", "black")))
 
 
-def test_belt_is_free_with_tan_or_white_shoes():
+def test_belt_is_free_with_white_shoes():
     black_belt = item(5, "Belts", "black")
-    tan = item(6, "Formal Shoes", "brown", colour="Tan")
     white = item(7, "Sports Shoes", "white")
-    assert checks.belt_matches_shoes(smart_outfit(belt=black_belt, shoes=tan)) is None
     assert checks.belt_matches_shoes(smart_outfit(belt=black_belt, shoes=white)) is None
 
 
@@ -82,9 +80,12 @@ def test_check_outfit():
     outfit = smart_outfit()
     found = {product["id"]: product for product in outfit.values()}
     picks = {slot: product["id"] for slot, product in outfit.items()}
-    assert checks.check_outfit(picks, found, True, ["black"], []) == []
-    assert len(checks.check_outfit(picks, found, True, ["white"], ["Belts"])) == 1
-    assert "999" in checks.check_outfit({**picks, "top": 999}, found, True, [], [])[0]
+    good = checks.check_outfit(picks, found, True, ["black"], [])
+    assert len(good) == 6 and not any(good.values())
+    bad = checks.check_outfit(picks, found, True, ["white"], ["Belts"])
+    assert [rule for rule, problem in bad.items() if problem] == ["respects_request"]
+    invented = checks.check_outfit({**picks, "top": 999}, found, True, [], [])
+    assert list(invented) == ["items_exist"] and "999" in invented["items_exist"]
 
 
 def test_search():

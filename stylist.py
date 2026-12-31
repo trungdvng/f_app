@@ -28,7 +28,7 @@ PRODUCTS_PER_SLOT = 10
 MAX_RETRIES = 2
 
 Slot = Literal["top", "bottom", "shoes", "layer", "belt", "watch", "tie"]
-Colour = Literal["black", "white", "grey", "brown", "beige", "navy", "burgundy", "blue", "silver"]
+Colour = Literal["black", "white", "grey", "brown", "navy", "burgundy", "blue", "silver"]
 ProductType = Literal["Shirts", "Tshirts", "Sweaters", "Sweatshirts", "Jackets", "Blazers", "Trousers", "Jeans",
                       "Shorts", "Formal Shoes", "Casual Shoes", "Sports Shoes", "Belts", "Watches", "Ties"]
 
@@ -61,6 +61,7 @@ class Outfit(BaseModel):
 class Try(BaseModel):
     picks: dict[str, int]
     reason: str
+    rules: dict[str, str | None]  # every rule, with its problem or None
     problems: list[str]
 
 
@@ -77,10 +78,10 @@ PLAN_PROMPT = """You plan menswear outfits. Read the request and fill in the fie
 - formal: true for weddings, galas, funerals, ceremonies and formal job interviews. Otherwise false.
 - slots: always top, bottom and shoes. Add layer, belt, watch or tie only when it suits the occasion.
 - search_text: 3 to 8 words that describe one product for that slot, with a colour and a style.
-  Describe what to look for, never what to avoid: write "beige cotton trousers", not "no black trousers".
-  The wardrobe has only these colours: black, white, grey, brown, beige, navy, burgundy, and blue shirts and jeans.
+  Describe what to look for, never what to avoid: write "grey cotton trousers", not "no black trousers".
+  The wardrobe has only these colours: black, white, grey, brown, navy, burgundy, and blue shirts and jeans.
   Never use a colour in search_text that the user wants to avoid. Navy counts as blue.
-- avoid_colours: only colours the user does not want. "Only dark colours" means avoid white and beige.
+- avoid_colours: only colours the user does not want. "Only dark colours" means avoid white.
   The wardrobe has no bright colours, so "no bright colours" means avoid nothing.
 - avoid_types: only product types the user does not want. Always fill this in when they say "no" to a type:
   "no tie" means Ties, "no jeans" means Jeans.
@@ -90,7 +91,7 @@ STYLE_PROMPT = f"""You are a menswear stylist. Choose one product for every slot
 Use only product ids from the list of that slot, and fill only slots that have a list. Follow the request and these rules:
 - Formal event: nothing from {", ".join(NOT_FORMAL)}, and no big logos or text.
 - At most {MAX_COLOURS} main colours in the whole outfit. Every item counts, also the belt, tie and watch.
-- Black shoes need a black belt. Brown shoes need a brown belt. Tan shoes can have any belt.
+- Black shoes need a black belt. Brown shoes need a brown belt.
 - No colours or product types that the user wants to avoid.
 You may leave out a layer, belt, watch or tie when it would break a rule.
 Always choose a top, a bottom and shoes, and never refuse. When the request and the rules cannot both be followed,
@@ -142,13 +143,21 @@ def make_plan(request):
     return plan, tokens
 
 
-def find_products(plan):
-    """For every slot, find the closest products of the right type. Returns slot -> list of products."""
+def find_products(plan, only_allowed=False):
+    """For every slot, find the closest products of the right type. Returns slot -> list of products.
+
+    only_allowed: leave out everything that the occasion or the user does not allow. Used after a broken rule.
+    """
     products, vectors = get_wardrobe()
+    banned_types = plan.avoid_types + (NOT_FORMAL if plan.formal else [])
+    allowed = ~products.type.isin(banned_types) & ~products.main_colour.isin(plan.avoid_colours)
     queries = list(get_embedder().embed([s.search_text for s in plan.slots]))
     found = {}
     for wanted, query in zip(plan.slots, queries):
-        rows = np.flatnonzero(products.type.isin(SLOT_TYPES[wanted.slot]))
+        right_type = products.type.isin(SLOT_TYPES[wanted.slot])
+        rows = np.flatnonzero(right_type & allowed) if only_allowed else np.flatnonzero(right_type)
+        if len(rows) == 0:  # the request contradicts the rules, so nothing is allowed: show the normal results
+            rows = np.flatnonzero(right_type)
         best, _ = search(query, vectors[rows], PRODUCTS_PER_SLOT)
         found[wanted.slot] = products.iloc[rows[best]].to_dict("records")
     return found
@@ -161,13 +170,12 @@ def describe(request, plan, found):
              f"Avoid types: {', '.join(plan.avoid_types) or 'none'}."]
     for slot, items in found.items():
         lines.append(f"\n{slot.upper()} (id | name | type | main colour)")
-        lines += [f"{p['id']} | {p['name']} | {p['type']} | "
-                  + (f"{p['main_colour']} (tan)" if p["colour"] == "Tan" else p["main_colour"]) for p in items]
+        lines += [f"{p['id']} | {p['name']} | {p['type']} | {p['main_colour']}" for p in items]
     return "\n".join(lines)
 
 
 def make_outfit(request):
-    """Run all steps. When a rule fails, tell the AI exactly what is wrong. At most two retries."""
+    """Run all steps. When a rule fails, tell the AI exactly what is wrong and search again. At most two retries."""
     plan, tokens = make_plan(request)
     found = find_products(plan)
     found_by_id = {p["id"]: p for items in found.values() for p in items}
@@ -178,13 +186,18 @@ def make_outfit(request):
         outfit, used = ask(STYLE_MODEL, messages, Outfit)
         tokens += used
         picks = {p.slot: p.product_id for p in outfit.picks}
-        problems = check_outfit(picks, found_by_id, plan.formal, plan.avoid_colours, plan.avoid_types)
-        tries.append(Try(picks=picks, reason=outfit.reason, problems=problems))
+        rules = check_outfit(picks, found_by_id, plan.formal, plan.avoid_colours, plan.avoid_types)
+        problems = [problem for problem in rules.values() if problem]
+        tries.append(Try(picks=picks, reason=outfit.reason, rules=rules, problems=problems))
         if not problems:
             break
-        messages += [{"role": "assistant", "content": outfit.model_dump_json()},
-                     {"role": "user", "content": "The checker found these problems:\n- " + "\n- ".join(problems)
-                      + "\nFix them with other products from the lists. Keep the items that are fine."}]
+        found = find_products(plan, only_allowed=True)
+        found_by_id.update({p["id"]: p for items in found.values() for p in items})
+        messages = [{"role": "system", "content": STYLE_PROMPT},
+                    {"role": "user", "content": describe(request, plan, found)},
+                    {"role": "assistant", "content": outfit.model_dump_json()},
+                    {"role": "user", "content": "The checker found these problems:\n- " + "\n- ".join(problems)
+                     + "\nFix them with products from the new lists above. Keep the items that are fine."}]
     return Result(request=request, plan=plan, tries=tries, calls=1 + len(tries), tokens=tokens)
 
 

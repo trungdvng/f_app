@@ -1,13 +1,781 @@
 {
- "A casual weekend outfit for coffee with friends": {
-  "request": "A casual weekend outfit for coffee with friends",
+ "Something smart for a normal day at the office": {
+  "request": "Something smart for a normal day at the office",
   "plan": {
-   "occasion": "weekend coffee with friends",
+   "occasion": "Normal day at office",
    "formal": false,
    "slots": [
     {
      "slot": "top",
-     "search_text": "beige cotton shirt"
+     "search_text": "navy shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "black trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown leather shoes"
+    },
+    {
+     "slot": "layer",
+     "search_text": "navy blazer"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 51485,
+     "shoes": 12487,
+     "layer": 31732
+    },
+    "reason": "A navy shirt with black trousers and brown formal shoes gives a smart office look, complemented by a brown blazer. This combines three colours neatly, though a matching brown belt is missing.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2332
+ },
+ "A first date at a nice restaurant": {
+  "request": "A first date at a nice restaurant",
+  "plan": {
+   "occasion": "first date at a nice restaurant",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "navy shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black leather shoes"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 29846,
+     "shoes": 12473
+    },
+    "reason": "A navy checked shirt paired with sleek grey trousers creates a smart yet relaxed look for a first‑date dinner. Finished with classic black formal shoes, the outfit stays within three colours and feels suitably polished.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1985
+ },
+ "A birthday party at a friend's house": {
+  "request": "A birthday party at a friend's house",
+  "plan": {
+   "occasion": "birthday party at friend's house",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black casual shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey cotton trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown casual shoes"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 43481,
+     "bottom": 29846,
+     "shoes": 10295
+    },
+    "reason": "A sleek black shirt paired with smart grey trousers creates a sharp yet relaxed look for a birthday gathering. Brown leather casual shoes add a subtle contrast while keeping the outfit within three colours.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1935
+ },
+ "Comfortable clothes for a long flight": {
+  "request": "Comfortable clothes for a long flight",
+  "plan": {
+   "occasion": "long flight",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black cotton T‑shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey sweatpants"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "white canvas sneakers"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 28479,
+     "bottom": 29846,
+     "shoes": 43343
+    },
+    "reason": "A black tee paired with grey trousers and white sneakers offers a relaxed, comfortable look for a long flight. The three neutral colours keep the outfit simple and easy to wear.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1876
+ },
+ "A warm summer day walking around the city": {
+  "request": "A warm summer day walking around the city",
+  "plan": {
+   "occasion": "warm summer day walking around the city",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "white cotton shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey cotton trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black loafers"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 27158,
+     "bottom": 29846,
+     "shoes": 5684
+    },
+    "reason": "A crisp white shirt paired with light grey trousers keeps the look smart yet breathable for a summer stroll. Black casual shoes add subtle contrast while staying comfortable for city wandering.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1927
+ },
+ "An outfit for the gym": {
+  "request": "An outfit for the gym",
+  "plan": {
+   "occasion": "gym",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "white cotton T-shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "black cotton shorts"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black sports shoes"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29787,
+     "bottom": 15645,
+     "shoes": 34837
+    },
+    "reason": "A crisp white tee paired with black training shorts and matching black sports shoes creates a clean, functional gym look. The outfit stays within two colours and covers all essential layers.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1875
+ },
+ "Summer wedding, no black, I like light colours": {
+  "request": "Summer wedding, no black, I like light colours",
+  "plan": {
+   "occasion": "Summer wedding",
+   "formal": true,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "white cotton shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "light grey chinos"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown leather loafers"
+    },
+    {
+     "slot": "tie",
+     "search_text": "light blue silk tie"
+    }
+   ],
+   "avoid_colours": [
+    "black"
+   ],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 27158,
+     "bottom": 54194,
+     "shoes": 21103,
+     "tie": 58911
+    },
+    "reason": "A crisp white shirt with light grey chinos and brown loafers creates a fresh summer look, while the subtle grey silk tie adds a touch of formality. The outfit respects the no‑black rule and stays within three main colours.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2197
+ },
+ "Job interview at a bank, very formal, no bright colours": {
+  "request": "Job interview at a bank, very formal, no bright colours",
+  "plan": {
+   "occasion": "Job interview at a bank, very formal",
+   "formal": true,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "black trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black formal shoes"
+    },
+    {
+     "slot": "belt",
+     "search_text": "black belt"
+    },
+    {
+     "slot": "watch",
+     "search_text": "black watch"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 43481,
+     "bottom": 51485,
+     "shoes": 35233,
+     "belt": 37450,
+     "watch": 36761
+    },
+    "reason": "A sleek all‑black shirt, trousers and formal shoes create a polished, conservative look suitable for a banking interview. The matching black belt and simple black watch complete the refined ensemble.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2317
+ },
+ "Job interview at a creative agency, smart but no tie": {
+  "request": "Job interview at a creative agency, smart but no tie",
+  "plan": {
+   "occasion": "Job interview at creative agency",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black slim-fit shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey chinos"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown leather loafers"
+    },
+    {
+     "slot": "belt",
+     "search_text": "brown leather belt"
+    },
+    {
+     "slot": "watch",
+     "search_text": "silver watch"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": [
+    "Ties"
+   ]
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 33244,
+     "bottom": 54194,
+     "shoes": 21103,
+     "belt": 36019
+    },
+    "reason": "A crisp blue shirt with grey chinos gives a smart, contemporary look, while brown loafers and a matching belt keep it polished. The outfit stays within three colours and meets the interview’s smart‑casual vibe without a tie.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2540
+ },
+ "A funeral, dark colours only": {
+  "request": "A funeral, dark colours only",
+  "plan": {
+   "occasion": "funeral",
+   "formal": true,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "black trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black formal shoes"
+    },
+    {
+     "slot": "tie",
+     "search_text": "black tie"
+    }
+   ],
+   "avoid_colours": [
+    "white"
+   ],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 43481,
+     "bottom": 51485,
+     "shoes": 35233,
+     "tie": 50293
+    },
+    "reason": "A sleek black shirt, matching black trousers and formal shoes create a respectful funeral look. The black tie adds a subtle, cohesive finish.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2131
+ },
+ "Office outfit without blue, I wear blue every day": {
+  "request": "Office outfit without blue, I wear blue every day",
+  "plan": {
+   "occasion": "Office",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "white cotton shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "black cotton trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown leather shoes"
+    }
+   ],
+   "avoid_colours": [
+    "blue",
+    "navy"
+   ],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 27158,
+     "bottom": 51485,
+     "shoes": 12487
+    },
+    "reason": "A crisp white shirt with black trousers gives a clean office look while staying clear of blue. Brown formal shoes add a subtle contrast, keeping the outfit within three colours.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2084
+ },
+ "My graduation ceremony, smart, no brown": {
+  "request": "My graduation ceremony, smart, no brown",
+  "plan": {
+   "occasion": "graduation ceremony",
+   "formal": true,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "navy cotton shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey wool trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black formal shoes"
+    },
+    {
+     "slot": "tie",
+     "search_text": "burgundy silk tie"
+    }
+   ],
+   "avoid_colours": [
+    "brown"
+   ],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 29846,
+     "shoes": 35233,
+     "tie": 58916
+    },
+    "reason": "A navy shirt with grey trousers and black formal shoes creates a smart, understated look for your graduation. The black silk tie adds a touch of formality while keeping the colour palette within three hues.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 2178
+ },
+ "New Year's Eve party, dressed up but no jeans": {
+  "request": "New Year's Eve party, dressed up but no jeans",
+  "plan": {
+   "occasion": "New Year's Eve party",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "black button‑down shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "navy chinos"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "brown leather loafers"
+    },
+    {
+     "slot": "belt",
+     "search_text": "brown leather belt"
+    },
+    {
+     "slot": "watch",
+     "search_text": "silver watch"
+    },
+    {
+     "slot": "tie",
+     "search_text": "grey silk tie"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": [
+    "Jeans"
+   ]
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 43481,
+     "bottom": 54226,
+     "shoes": 21103,
+     "belt": 36019,
+     "watch": 46500,
+     "tie": 58911
+    },
+    "reason": "A crisp black shirt with charcoal grey chinos offers a sleek contrast for a festive night. Brown loafers and belt ground the look while a silver watch and subtle grey tie add refined polish.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": "The outfit has 4 main colours (black, brown, grey, silver). The maximum is 3.",
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": [
+     "The outfit has 4 main colours (black, brown, grey, silver). The maximum is 3."
+    ]
+   },
+   {
+    "picks": {
+     "top": 43481,
+     "bottom": 54226,
+     "shoes": 21103,
+     "belt": 36019,
+     "watch": 54628,
+     "tie": 58911
+    },
+    "reason": "A sleek black shirt with charcoal grey chinos and brown loafers creates a refined palette of black, grey and brown. A black watch keeps the colour count to three, while the grey tie adds a subtle touch of elegance.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 3,
+  "tokens": 4550
+ },
+ "A formal wedding, but I only want to wear sports shoes": {
+  "request": "A formal wedding, but I only want to wear sports shoes",
+  "plan": {
+   "occasion": "formal wedding",
+   "formal": true,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "navy shirt"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey trousers"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black sports shoes"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 29846,
+     "shoes": 34837
+    },
+    "reason": "A navy checked shirt with grey trousers creates a smart contrast suitable for a wedding. The black sports shoes add a contemporary touch while staying within the colour limit.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": "Not allowed at a formal event: ADIDAS Men Black Sports Shoes (Sports Shoes).",
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": [
+     "Not allowed at a formal event: ADIDAS Men Black Sports Shoes (Sports Shoes)."
+    ]
+   },
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 29846,
+     "shoes": 57515
+    },
+    "reason": "A navy checked shirt paired with grey trousers offers a refined look for the wedding. The black formal shoes complete the outfit while respecting the colour limit.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 3,
+  "tokens": 3193
+ },
+ "Dress me like a secret agent on holiday": {
+  "request": "Dress me like a secret agent on holiday",
+  "plan": {
+   "occasion": "secret agent on holiday",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "navy shirt with subtle pinstripe"
+    },
+    {
+     "slot": "bottom",
+     "search_text": "grey jeans slim fit"
+    },
+    {
+     "slot": "shoes",
+     "search_text": "black leather shoes"
+    }
+   ],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "tries": [
+   {
+    "picks": {
+     "top": 29797,
+     "bottom": 48397,
+     "shoes": 12473
+    },
+    "reason": "A navy checked shirt pairs with sleek grey jeans for a refined yet relaxed holiday vibe. Black formal shoes add a touch of covert elegance without exceeding the three‑colour limit.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
+    "problems": []
+   }
+  ],
+  "calls": 2,
+  "tokens": 1941
+ },
+ "A casual weekend outfit for coffee with friends": {
+  "request": "A casual weekend outfit for coffee with friends",
+  "plan": {
+   "occasion": "casual coffee with friends",
+   "formal": false,
+   "slots": [
+    {
+     "slot": "top",
+     "search_text": "grey cotton T-shirt"
     },
     {
      "slot": "bottom",
@@ -24,98 +792,34 @@
   "tries": [
    {
     "picks": {
-     "top": 26787,
+     "top": 49939,
      "bottom": 58418,
      "shoes": 22824
     },
-    "reason": "A beige shirt with classic blue jeans gives a relaxed vibe, while brown casual shoes add subtle contrast. The outfit stays within three colours and suits a weekend coffee meet‑up.",
+    "reason": "A grey tee with classic blue denim gives a relaxed vibe, while the brown casual shoes add a touch of understated style. The outfit stays within three colours and is perfect for a coffee catch‑up.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
     "problems": []
    }
   ],
   "calls": 2,
-  "tokens": 1922
+  "tokens": 1978
  },
- "Something smart for a normal day at the office": {
-  "request": "Something smart for a normal day at the office",
+ "Sunday lunch with my partner's parents": {
+  "request": "Sunday lunch with my partner's parents",
   "plan": {
-   "occasion": "normal day office",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "white button‑down shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black chinos"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "brown leather loafers"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 51424,
-     "bottom": 54226,
-     "shoes": 21103
-    },
-    "reason": "A crisp white shirt paired with charcoal chinos creates a smart, office‑appropriate look. Brown leather loafers add a touch of polish while keeping the colour palette within three tones.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1975
- },
- "A first date at a nice restaurant": {
-  "request": "A first date at a nice restaurant",
-  "plan": {
-   "occasion": "first date at a nice restaurant",
+   "occasion": "Sunday lunch with partner's parents",
    "formal": false,
    "slots": [
     {
      "slot": "top",
      "search_text": "navy shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black leather shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 51485,
-     "shoes": 12473
-    },
-    "reason": "A navy striped shirt paired with sleek black trousers creates a refined yet relaxed look for your date. The black formal shoes complement the outfit while keeping the colour palette crisp and understated.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2106
- },
- "A birthday party at a friend's house": {
-  "request": "A birthday party at a friend's house",
-  "plan": {
-   "occasion": "birthday party at friend's house",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "navy cotton shirt"
     },
     {
      "slot": "bottom",
@@ -132,350 +836,24 @@
   "tries": [
    {
     "picks": {
-     "top": 41597,
+     "top": 29797,
      "bottom": 29846,
      "shoes": 21103
     },
-    "reason": "A navy striped shirt paired with grey trousers gives a smart yet relaxed look for the party. Brown leather loafers add a touch of polish without over‑complicating the outfit.",
+    "reason": "A navy checked shirt paired with smart grey trousers and brown leather loafers creates a polished yet relaxed look. The three colours keep the outfit cohesive for a Sunday lunch with the parents.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
     "problems": []
    }
   ],
   "calls": 2,
-  "tokens": 1951
- },
- "Comfortable clothes for a long flight": {
-  "request": "Comfortable clothes for a long flight",
-  "plan": {
-   "occasion": "Long flight",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "beige cotton shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black travel trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "grey comfortable sneakers"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 26787,
-     "bottom": 46414,
-     "shoes": 3802
-    },
-    "reason": "A beige shirt with black trousers and grey casual shoes offers comfort and a balanced colour palette for the long journey. The outfit stays relaxed yet tidy for travelling.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1919
- },
- "A warm summer day walking around the city": {
-  "request": "A warm summer day walking around the city",
-  "plan": {
-   "occasion": "Summer city walk",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "navy short-sleeve shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "beige chinos"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "white canvas sneakers"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 54192,
-     "shoes": 4133
-    },
-    "reason": "A navy striped shirt pairs nicely with beige chinos for a breezy city stroll. White casual shoes complete the look with a fresh, summery feel.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1992
- },
- "Sunday lunch with my partner's parents": {
-  "request": "Sunday lunch with my partner's parents",
-  "plan": {
-   "occasion": "Sunday lunch",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "white shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "beige trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "brown leather shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 51424,
-     "bottom": 26825,
-     "shoes": 12487
-    },
-    "reason": "A crisp white shirt paired with beige trousers gives a smart yet relaxed look for Sunday lunch. Brown leather shoes finish the outfit with a touch of understated elegance.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1968
- },
- "An outfit for the gym": {
-  "request": "An outfit for the gym",
-  "plan": {
-   "occasion": "gym",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "black cotton t-shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "grey sweatpants"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "white running shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 21219,
-     "bottom": 29846,
-     "shoes": 26327
-    },
-    "reason": "A classic black tee paired with sleek grey trousers and crisp white trainers gives a clean, functional gym look. The three colours stay within the limit and the pieces work well together.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1892
- },
- "Summer wedding, no black, I like light colours": {
-  "request": "Summer wedding, no black, I like light colours",
-  "plan": {
-   "occasion": "Summer wedding",
-   "formal": true,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "white button‑down shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "beige chinos"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "white loafers"
-    }
-   ],
-   "avoid_colours": [
-    "black"
-   ],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 51424,
-     "bottom": 54192,
-     "shoes": 5037
-    },
-    "reason": "A crisp white shirt with beige chinos offers a light, summery look suitable for a wedding. The white casual shoes keep the palette fresh while staying within the colour limits.",
-    "problems": [
-     "Not allowed at a formal event: Fila Men White Ample Shoes (Casual Shoes)."
-    ]
-   },
-   {
-    "picks": {
-     "top": 51424,
-     "bottom": 54192,
-     "shoes": 4133
-    },
-    "reason": "A crisp white shirt paired with beige chinos creates a light, summery ensemble perfect for the wedding. The white casual shoes maintain the fresh colour scheme, as no formal‑style shoes are available in the list.",
-    "problems": [
-     "Not allowed at a formal event: Skechers Men's Sparta White Shoe (Casual Shoes)."
-    ]
-   },
-   {
-    "picks": {
-     "top": 51424,
-     "bottom": 54192,
-     "shoes": 3804
-    },
-    "reason": "A crisp white shirt with beige chinos gives a light, elegant look for the summer wedding. Although the shoe is technically a casual style, it is the only option available, so it has been used to complete the outfit.",
-    "problems": [
-     "Not allowed at a formal event: Skechers Men's White Navy Shoe (Casual Shoes)."
-    ]
-   }
-  ],
-  "calls": 4,
-  "tokens": 4680
- },
- "Job interview at a bank, very formal, no bright colours": {
-  "request": "Job interview at a bank, very formal, no bright colours",
-  "plan": {
-   "occasion": "bank job interview",
-   "formal": true,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "black blazer"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black formal shoes"
-    },
-    {
-     "slot": "belt",
-     "search_text": "black leather belt"
-    },
-    {
-     "slot": "watch",
-     "search_text": "black leather watch"
-    },
-    {
-     "slot": "tie",
-     "search_text": "burgundy silk tie"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 46376,
-     "bottom": 51485,
-     "shoes": 35233,
-     "belt": 36021,
-     "tie": 58916,
-     "watch": 37473
-    },
-    "reason": "A crisp black shirt, matching black trousers and formal shoes create a sleek, professional look. The black belt, tie and watch keep the outfit understated and suitable for a bank interview.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2696
- },
- "Job interview at a creative agency, smart but no tie": {
-  "request": "Job interview at a creative agency, smart but no tie",
-  "plan": {
-   "occasion": "job interview at a creative agency",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "black shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "grey jeans"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "brown casual shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": [
-    "Ties"
-   ]
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 41603,
-     "bottom": 29846,
-     "shoes": 33703
-    },
-    "reason": "A crisp black shirt paired with smart grey trousers gives a polished yet contemporary look. Brown formal shoes add a touch of warmth while keeping the outfit suitably formal for a creative agency interview.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2017
- },
- "A funeral, dark colours only": {
-  "request": "A funeral, dark colours only",
-  "plan": {
-   "occasion": "funeral",
-   "formal": true,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "black wool coat"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black wool trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black formal shoes"
-    }
-   ],
-   "avoid_colours": [
-    "white",
-    "beige"
-   ],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 16915,
-     "bottom": 46414,
-     "shoes": 35233
-    },
-    "reason": "A solemn black sweater paired with black trousers and black formal shoes creates a respectful funeral outfit. The ensemble stays within the dark colour requirement and adheres to formal dress codes.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1899
+  "tokens": 2013
  },
  "Dinner with friends, no white because I always spill my food": {
   "request": "Dinner with friends, no white because I always spill my food",
@@ -485,15 +863,15 @@
    "slots": [
     {
      "slot": "top",
-     "search_text": "navy shirt"
+     "search_text": "navy shirt with subtle pattern"
     },
     {
      "slot": "bottom",
-     "search_text": "black jeans"
+     "search_text": "grey trousers slim fit"
     },
     {
      "slot": "shoes",
-     "search_text": "brown leather shoes"
+     "search_text": "brown leather loafers"
     }
    ],
    "avoid_colours": [
@@ -504,212 +882,24 @@
   "tries": [
    {
     "picks": {
-     "top": 41597,
-     "bottom": 51471,
-     "shoes": 12487
-    },
-    "reason": "A navy striped shirt with black jeans and brown formal shoes creates a smart yet relaxed look for a dinner with friends. The three colours keep the outfit cohesive while avoiding any white.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2020
- },
- "Office outfit without blue, I wear blue every day": {
-  "request": "Office outfit without blue, I wear blue every day",
-  "plan": {
-   "occasion": "office outfit",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "beige cotton shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "brown loafers"
-    }
-   ],
-   "avoid_colours": [
-    "blue",
-    "navy"
-   ],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 26787,
-     "bottom": 51485,
+     "top": 29797,
+     "bottom": 12213,
      "shoes": 21103
     },
-    "reason": "A crisp beige shirt paired with classic black trousers offers a refined office look. The brown leather penny loafers add a touch of warmth while keeping the palette tidy.",
+    "reason": "A navy checked shirt paired with smart grey trousers and brown leather loafers creates a polished yet relaxed look. The outfit avoids white and stays within three complementary colours.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
     "problems": []
    }
   ],
   "calls": 2,
-  "tokens": 2030
- },
- "My graduation ceremony, smart, no brown": {
-  "request": "My graduation ceremony, smart, no brown",
-  "plan": {
-   "occasion": "graduation ceremony",
-   "formal": true,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "navy blazer"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "navy trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black formal shoes"
-    },
-    {
-     "slot": "layer",
-     "search_text": "navy blazer"
-    },
-    {
-     "slot": "belt",
-     "search_text": "black belt"
-    },
-    {
-     "slot": "watch",
-     "search_text": "black watch"
-    },
-    {
-     "slot": "tie",
-     "search_text": "navy tie"
-    }
-   ],
-   "avoid_colours": [
-    "brown"
-   ],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 20220,
-     "bottom": 12215,
-     "shoes": 35233,
-     "belt": 37450,
-     "watch": 37473,
-     "tie": 36357
-    },
-    "reason": "A navy sweater and matching navy trousers create a smart, cohesive look for your graduation. Black formal shoes, belt and watch add a classic touch while staying within the colour limit.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2954
- },
- "New Year's Eve party, dressed up but no jeans": {
-  "request": "New Year's Eve party, dressed up but no jeans",
-  "plan": {
-   "occasion": "New Year's Eve party",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "black shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": [
-    "Jeans"
-   ]
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 46376,
-     "bottom": 51485,
-     "shoes": 57515
-    },
-    "reason": "A sleek black shirt paired with matching black trousers creates a sharp, cohesive look for the New Year's Eve party. The black formal shoes finish the outfit with understated elegance.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 1934
- },
- "A formal wedding, but I only want to wear sports shoes": {
-  "request": "A formal wedding, but I only want to wear sports shoes",
-  "plan": {
-   "occasion": "formal wedding",
-   "formal": true,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "navy shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black trousers"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "brown leather sports shoes"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": [
-    "Formal Shoes"
-   ]
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 51485,
-     "shoes": 32182
-    },
-    "reason": "A navy striped shirt with black trousers offers a sharp contrast suitable for a wedding, while the brown sports shoes keep the look comfortable. The outfit respects the three‑colour limit and includes all essential pieces.",
-    "problems": [
-     "Not allowed at a formal event: ADIDAS Men Agora Brown Sport Shoes (Sports Shoes)."
-    ]
-   },
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 51485,
-     "shoes": 50775
-    },
-    "reason": "A navy striped shirt with black trousers creates a refined look, and the brown formal derbys add a classic touch suitable for a wedding.",
-    "problems": [
-     "The user asked to avoid this: Clarks Men Brown Leather Derbys (brown, Formal Shoes)."
-    ]
-   },
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 51485,
-     "shoes": 4181
-    },
-    "reason": "A navy striped shirt with black trousers provides a classic wedding look, and the brown formal shoes complete the outfit while respecting the user's product avoidance.",
-    "problems": [
-     "The user asked to avoid this: Rockport Men Brown Leather Casual Shoes (brown, Formal Shoes)."
-    ]
-   }
-  ],
-  "calls": 4,
-  "tokens": 4967
+  "tokens": 1974
  },
  "A formal gala, but no black, no white, no blue and no grey": {
   "request": "A formal gala, but no black, no white, no blue and no grey",
@@ -723,15 +913,11 @@
     },
     {
      "slot": "bottom",
-     "search_text": "beige trousers"
+     "search_text": "brown trousers"
     },
     {
      "slot": "shoes",
-     "search_text": "brown shoes"
-    },
-    {
-     "slot": "tie",
-     "search_text": "burgundy tie"
+     "search_text": "brown formal shoes"
     }
    ],
    "avoid_colours": [
@@ -747,79 +933,37 @@
    {
     "picks": {
      "top": 57283,
-     "bottom": 26825,
-     "shoes": 57516,
-     "tie": 15948
+     "bottom": 51486,
+     "shoes": 59161
     },
-    "reason": "A deep burgundy shirt paired with beige trousers creates a refined contrast, while brown shoes and a matching burgundy tie complete the formal look. The outfit stays within three colours and avoids black, white, blue and grey.",
+    "reason": "A deep burgundy shirt pairs elegantly with rich brown trousers and matching brown formal shoes for a polished gala look. The outfit respects the colour restrictions while remaining suitably formal.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
     "problems": []
    }
   ],
   "calls": 2,
-  "tokens": 2375
- },
- "Dress me like a secret agent on holiday": {
-  "request": "Dress me like a secret agent on holiday",
-  "plan": {
-   "occasion": "secret-agent holiday",
-   "formal": false,
-   "slots": [
-    {
-     "slot": "top",
-     "search_text": "navy cotton T-shirt"
-    },
-    {
-     "slot": "bottom",
-     "search_text": "black chinos"
-    },
-    {
-     "slot": "shoes",
-     "search_text": "black canvas sneakers"
-    },
-    {
-     "slot": "layer",
-     "search_text": "grey bomber jacket"
-    },
-    {
-     "slot": "belt",
-     "search_text": "brown leather belt"
-    },
-    {
-     "slot": "watch",
-     "search_text": "black analog watch"
-    }
-   ],
-   "avoid_colours": [],
-   "avoid_types": []
-  },
-  "tries": [
-   {
-    "picks": {
-     "top": 41597,
-     "bottom": 54226,
-     "shoes": 57515,
-     "watch": 45173
-    },
-    "reason": "A crisp navy shirt paired with charcoal‑grey chinos and sleek black formal shoes gives a discreet, James‑Bond vibe. The black watch ties the look together without exceeding the three‑colour limit.",
-    "problems": []
-   }
-  ],
-  "calls": 2,
-  "tokens": 2625
+  "tokens": 2035
  },
  "I don't know, just make me look less boring": {
   "request": "I don't know, just make me look less boring",
   "plan": {
-   "occasion": "Casual everyday",
+   "occasion": "Casual style refresh",
    "formal": false,
    "slots": [
     {
      "slot": "top",
-     "search_text": "navy slim-fit shirt"
+     "search_text": "grey cotton shirt"
     },
     {
      "slot": "bottom",
-     "search_text": "beige chinos"
+     "search_text": "navy chinos"
     },
     {
      "slot": "shoes",
@@ -832,15 +976,23 @@
   "tries": [
    {
     "picks": {
-     "top": 33296,
-     "bottom": 54192,
+     "top": 41605,
+     "bottom": 44582,
      "shoes": 5684
     },
-    "reason": "A navy checked shirt with beige chinos and black casual shoes gives a relaxed yet put‑together look. The three colours stay within the limit and the outfit feels lively without being boring.",
+    "reason": "A crisp grey shirt paired with navy jeans gives a fresh contrast, while black sneakers keep the look relaxed. The three colours keep the outfit simple yet far from boring.",
+    "rules": {
+     "items_exist": null,
+     "outfit_complete": null,
+     "fits_occasion": null,
+     "colours_work": null,
+     "belt_matches_shoes": null,
+     "respects_request": null
+    },
     "problems": []
    }
   ],
   "calls": 2,
-  "tokens": 1990
+  "tokens": 1867
  }
 }

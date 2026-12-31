@@ -60,11 +60,11 @@ def colours_work(outfit):
 
 
 def belt_matches_shoes(outfit):
-    """Black shoes need a black belt and brown shoes a brown belt. Tan and other shoes are free."""
+    """Black shoes need a black belt and brown shoes a brown belt. Other shoes are free."""
     if "belt" not in outfit or "shoes" not in outfit:
         return None
     belt, shoes = outfit["belt"], outfit["shoes"]
-    if shoes["main_colour"] not in ["black", "brown"] or shoes["colour"] == "Tan":
+    if shoes["main_colour"] not in ["black", "brown"]:
         return None
     if belt["main_colour"] != shoes["main_colour"]:
         return f"The belt is {belt['main_colour']} but the shoes are {shoes['main_colour']}. They must match."
@@ -80,19 +80,19 @@ def respects_request(outfit, avoid_colours, avoid_types):
 
 
 def check_outfit(picks, found, formal, avoid_colours, avoid_types):
-    """Run all rules and return the list of problems. An empty list means the outfit is fine.
+    """Run all rules. Returns rule -> problem, or rule -> None when the rule is fine.
 
     picks: slot -> product id, chosen by the AI. found: product id -> product, from the search.
     """
     problem = items_exist(picks, found)
     if problem:
-        return [problem]  # we cannot check the colour or type of a product that does not exist
+        return {"items_exist": problem}  # we cannot check the colour or type of a product that does not exist
     outfit = {slot: found[product_id] for slot, product_id in picks.items()}
-    results = [
-        outfit_complete(outfit),
-        fits_occasion(outfit, formal),
-        colours_work(outfit),
-        belt_matches_shoes(outfit),
-        respects_request(outfit, avoid_colours, avoid_types),
-    ]
-    return [problem for problem in results if problem]
+    return {
+        "items_exist": None,
+        "outfit_complete": outfit_complete(outfit),
+        "fits_occasion": fits_occasion(outfit, formal),
+        "colours_work": colours_work(outfit),
+        "belt_matches_shoes": belt_matches_shoes(outfit),
+        "respects_request": respects_request(outfit, avoid_colours, avoid_types),
+    }

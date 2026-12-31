@@ -1,4 +1,4 @@
-"""Fit Check: the web page. Run it with:  streamlit run app.py"""
+"""The web page. Run it with:  streamlit run app.py"""
 import base64
 import datetime
 import html
@@ -9,7 +9,7 @@ from pathlib import Path
 import streamlit as st
 from openai import OpenAIError
 
-st.set_page_config(page_title="Fit Check", page_icon="👔", layout="centered")
+st.set_page_config(page_title="Outfit inspiration", page_icon="👔", layout="centered")
 
 # Online, the key comes from Streamlit secrets. On my computer, it comes from .env.
 try:
@@ -31,6 +31,15 @@ EXAMPLES = {
     "Colourful gala": "A formal gala, but no black, no white, no blue and no grey",
     "Wedding in sports shoes": "A formal wedding, but I only want to wear sports shoes",
 }
+# My rules from checks.py, in words for the visitor.
+RULES = {
+    "items_exist": "Every item is a real product from the wardrobe",
+    "outfit_complete": "There is a top, a bottom and a pair of shoes",
+    "fits_occasion": "Nothing too casual for a formal event",
+    "colours_work": "No more than three main colours",
+    "belt_matches_shoes": "A belt has the same colour as black or brown shoes",
+    "respects_request": "Nothing you asked to avoid",
+}
 SLOT_ORDER = ["layer", "top", "tie", "bottom", "belt", "shoes", "watch"]
 
 STYLE = """<style>
@@ -40,6 +49,10 @@ STYLE = """<style>
 .card .slot {font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; margin-top: 8px;}
 .card .name {font-size: .92rem; font-weight: 600; line-height: 1.3;}
 .card .info {font-size: .84rem; color: #5a5a5a;}
+.rules {list-style: none; padding: 0 !important; margin: 4px 0 18px !important;}
+.rules li {padding: 7px 0 !important; margin: 0 !important; border-bottom: 1px solid #ecebe7;}
+.rules span {display: inline-block; width: 1.7em; font-weight: 700; color: #6b6b6b;}
+.rules .good span {color: #3d7a57;} .rules .bad span {color: #b3472f;}
 .step {border-left: 3px solid #d9d7d0; padding: 2px 0 2px 14px; margin: 0 0 14px;}
 .step.bad {border-color: #b3472f;} .step.good {border-color: #3d7a57;}
 .step b {display: block; margin-bottom: 2px;}
@@ -48,9 +61,15 @@ STYLE = """<style>
 
 
 @st.cache_data
+def read_results(path, changed):
+    """changed is the time of the last change, so a new file is never mixed up with an old one in memory."""
+    return json.loads(Path(path).read_text())
+
+
 def saved_results():
     """The outfits from my evaluation, used as examples."""
-    return json.loads((DATA / "evaluation.json").read_text())
+    path = DATA / "evaluation.json"
+    return read_results(str(path), path.stat().st_mtime)
 
 
 @st.cache_resource
@@ -113,10 +132,23 @@ def show_outfit(picks):
 
 
 def show_checker(tries):
-    """What happened in every try: the broken rules, and what the AI changed after that."""
-    st.subheader("What the checker found")
-    st.caption("After the AI picks an outfit, normal code tests it against my style rules. "
-               "When a rule is broken, the exact problem goes back to the AI, at most twice.")
+    """Every rule with a tick or a cross, and what the AI changed when a rule was broken."""
+    st.subheader("How this outfit was checked")
+    st.caption("The AI picks the outfit. Then normal code, not AI, tests it against my own style rules. "
+               "If a rule is broken, the AI gets the exact problem and must try again, at most twice.")
+    rows = []
+    for rule, text in RULES.items():
+        if rule not in tries[-1]["rules"]:  # an invented product stops the check
+            rows.append(f'<li><span>–</span>{text} (not checked)</li>')
+        elif tries[-1]["rules"][rule]:
+            rows.append(f'<li class="bad"><span>✗</span>{text}</li>')
+        else:
+            rows.append(f'<li class="good"><span>✓</span>{text}</li>')
+    st.html(f'<ul class="rules">{"".join(rows)}</ul>')
+
+    if len(tries) == 1:
+        return
+    st.markdown("**What happened on the way**")
     for number, attempt in enumerate(tries, 1):
         lines = []
         if number > 1:
@@ -131,13 +163,13 @@ def show_checker(tries):
 
 
 st.html(STYLE)
-st.title("Fit Check")
-st.markdown("An AI stylist that checks its own outfits.")
+st.title("Outfit inspiration")
+st.markdown("From your AI stylist.")
 
 with st.form("request", border=False):
-    text = st.text_input("What do you need an outfit for?", max_chars=200,
+    text = st.text_input("What's the occasion?", max_chars=200,
                          placeholder="Summer wedding, no black, I like light colours")
-    if st.form_submit_button("Make my outfit", type="primary") and text.strip():
+    if st.form_submit_button("Inspire me", type="primary") and text.strip():
         st.session_state.shown = answer(text.strip())
 
 st.caption("Or see a saved example:")

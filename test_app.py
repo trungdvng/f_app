@@ -30,14 +30,23 @@ def send(app, text):
 
 
 def test_page_opens_without_calling_the_ai(app):
-    assert app.title[0].value == "Fit Check" and not app.exception and app.calls == []
+    assert app.title[0].value == "Outfit inspiration" and not app.exception and app.calls == []
 
 
 def test_every_example_opens_without_calling_the_ai(app):
     for number in range(1, 6):
         app.button[number].click().run()
-        assert not app.exception and [s.value for s in app.subheader] == ["Your outfit", "What the checker found"]
+        assert not app.exception and [s.value for s in app.subheader] == ["Your outfit", "How this outfit was checked"]
     assert app.calls == []
+
+
+def test_the_page_explains_every_rule(app):
+    app.button[4].click().run()  # the gala
+    page = " ".join(block.proto.body for block in app.get("html"))
+    assert set(SAVED[GALA]["tries"][-1]["rules"]) == {"items_exist", "outfit_complete", "fits_occasion", "colours_work",
+                                                      "belt_matches_shoes", "respects_request"}
+    broken = len(SAVED[GALA]["tries"][-1]["problems"])
+    assert page.count("✓") == 6 - broken and page.count("✗") == broken
 
 
 def test_a_request_shows_an_outfit(app):

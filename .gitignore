@@ -18,3 +18,6 @@ data/all_labels.csv
 # Local tools and private notes
 .claude/
 Fit_Check_Brief.md
+
+# The original H&M download: very large, and not mine to publish
+data/h-and-m-*
