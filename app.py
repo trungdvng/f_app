@@ -27,7 +27,7 @@ PER_DAY = 25  # Groq gives 100 free calls a day per model, and one request needs
 EXAMPLES = {
     "Day at the office": "Something smart for a normal day at the office",
     "Lunch with the parents": "Sunday lunch with my partner's parents",
-    "No black, please": "Summer wedding, no black, I like light colours",
+    "No black, please": "Office outfit without black",
     "Colourful gala": "A formal gala, but no black, no white, no blue and no grey",
     "Wedding in sports shoes": "A formal wedding, but I only want to wear sports shoes",
 }

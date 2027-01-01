@@ -25,7 +25,7 @@ PHOTO_URL = ("https://www.kaggle.com/api/v1/datasets/download/paramaggarwal/fash
 DATA = Path(__file__).parent / "data"
 LABELS = DATA / "all_labels.csv"
 PRODUCTS = DATA / "products.csv"
-LEFT_OUT = DATA / "left_out.csv"  # products with a pattern or a wrong photo, checked by eye
+LEFT_OUT = DATA / "left_out.csv"  # products with a pattern, a wrong photo or a wrong colour, checked by eye
 EMBEDDINGS = DATA / "embeddings.npy"
 IMAGES = DATA / "images"
 
