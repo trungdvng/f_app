@@ -523,7 +523,7 @@
       "follows_style": null,
       "fits_occasion": null,
       "wedding_colours": null,
-      "colours_work": "The outfit has 4 main colours (blue, brown, navy, silver). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: blue, brown, navy.",
+      "colours_work": "The outfit has 4 main colours (blue, brown, navy, silver). The maximum is 3. Choose another watch in one of these colours: blue, brown, navy.",
       "belt_matches_shoes": null,
       "respects_request": null,
       "items_are_new": null,
@@ -531,7 +531,7 @@
       "reason_fits": null
      },
      "problems": [
-      "The outfit has 4 main colours (blue, brown, navy, silver). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: blue, brown, navy."
+      "The outfit has 4 main colours (blue, brown, navy, silver). The maximum is 3. Choose another watch in one of these colours: blue, brown, navy."
      ]
     },
     {
@@ -539,7 +539,8 @@
      "picks": {
       "top": 39801,
       "bottom": 10258,
-      "shoes": 33692
+      "shoes": 33692,
+      "watch": 43165
      },
      "reason": "Relaxed yet sharp in blue and navy with brown leather for a comfortable wedding day.",
      "rules": {
@@ -560,7 +561,7 @@
    ]
   ],
   "calls": 3,
-  "tokens": 4417,
+  "tokens": 1992,
   "missing_colours": [],
   "refused_types": [],
   "models": [
@@ -781,7 +782,7 @@
       "follows_style": null,
       "fits_occasion": null,
       "wedding_colours": null,
-      "colours_work": "The outfit has 4 main colours (black, grey, navy, silver). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: black, grey, navy.",
+      "colours_work": "The outfit has 4 main colours (black, grey, navy, silver). The maximum is 3. Choose another watch in one of these colours: black, grey, navy.",
       "belt_matches_shoes": null,
       "respects_request": null,
       "items_are_new": null,
@@ -789,7 +790,7 @@
       "reason_fits": null
      },
      "problems": [
-      "The outfit has 4 main colours (black, grey, navy, silver). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: black, grey, navy."
+      "The outfit has 4 main colours (black, grey, navy, silver). The maximum is 3. Choose another watch in one of these colours: black, grey, navy."
      ]
     },
     {
@@ -798,9 +799,9 @@
       "top": 37804,
       "bottom": 26139,
       "shoes": 10275,
-      "watch": 24487
+      "watch": 36778
      },
-     "reason": "A navy linen shirt with grey trousers and a black watch maintains a polished professional look.",
+     "reason": "A relaxed navy linen shirt paired with grey trousers and a navy dial watch sets a tone of calm, professional confidence.",
      "rules": {
       "items_exist": null,
       "outfit_complete": null,
@@ -819,7 +820,7 @@
    ]
   ],
   "calls": 3,
-  "tokens": 4459,
+  "tokens": 2025,
   "missing_colours": [],
   "refused_types": [],
   "models": [
@@ -1120,7 +1121,7 @@
       "follows_style": null,
       "fits_occasion": null,
       "wedding_colours": null,
-      "colours_work": "The outfit has 4 main colours (black, blue, brown, navy). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: blue, brown, navy.",
+      "colours_work": "The outfit has 4 main colours (black, blue, brown, navy). The maximum is 3. Choose another watch in one of these colours: blue, brown, navy.",
       "belt_matches_shoes": null,
       "respects_request": "The user asked to avoid this: Clarks Men Leather Brown Formal Shoes (brown, Formal Shoes).",
       "items_are_new": null,
@@ -1128,7 +1129,7 @@
       "reason_fits": null
      },
      "problems": [
-      "The outfit has 4 main colours (black, blue, brown, navy). The maximum is 3. Leave out the watch, or choose a watch in one of these colours: blue, brown, navy.",
+      "The outfit has 4 main colours (black, blue, brown, navy). The maximum is 3. Choose another watch in one of these colours: blue, brown, navy.",
       "The user asked to avoid this: Clarks Men Leather Brown Formal Shoes (brown, Formal Shoes)."
      ]
     },
@@ -1137,10 +1138,152 @@
      "picks": {
       "top": 26376,
       "bottom": 44290,
-      "shoes": 10264,
-      "watch": 24487
+      "shoes": 12473,
+      "watch": 36778
      },
-     "reason": "Relaxed and polished with a blue shirt, navy trousers, and black accessories for a refined look.",
+     "reason": "A relaxed blue shirt and navy trousers look sharp with black shoes and a matching watch.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": "The other outfit already has this: Clarks Men Leather Black Formal Shoes.",
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": [
+      "The other outfit already has this: Clarks Men Leather Black Formal Shoes."
+     ]
+    },
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 26376,
+      "bottom": 44290,
+      "shoes": 10281,
+      "watch": 36761
+     },
+     "reason": "A relaxed blue shirt and navy trousers look sharp with black shoes and a matching watch.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 4,
+  "tokens": 4143,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "A casual weekend outfit for coffee with friends": {
+  "request": "A casual weekend outfit for coffee with friends",
+  "plan": {
+   "occasion": "Casual coffee with friends",
+   "formal": false,
+   "smart": {
+    "top": "light blue Oxford shirt",
+    "bottom": "grey chinos",
+    "shoes": "brown leather derby shoes",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "white crew neck T-shirt",
+    "bottom": "blue relaxed fit jeans",
+    "shoes": "white leather casual sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "leather strap analog watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 53211,
+      "bottom": 31032,
+      "shoes": 50775,
+      "belt": 36019
+     },
+     "reason": "A crisp blue shirt with grey trousers and brown shoes is ideal for casual coffee.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 34222,
+      "bottom": 58418,
+      "shoes": 4133,
+      "watch": 11199
+     },
+     "reason": "Smart and casual, with brown leather derbies and a matching belt for smart coffee.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": "The reason mentions brown, but nothing in this outfit has that colour. Correct the reason."
+     },
+     "problems": [
+      "The reason mentions brown, but nothing in this outfit has that colour. Correct the reason."
+     ]
+    },
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 34222,
+      "bottom": 58418,
+      "shoes": 4133,
+      "watch": 11199
+     },
+     "reason": "A clean white polo and blue jeans paired with crisp white runners create a relaxed look.",
      "rules": {
       "items_exist": null,
       "outfit_complete": null,
@@ -1159,7 +1302,941 @@
    ]
   ],
   "calls": 3,
-  "tokens": 4686,
+  "tokens": 4836,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "A first date at a nice restaurant": {
+  "request": "A first date at a nice restaurant",
+  "plan": {
+   "occasion": "first date restaurant",
+   "formal": false,
+   "smart": {
+    "top": "light blue dress shirt",
+    "bottom": "grey wool trousers",
+    "shoes": "brown leather oxfords",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "navy cotton polo shirt",
+    "bottom": "dark blue slim jeans",
+    "shoes": "brown leather loafers",
+    "layer": "",
+    "belt": "",
+    "watch": "silver minimal wrist watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 53211,
+      "bottom": 37102,
+      "shoes": 21103,
+      "belt": 36019
+     },
+     "reason": "A classic blue shirt paired with grey trousers and brown loafers offers a polished yet approachable restaurant ensemble.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 59306,
+      "bottom": 24194,
+      "shoes": 6497,
+      "watch": 45124
+     },
+     "reason": "A fresh white polo with black jeans and brown shoes creates a stylish, relaxed look perfect for a first date.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2627,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "A birthday party at a friend's house": {
+  "request": "A birthday party at a friend's house",
+  "plan": {
+   "occasion": "birthday party at friend\u0014s house",
+   "formal": false,
+   "smart": {
+    "top": "white oxford shirt",
+    "bottom": "navy chinos",
+    "shoes": "brown leather loafers",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "grey crew neck sweater",
+    "bottom": "dark blue denim jeans",
+    "shoes": "white leather sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "minimalist stainless steel watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 12215,
+      "shoes": 21103,
+      "belt": 36019
+     },
+     "reason": "A crisp white shirt paired with navy trousers and brown loafers provides a polished, elevated look for the occasion.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 16192,
+      "bottom": 52235,
+      "shoes": 39988,
+      "watch": 29440
+     },
+     "reason": "A relaxed grey knit, dark denim and crisp white sneakers offer effortless comfort for a casual birthday celebration.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": "The outfit has 4 main colours (blue, grey, silver, white). The maximum is 3. Choose another watch in one of these colours: blue, grey, white.",
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": [
+      "The outfit has 4 main colours (blue, grey, silver, white). The maximum is 3. Choose another watch in one of these colours: blue, grey, white."
+     ]
+    },
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 29021,
+      "bottom": 52235,
+      "shoes": 39988,
+      "watch": 38035
+     },
+     "reason": "A relaxed grey tee, dark denim and crisp white sneakers offer effortless comfort for a casual gatherin.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 3,
+  "tokens": 2106,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "Comfortable clothes for a long flight": {
+  "request": "Comfortable clothes for a long flight",
+  "plan": {
+   "occasion": "long flight",
+   "formal": false,
+   "smart": {
+    "top": "white plain cotton shirt",
+    "bottom": "navy tech fabric trousers",
+    "shoes": "brown comfortable leather loafers",
+    "layer": "",
+    "belt": "",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "blue heavy cotton sweatshirt",
+    "bottom": "grey soft cotton joggers",
+    "shoes": "black lightweight cushioned sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 27158,
+      "bottom": 33817,
+      "shoes": 21103,
+      "belt": 37993
+     },
+     "reason": "A crisp white shirt and navy travel trousers paired with brown loafers ensure smart comfort.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 16909,
+      "bottom": 39385,
+      "shoes": 5686,
+      "watch": 38041
+     },
+     "reason": "Grey sweatshirt and jeans with black trainers ensure relaxed comfort for your journey.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2572,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "A warm summer day walking around the city": {
+  "request": "A warm summer day walking around the city",
+  "plan": {
+   "occasion": "warm summer city stroll",
+   "formal": false,
+   "smart": {
+    "top": "light blue short sleeve shirt",
+    "bottom": "grey cotton chinos",
+    "shoes": "brown leather loafers",
+    "layer": "",
+    "belt": "brown leather dress belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "white crew neck cotton T- shirt",
+    "bottom": "blue slim fit denim jeans",
+    "shoes": "white leather casual sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "silver stainless steel watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 33244,
+      "bottom": 39103,
+      "shoes": 33692,
+      "belt": 36019
+     },
+     "reason": "Polished yet breathable, this slim blue shirt and grey trousers offer refined styling for a warm urban excursion.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 34239,
+      "bottom": 58418,
+      "shoes": 53731,
+      "watch": 45143
+     },
+     "reason": "Effortless and light, this crisp white polo pairs with classic blue jeans and sneakers for comfortable city strolling.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2606,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "An outfit for the gym": {
+  "request": "An outfit for the gym",
+  "plan": {
+   "occasion": "gym workout",
+   "formal": false,
+   "smart": {
+    "top": "grey workout shirt",
+    "bottom": "black athletic trousers",
+    "shoes": "black sports shoes",
+    "layer": "",
+    "belt": "",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "white gym T-shirt",
+    "bottom": "black athletic shorts",
+    "shoes": "white sports shoes",
+    "layer": "",
+    "belt": "",
+    "watch": "black sports watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 33245,
+      "bottom": 12220,
+      "shoes": 33704,
+      "belt": 27808
+     },
+     "reason": "A sharp grey shirt with black trousers and formal shoes offers a sophisticated look.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 58720,
+      "bottom": 32429,
+      "shoes": 5037,
+      "watch": 4704
+     },
+     "reason": "A comfortable white top paired with black training shorts and white trainers is ideal for your gym workout.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2515,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "Job interview at a creative agency, smart but no tie": {
+  "request": "Job interview at a creative agency, smart but no tie",
+  "plan": {
+   "occasion": "creative agency interview",
+   "formal": false,
+   "smart": {
+    "top": "white Oxford shirt",
+    "bottom": "grey cotton trousers",
+    "shoes": "brown leather derbies",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "grey heavyweight crewneck sweater",
+    "bottom": "blue slim fit jeans",
+    "shoes": "white minimalist leather sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "black leather strap watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": [
+    "Ties"
+   ]
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 26810,
+      "shoes": 50775,
+      "belt": 27822
+     },
+     "reason": "Sharp untucked white shirt with tailored grey trousers, presenting a polished yet approachable professional appearance.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 18571,
+      "bottom": 24202,
+      "shoes": 39988,
+      "watch": 11199
+     },
+     "reason": "Relaxed creative look with a neatly knitted grey jumper and classic denim, finished with crisp white trainers.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": "The outfit has 4 main colours (black, blue, grey, white). The maximum is 3. Choose another watch in one of these colours: blue, grey, white.",
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": [
+      "The outfit has 4 main colours (black, blue, grey, white). The maximum is 3. Choose another watch in one of these colours: blue, grey, white."
+     ]
+    },
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 18571,
+      "bottom": 24202,
+      "shoes": 4133,
+      "watch": 23294
+     },
+     "reason": "Relaxed creative look with a neat grey jumper and dark blue denim, finished with crisp white trainers.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 3,
+  "tokens": 2095,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "New Year's Eve party, dressed up but no jeans": {
+  "request": "New Year's Eve party, dressed up but no jeans",
+  "plan": {
+   "occasion": "New Year's Eve Party",
+   "formal": false,
+   "smart": {
+    "top": "white cotton dress shirt",
+    "bottom": "grey wool trousers",
+    "shoes": "brown leather oxford shoes",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "navy crew neck sweater",
+    "bottom": "dark blue cotton trousers",
+    "shoes": "brown leather casual shoes",
+    "layer": "",
+    "belt": "",
+    "watch": "leather strap wrist watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": [
+    "Jeans"
+   ]
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 12223,
+      "shoes": 21103,
+      "belt": 36019
+     },
+     "reason": "Crisp white shirt over grey trousers with brown leather loafers offers polished yet comfortable smart casual appeal.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 20789,
+      "bottom": 26504,
+      "shoes": 10295,
+      "watch": 36903
+     },
+     "reason": "A relaxed navy sweater and trousers paired with brown loafers creates a stylish, effortless look for the night out.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2628,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "Dress me like a secret agent on holiday": {
+  "request": "Dress me like a secret agent on holiday",
+  "plan": {
+   "occasion": "stealthy vacation",
+   "formal": false,
+   "smart": {
+    "top": "white oxford shirt",
+    "bottom": "navy chinos trousers",
+    "shoes": "black brogues",
+    "layer": "",
+    "belt": "brown leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "navy merino wool sweater",
+    "bottom": "grey slim fit chinos",
+    "shoes": "brown leather沙漠 boots",
+    "layer": "",
+    "belt": "",
+    "watch": "minimalist stainless steel watch",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 12215,
+      "shoes": 10634,
+      "belt": 34461
+     },
+     "reason": "A white shirt with navy trousers and black oxfords creates a sharp, low-key secret agent silhouette.",
+     "rules": {
+      "items_exist": "The belt has id 34461, which is not in the search results."
+     },
+     "problems": [
+      "The belt has id 34461, which is not in the search results."
+     ]
+    },
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 12215,
+      "shoes": 10634,
+      "belt": 36019
+     },
+     "reason": "A crisp white shirt, navy trousers, and black oxfords ensure a sharp, professional agent appearance.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": "The outfit has 4 main colours (black, brown, navy, white). The maximum is 3. Choose another belt in one of these colours: black, navy, white.",
+      "belt_matches_shoes": "The belt is brown but the shoes are black. They must match.",
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": [
+      "The outfit has 4 main colours (black, brown, navy, white). The maximum is 3. Choose another belt in one of these colours: black, navy, white.",
+      "The belt is brown but the shoes are black. They must match."
+     ]
+    },
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 12215,
+      "shoes": 10634,
+      "belt": 8122
+     },
+     "reason": "White, navy and black ensure a sharp, limited-colour professional look that matches the shoes.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 16219,
+      "bottom": 48397,
+      "shoes": 39275,
+      "watch": 29440
+     },
+     "reason": "A black sweater and grey jeans provide an understated, chic look for a stealthy holiday escape.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": "The outfit has 4 main colours (black, brown, grey, silver). The maximum is 3. Choose another watch in one of these colours: black, brown, grey.",
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": [
+      "The outfit has 4 main colours (black, brown, grey, silver). The maximum is 3. Choose another watch in one of these colours: black, brown, grey."
+     ]
+    },
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 16219,
+      "bottom": 48397,
+      "shoes": 39275,
+      "watch": 24487
+     },
+     "reason": "A black sweater, grey jeans, and brown shoes create a stealthy, three-colour casual look.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 4,
+  "tokens": 4251,
+  "missing_colours": [],
+  "refused_types": [],
+  "models": [
+   "qwen/qwen3.8-27b"
+  ]
+ },
+ "I don't know, just make me look less boring": {
+  "request": "I don't know, just make me look less boring",
+  "plan": {
+   "occasion": "casual look",
+   "formal": false,
+   "smart": {
+    "top": "white oxford shirt",
+    "bottom": "grey cotton trousers",
+    "shoes": "brown leather shoes",
+    "layer": "",
+    "belt": "grey leather belt",
+    "watch": "",
+    "tie": ""
+   },
+   "casual": {
+    "top": "burgundy polo shirt",
+    "bottom": "blue denim jeans",
+    "shoes": "white leather sneakers",
+    "layer": "",
+    "belt": "",
+    "watch": "",
+    "tie": ""
+   },
+   "wanted_colours": [],
+   "wanted_types": [],
+   "avoid_colours": [],
+   "avoid_types": []
+  },
+  "outfits": [
+   [
+    {
+     "style": "Smart",
+     "picks": {
+      "top": 59445,
+      "bottom": 26810,
+      "shoes": 12487,
+      "belt": 36019
+     },
+     "reason": "Crisp white tucked into structured grey trousers elevates your look effortlessly without looking stiff.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ],
+   [
+    {
+     "style": "Casual",
+     "picks": {
+      "top": 26265,
+      "bottom": 14121,
+      "shoes": 2389
+     },
+     "reason": "A vibrant maroon polo contrasts crisply with blue jeans and white sneakers for a sharp casual feel.",
+     "rules": {
+      "items_exist": null,
+      "outfit_complete": null,
+      "follows_style": null,
+      "fits_occasion": null,
+      "wedding_colours": null,
+      "colours_work": null,
+      "belt_matches_shoes": null,
+      "respects_request": null,
+      "items_are_new": null,
+      "tops_differ": null,
+      "reason_fits": null
+     },
+     "problems": []
+    }
+   ]
+  ],
+  "calls": 2,
+  "tokens": 2519,
   "missing_colours": [],
   "refused_types": [],
   "models": [

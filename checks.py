@@ -91,16 +91,26 @@ def wedding_colours(outfit, colours):
         return f"Not a wedding colour: {', '.join(wrong)}. Allowed: {', '.join(colours)}."
 
 
+def easiest_swap(outfit):
+    """When there are too many colours: the one item to change, and the colours that fit. Otherwise None, [].
+
+    A grey sweater, blue jeans, white shoes and a black watch give "watch", ["blue", "grey", "white"].
+    """
+    if len({item["main_colour"] for item in outfit.values()}) > MAX_COLOURS:
+        for slot in ["watch", "belt"]:
+            others = sorted({item["main_colour"] for other, item in outfit.items() if other != slot})
+            if slot in outfit and len(others) <= MAX_COLOURS:
+                return slot, others
+    return None, []
+
+
 def colours_work(outfit):
     """At most three main colours. Every item counts, also the belt, tie and watch."""
     colours = sorted({item["main_colour"] for item in outfit.values()})
     if len(colours) > MAX_COLOURS:
         problem = f"The outfit has {len(colours)} main colours ({', '.join(colours)}). The maximum is {MAX_COLOURS}."
-        for slot in ["watch", "belt"]:  # tell the AI the easiest way out
-            others = sorted({item["main_colour"] for other, item in outfit.items() if other != slot})
-            if slot in outfit and len(others) <= MAX_COLOURS:
-                return f"{problem} Leave out the {slot}, or choose a {slot} in one of these colours: {', '.join(others)}."
-        return problem
+        slot, fitting = easiest_swap(outfit)  # tell the AI the easiest way out
+        return f"{problem} Choose another {slot} in one of these colours: {', '.join(fitting)}." if slot else problem
 
 
 def belt_matches_shoes(outfit):

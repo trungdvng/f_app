@@ -16,7 +16,7 @@ from openai import BadRequestError, OpenAI, RateLimitError
 from pydantic import BaseModel, ValidationError
 
 from checks import (ALSO_AVOID, EVERYDAY, FORMAL_EVENT, MAX_COLOURS, NEEDED_SLOTS, NOT_FORMAL, SLOT_TYPES, STYLES,
-                    WEDDING_COLOURS, check_outfit)
+                    WEDDING_COLOURS, check_outfit, easiest_swap)
 from search import search
 
 HERE = Path(__file__).parent
@@ -26,7 +26,7 @@ load_dotenv(HERE / ".env", override=True)
 MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"  # must be the same model as in prepare_data.py
 PRODUCTS_PER_SEARCH = 8
-MAX_RETRIES = 2
+MAX_RETRIES = 4
 
 Slot = Literal["top", "bottom", "shoes", "layer", "belt", "watch", "tie"]
 Colour = Literal["black", "white", "grey", "brown", "navy", "burgundy", "blue", "silver"]
@@ -287,10 +287,11 @@ def other_top_colour(plan, style, other_top, wedding=None):
     return other_top if has_choice and other_top not in plan.wanted_colours else None
 
 
-def find_products(plan, wedding=None, only_allowed=False):
+def find_products(plan, wedding=None, only_allowed=False, fitting=None):
     """For both styles, find the closest products for every slot. Returns style -> slot -> list of products.
 
     only_allowed: leave out every colour that is not allowed. Used after a broken rule.
+    fitting: (style, slot) -> the colours that fit the rest of the outfit, for the item that must change.
     The smart tops all have one colour and the casual tops have other colours, so the two outfits look different.
     """
     products, vectors = get_wardrobe()
@@ -306,8 +307,13 @@ def find_products(plan, wedding=None, only_allowed=False):
                 right = allowed if allowed.any() else right
             if slot not in NEEDED_SLOTS and not allowed.any():
                 continue  # for example no blazer when the user does not want black
-            rows = np.flatnonzero(allowed if (only_allowed or wedding) and allowed.any() else right)
-            query = next(iter(get_embedder().embed([texts[slot] or f"{style} {slot} for {plan.occasion}"])))
+            choice = allowed if (only_allowed or wedding) and allowed.any() else right
+            fits = choice & products.main_colour.isin((fitting or {}).get((style, slot), []))
+            rows = np.flatnonzero(fits if fits.any() else choice)
+            text = texts[slot] or f"{style} {slot} for {plan.occasion}"
+            if fits.any():  # the old text may ask for the wrong colour, such as "black leather watch"
+                text = f"{' or '.join(fitting[style, slot])} {slot}"
+            query = next(iter(get_embedder().embed([text])))
             best = rows[search(query, vectors[rows], PRODUCTS_PER_SEARCH)[0]]
             if (style, slot) == ("Smart", "top"):
                 smart_colour = products.main_colour.iloc[best[0]]
@@ -347,7 +353,7 @@ def describe(request, plan, found, wedding=None):
 
 def make_outfits(request):
     """Run all steps and make a smart and a casual outfit. When one breaks a rule, tell the AI exactly what is wrong,
-    search again and replace only that outfit. At most two retries."""
+    search again and replace only that outfit. At most four retries."""
     missing = find_missing_colours(request)
     question = with_closest_colours(request, missing)
     plan, tokens, model = make_plan(question)
@@ -379,7 +385,11 @@ def make_outfits(request):
         broken = [style for style in broken if tries[style][-1].problems]
         if not broken:
             break
-        found = find_products(plan, wedding, only_allowed=True)
+        fitting = {}
+        for style in broken:  # too many colours? Then search for an item that fits the rest of the outfit
+            slot, colours = easiest_swap({s: known[i] for s, i in tries[style][-1].picks.items() if i in known})
+            fitting[style, slot] = colours
+        found = find_products(plan, wedding, only_allowed=True, fitting=fitting)
         known.update(by_id(found))
         problems = [f"- {style} outfit: {problem}" for style in broken for problem in tries[style][-1].problems]
         messages = [{"role": "system", "content": STYLE_PROMPT},
@@ -387,6 +397,7 @@ def make_outfits(request):
                     {"role": "assistant", "content": answer.model_dump_json()},
                     {"role": "user", "content": "The checker found these problems:\n" + "\n".join(problems)
                      + "\nFix them with other products from the new lists above and keep the other products the same. "
+                     "When an item has the wrong colour, choose another one. Do not leave it out. "
                      "Give both outfits in full: every slot with a product id from the lists, and a new reason."}]
     return Result(request=request, plan=plan, outfits=list(tries.values()), calls=calls, tokens=tokens,
                   missing_colours=missing, models=list(dict.fromkeys(models)),

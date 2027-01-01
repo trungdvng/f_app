@@ -12,7 +12,7 @@ An AI stylist for menswear. You type an occasion, and you get two outfits made o
 2. **Search.** Each search text is compared with the text of 1,349 products (embeddings and cosine similarity in NumPy).
 3. **Style (AI).** The AI picks products from the search results only, and explains each outfit in one sentence.
 4. **Check (no AI).** Eleven rules in plain Python test both outfits.
-5. **Try again.** Only the broken outfit is replaced, at most twice. The AI gets the exact problem and new search results.
+5. **Try again.** Only the broken outfit is replaced, at most four times. The AI gets the exact problem and new search results with colours that fit.
 6. **Show.** The page shows both outfits, every rule with a tick or a cross, and what was changed on the way.
 
 Why rules in code and not in the prompt? A prompt is a request, code is a guarantee. The AI often forgets a rule. The code does not.
@@ -32,18 +32,21 @@ Why rules in code and not in the prompt? A prompt is a request, code is a guaran
 
 ## Results
 
-Tested with 10 of the 20 test requests: easy ones, ones with a limit ("no blue"), and difficult ones.
+Tested with 20 requests: easy ones, ones with a limit ("no blue"), and difficult ones. Every request gives two outfits, so 40 outfits.
 
-| | This version |
+| | Result |
 |---|---|
-| Requests, outfits | 10, 20 |
-| Outfits that passed every rule on the first try | 11 of 20 |
-| Outfits that passed every rule at the end | 20 of 20 |
+| Passed every rule on the first try | 26 of 40 outfits |
+| Passed every rule after the retries | 40 of 40 outfits |
 | Average number of tries for one outfit | 1.4 |
-| Average number of AI calls for one request | 2.7 |
+| Average number of AI calls for one request | 2.6 |
 | Cost | 0 (free Groq plan) |
 
-This is not a clean test: I kept improving the code between these requests, and ran some of them again after a fix. The other 10 requests are not tested with this version yet, because of the free daily limit. The full table is in `evaluation.csv`. Two older runs with one outfit for each request are in `evaluation_first_run.csv` and `evaluation_second_run.csv`.
+**A mistake I found with this test:** one outfit failed three times because of a black watch. The checker asked for a white or grey one, but the search kept offering only black watches, so the AI had nothing better to choose. Now the search only offers colours that fit the rest of the outfit, and the AI may try more often. I then ran the retries again for the six requests with this kind of problem. Their first tries stayed the same.
+
+**Not a clean test:** I improved the code during the test, and ran some requests again after a fix. I had also seen all 20 requests with older versions.
+
+The full table is in `evaluation.csv`. Two older runs with one outfit for each request are in `evaluation_first_run.csv` and `evaluation_second_run.csv`.
 
 ## Limits
 

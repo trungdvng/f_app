@@ -52,7 +52,7 @@ def make_table(done):
             first, last = tries[0], tries[-1]
             rows.append({"id": row.id, "kind": row.kind, "request": row.request, "outfit": first["style"],
                          "first_try_ok": not first["problems"], "final_ok": not last["problems"], "tries": len(tries),
-                         "calls_for_request": result["calls"], "tokens_for_request": result["tokens"],
+                         "calls_for_request": result["calls"],
                          "models": " + ".join(result["models"]),
                          "first_problems": " ".join(first["problems"]), "final_problems": " ".join(last["problems"])})
     return pd.DataFrame(rows)
@@ -64,8 +64,7 @@ def print_summary(table):
     print(f"Outfits that broke a rule on the first try: {(~table.first_try_ok).sum()}")
     print(f"Outfits that still broke a rule at the end: {(~table.final_ok).sum()}")
     print(f"Average number of tries per outfit:         {table.tries.mean():.2f}")
-    print(f"AI calls: {requests.calls_for_request.sum()}, tokens: {requests.tokens_for_request.sum()}, "
-          "cost: 0 (free Groq plan)")
+    print(f"AI calls: {requests.calls_for_request.sum()}, cost: 0 (free Groq plan)")
     by_kind = table.groupby("kind", sort=False).agg(outfits=("id", "size"), first_try_ok=("first_try_ok", "sum"),
                                                     final_ok=("final_ok", "sum"), average_tries=("tries", "mean"))
     print("\n" + by_kind.round(2).to_string())

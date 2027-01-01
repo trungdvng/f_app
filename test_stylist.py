@@ -46,7 +46,7 @@ def fake_ai(monkeypatch):
             asked.append(list(messages))
             return ready.pop(0), 100, "test-model"
 
-        def find_products(plan, wedding=None, only_allowed=False):
+        def find_products(plan, wedding=None, only_allowed=False, fitting=None):
             shoes = SHOES if only_allowed else [*SHOES, BROWN_SHOES]
             return {"Smart": {"layer": [BLAZER], "top": SHIRTS, "tie": [TIE], "bottom": TROUSERS, "shoes": shoes},
                     "Casual": {"top": SHIRTS, "bottom": TROUSERS, "shoes": shoes, "watch": [WATCH]}}
@@ -93,10 +93,23 @@ def test_smart_at_a_formal_event_needs_a_blazer_and_a_tie(fake_ai):
     assert result.outfits[0][0].problems == ["This style also needs a tie."] and not result.outfits[0][1].problems
 
 
-def test_stops_after_two_retries_and_keeps_the_problem(fake_ai):
-    fake_ai(*[outfits(casual={"shoes": 3})] * 3)
+def test_stops_after_four_retries_and_keeps_the_problem(fake_ai):
+    fake_ai(*[outfits(casual={"shoes": 3})] * 5)
     result = stylist.make_outfits("gala")
-    assert problems(result) == [[False], [True, True, True]] and result.calls == 4
+    assert problems(result) == [[False], [True] * 5] and result.calls == 6
+
+
+def test_a_retry_offers_a_watch_that_fits_the_outfit(fake_ai, monkeypatch):
+    """This went wrong before: the checker asked for a grey watch, but the search gave only black watches."""
+    fake_ai(outfits(casual={"top": 1, "bottom": 2, "shoes": 4}, smart={"top": 11}), outfits(smart={"top": 11}, casual={"top": 1}))
+    searches, search = [], stylist.find_products
+
+    def remember(*args, fitting=None, **more):
+        searches.append(fitting)
+        return search(*args, **more)
+    monkeypatch.setattr(stylist, "find_products", remember)
+    stylist.make_outfits("dinner")
+    assert searches[1][("Casual", "watch")] == ["brown", "navy", "white"]
 
 
 def test_invented_product_is_caught(fake_ai):
@@ -192,6 +205,14 @@ def test_colourful_is_a_wish_or_not():
         assert stylist.wants_colourful(text)
     for text in ["A normal day", "Not too colourful", "nothing very colorful", "I don't want colourful clothes"]:
         assert not stylist.wants_colourful(text)
+
+
+def test_search_keeps_to_the_colours_that_fit():
+    plan = make_plan(formal=False, casual=SearchTexts(top="white T-shirt", bottom="blue jeans", shoes="white sneakers",
+                                                      layer="", belt="", watch="black leather watch", tie=""))
+    colours = {("Casual", "watch"): ["grey", "white"]}
+    watches = stylist.find_products(plan, only_allowed=True, fitting=colours)["Casual"]["watch"]
+    assert watches and {watch["main_colour"] for watch in watches} <= {"grey", "white"}
 
 
 def test_both_styles_get_their_own_products():

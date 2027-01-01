@@ -51,7 +51,7 @@ def test_fits_occasion_logo():
 def test_colours_work():
     assert checks.colours_work(smart_outfit()) is None  # white, navy, brown
     problem = checks.colours_work(smart_outfit(watch=item(5, "Watches", "silver")))
-    assert "4 main colours" in problem and "Leave out the watch" in problem and "brown, navy, white" in problem
+    assert "4 main colours" in problem and "Choose another watch" in problem and "brown, navy, white" in problem
 
 
 def test_belt_matches_shoes():

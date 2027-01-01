@@ -23,7 +23,7 @@ import stylist  # noqa: E402  (after the key is ready)
 
 DATA = Path(__file__).parent / "data"
 PER_VISITOR = 10
-PER_DAY = 25  # Groq gives 100 free calls a day per model, and one request needs up to 4
+PER_DAY = 25  # Groq gives 100 free calls a day per model, and one request needs 2 to 6
 EXAMPLES = {
     "Day at the office": "Something smart for a normal day at the office",
     "Lunch with the parents": "Sunday lunch with my partner's parents",
@@ -268,7 +268,7 @@ def show_checker(outfits):
     steps = f'<div class="steps">{cards}</div>' if cards else ""
     st.html('<div class="checked"><div><h2 class="big">How the outfits were checked</h2>'
             "<p>The AI makes the outfits. Then normal code, not AI, tests both outfits against my own style rules. "
-            "If a rule is broken, the AI gets the exact problem and must try again, at most twice.</p></div>"
+            "If a rule is broken, the AI gets the exact problem and must try again, at most four times.</p></div>"
             f'<ul>{rule_lines(outfits)}</ul>{steps}</div>')
 
 
